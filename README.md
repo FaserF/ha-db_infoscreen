@@ -3,10 +3,12 @@
   <h1>DB-Infoscreen for Home Assistant 🚆</h1>
   <p><strong>A comprehensive departure board integration for Home Assistant.</strong></p>
 
-  [![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
+<!-- ha-marketplace:exclude-start -->
+  [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-db_infoscreen/latest/db_infoscreen.zip?label=Downloads%20(Current%20release)&style=for-the-badge)](https://github.com/FaserF/ha-db_infoscreen/releases)
   [![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-db_infoscreen?style=for-the-badge)](https://github.com/FaserF/ha-db_infoscreen/releases)
   [![License](https://img.shields.io/github/license/FaserF/ha-db_infoscreen?style=for-the-badge)](LICENSE)
+<!-- ha-marketplace:exclude-end -->
 </div>
 
 ---
@@ -67,11 +69,12 @@ For detailed setup instructions, see the **[Self-Hosting Documentation](https://
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 🛠️ Installation
 
-### 1. Using Home Assistant Marketplace (Recommended)
+### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
 
-Starting with Home Assistant 2026.11, the community integration store is natively integrated into Home Assistant as the official **Marketplace** (replacing legacy HACS).
+Starting with Home Assistant 2026.11, the community integration store is natively integrated into Home Assistant as the official **Marketplace** (replacing legacy Home Assistant Marketplace (fka HACS)).
 
 1.  Open Home Assistant and navigate to **Settings > Marketplace**.
 2.  Search for `db-infoscreen`.
@@ -91,6 +94,7 @@ Starting with Home Assistant 2026.11, the community integration store is nativel
 4.  Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

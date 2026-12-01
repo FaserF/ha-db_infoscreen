@@ -1,5 +1,10 @@
 # Hermes Fleet Configuration
 type: ha-integration
+
+ha_integration:
+  domain: db_infoscreen
+  categories:
+    - vehicles_transport.public_transport
 profile: full
 openhands:
   enabled: true
@@ -22,3 +27,4 @@ permissions:
     - resolve
     - autofix
     - pause
+  min_ha_version: "2026.12.0"

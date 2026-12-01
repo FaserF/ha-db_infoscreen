@@ -59,6 +59,7 @@ def create_stale_data_issue(
         hass,
         DOMAIN,
         f"{ISSUE_STALE_DATA}_{entry_id}",
+        config_entry_id=entry_id,
         is_fixable=True,
         is_persistent=True,
         severity=ir.IssueSeverity.WARNING,
@@ -89,6 +90,7 @@ def create_api_error_issue(
         hass,
         DOMAIN,
         f"{ISSUE_API_ERROR}_{entry_id}",
+        config_entry_id=entry_id,
         is_fixable=True,
         is_persistent=True,
         severity=ir.IssueSeverity.ERROR,
@@ -112,6 +114,7 @@ def create_station_unsupported_issue(
         hass,
         DOMAIN,
         f"{ISSUE_STATION_UNSUPPORTED}_{entry_id}",
+        config_entry_id=entry_id,
         is_fixable=True,
         is_persistent=True,
         severity=ir.IssueSeverity.ERROR,
@@ -134,6 +137,7 @@ def create_connection_error_issue(
         hass,
         DOMAIN,
         f"{ISSUE_CONNECTION_ERROR}_{entry_id}",
+        config_entry_id=entry_id,
         is_fixable=False,  # Self-heals when connection is restored
         is_persistent=False,  # Will be cleared on restart/recovery
         severity=ir.IssueSeverity.WARNING,
