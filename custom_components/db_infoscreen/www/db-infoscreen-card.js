@@ -355,4 +355,6 @@ class DBInfoscreenCardEditor extends LitElement {
 if (!customElements.get("db-infoscreen-card-editor")) customElements.define("db-infoscreen-card-editor", DBInfoscreenCardEditor);
 if (!customElements.get("db-infoscreen-card")) customElements.define("db-infoscreen-card", DBInfoscreenCard);
 window.customCards = window.customCards || [];
-window.customCards.push({ type: "db-infoscreen-card", name: "DB Infoscreen I18N EDITION", preview: true });
+if (!window.customCards.some((c) => c.type === "db-infoscreen-card")) {
+  window.customCards.push({ type: "db-infoscreen-card", name: "DB Infoscreen I18N EDITION", preview: true });
+}
