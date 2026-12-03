@@ -146,15 +146,20 @@ async def async_setup_entry(
     """
     hass.data.setdefault(DOMAIN, {})
 
-    # Set up the coordinator
+    # Set up the coordinator without blocking HA startup on slow network retries
     coordinator = DBInfoScreenCoordinator(hass, config_entry)
-    await coordinator.async_config_entry_first_refresh()
 
     hass.data[DOMAIN][config_entry.entry_id] = coordinator
 
     # Set up all platforms: sensor, calendar, binary_sensor
     await hass.config_entries.async_forward_entry_setups(
         config_entry, ["sensor", "calendar", "binary_sensor"]
+    )
+
+    config_entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{config_entry.entry_id}",
     )
 
     # Add an update listener for options
