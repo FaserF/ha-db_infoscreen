@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import logging
 from typing import TYPE_CHECKING, Any
 
@@ -38,6 +39,25 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
+_SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
+    "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+)
+
+
+def _async_create_issue(
+    hass: HomeAssistant,
+    domain: str,
+    issue_id: str,
+    *,
+    config_entry_id: str | None = None,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    if _SUPPORTS_ISSUE_CONFIG_ENTRY_ID and config_entry_id is not None:
+        kwargs["config_entry_id"] = config_entry_id
+    ir.async_create_issue(hass, domain, issue_id, **kwargs)
+
+
 # Issue IDs
 ISSUE_STALE_DATA = "stale_data"
 ISSUE_API_ERROR = "api_error"
@@ -55,7 +75,7 @@ def create_stale_data_issue(
     hours_stale: int,
 ) -> None:
     """Create a repair issue for stale data (not updated for 24+ hours)."""
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         f"{ISSUE_STALE_DATA}_{entry_id}",
@@ -86,7 +106,7 @@ def create_api_error_issue(
             "Unknown error occurred while connecting to the departure board API."
         )
     issue_key = ISSUE_API_ERROR_VIA if has_via else ISSUE_API_ERROR
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         f"{ISSUE_API_ERROR}_{entry_id}",
@@ -110,7 +130,7 @@ def create_station_unsupported_issue(
     data_source: str,
 ) -> None:
     """Create a repair issue when station may no longer be supported by the backend."""
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         f"{ISSUE_STATION_UNSUPPORTED}_{entry_id}",
@@ -133,7 +153,7 @@ def create_connection_error_issue(
     station: str,
 ) -> None:
     """Create a repair issue for connection errors (self-healing)."""
-    ir.async_create_issue(
+    _async_create_issue(
         hass,
         DOMAIN,
         f"{ISSUE_CONNECTION_ERROR}_{entry_id}",
