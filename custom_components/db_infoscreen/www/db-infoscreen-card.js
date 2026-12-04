@@ -2,7 +2,9 @@
  * DB-INFOSCREEN
  */
 
-const LitElement = window.LitElement || Object.getPrototypeOf(customElements.get("ha-panel-lovelace"));
+// Loaded as an extra module on every page, possibly before HA has defined its
+// Lovelace panel; customElements.get() would then return undefined and throw.
+const LitElement = window.LitElement || Object.getPrototypeOf(await customElements.whenDefined("ha-panel-lovelace"));
 const { html, css } = LitElement.prototype;
 
 const DEFAULT_COUNT = 6;
@@ -350,7 +352,9 @@ class DBInfoscreenCardEditor extends LitElement {
   }
 }
 
-customElements.define("db-infoscreen-card-editor", DBInfoscreenCardEditor);
-customElements.define("db-infoscreen-card", DBInfoscreenCard);
+if (!customElements.get("db-infoscreen-card-editor")) customElements.define("db-infoscreen-card-editor", DBInfoscreenCardEditor);
+if (!customElements.get("db-infoscreen-card")) customElements.define("db-infoscreen-card", DBInfoscreenCard);
 window.customCards = window.customCards || [];
-window.customCards.push({ type: "db-infoscreen-card", name: "DB Infoscreen I18N EDITION", preview: true });
+if (!window.customCards.some((c) => c.type === "db-infoscreen-card")) {
+  window.customCards.push({ type: "db-infoscreen-card", name: "DB Infoscreen I18N EDITION", preview: true });
+}
