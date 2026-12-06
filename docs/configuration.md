@@ -25,11 +25,12 @@ When you first add a "DB Infoscreen" integration, you meet the setup wizard. Thi
 Once a sensor is created, click **Configure** on the integration card to access granular settings. These are categorized into meaningful groups. Use the "Finish and Save" button in the main menu to apply all changes at once.
 
 ### :material-clock-outline: General Options {: #general-options }
+
 Basic update behavior and timing.
 
 -   **Number of Upcoming Departures**: Updates the amount of tracked trains.
 -   **Update Interval (minutes)**: How often the sensor polls the API. Default is 3 minutes.
--   **Offset (HH:MM)**: Shift the search window into the future. 
+-   **Offset (HH:MM)**: Shift the search window into the future.
     -   *Example*: Use `00:15` if you want to skip all trains leaving in the next 15 minutes because you haven't left the house yet.
 -   **Travel Time (minutes)**: Used for the "Leave Now" alarm logic.
 -   **Pause periodic updates**: A master switch to stop all API requests for this station.
@@ -38,6 +39,7 @@ Basic update behavior and timing.
     -   *How to automate?*: This is a simple `True/False` toggle. To create "schedules" or "location-based pausing", use Home Assistant automations. See the [Automation Cookbook](automations.md#smart-pausing) for "idiot-proof" examples.
 
 ### :material-filter-variant: Filter Options {: #filter-options }
+
 Refine which trains are shown on your dashboard.
 
 !!! important "Delimiter Rule"
@@ -45,18 +47,19 @@ Refine which trains are shown on your dashboard.
 
 -   **Platforms**: Filter by platform names (e.g. `1, 4a, 5`).
 -   **Via Stations**: Comma-separated list of stations the train must pass through.
--   **Via Station Logic**: 
+-   **Via Station Logic**:
     -   **OR** (Default): Shows trains stopping at *any* of the listed stations.
     -   **AND**: Shows only trains stopping at *all* listed stations.
 -   **Direction**: A substring search for the destination (e.g. `München`).
 -   **Excluded Directions**: Hide trains heading toward specific destinations.
 -   **Ignored Train Types**: Multi-select list to hide `S-Bahn`, `Bus`, `ICE`, etc.
--   **Exclude Cancelled Trains**: 
+-   **Exclude Cancelled Trains**:
     -   `True`: Cancelled trains vanish from your dashboard entirely.
     -   `False` (Default): Cancelled trains stay in the list (marked as `isCancelled: true`).
 -   **Favorite Trains**: A comma-separated list of specific train names (e.g., `ICE 123, RE 5`) to filter the board for commuters.
 
 ### :material-calendar-range: Calendar Options {: #calendar-options }
+
 Configure the integrated departure calendar.
 
 -   **Calendar Event Duration**: The duration of the created calendar events (default: 15 minutes).
@@ -64,6 +67,7 @@ Configure the integrated departure calendar.
 -   **Calendar: Only include delayed trains**: Only generate calendar events for trains that are delayed.
 
 ### :material-monitor-dashboard: Display Options {: #display-options }
+
 Control how data is presented in Home Assistant entities.
 
 -   **Detailed Information**: Enables extra JSON metadata in attributes (e.g. full route details, trip IDs).
@@ -77,6 +81,7 @@ Control how data is presented in Home Assistant entities.
 -   **Show Occupancy**: Enables fetching of train occupancy data (load factor 1-4) if available.
 
 ### :material-flask: Advanced Options {: #advanced-options }
+
 Technical settings and provider-specific fixes.
 
 -   **Custom API URL**: Essential if self-hosting a [db-fakedisplay](https://github.com/derf/db-fakedisplay) instance.

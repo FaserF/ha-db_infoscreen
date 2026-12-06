@@ -30,6 +30,7 @@ If you prefer not to use the Marketplace:
 2.  Unzip the file.
 
 3.  Copy the `db_infoscreen` directory into your Home Assistant's `custom_components` directory:
+
     ```path
     /config/custom_components/db_infoscreen
     ```

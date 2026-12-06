@@ -9,6 +9,7 @@ The DB Infoscreen integration features an intelligent station search system that
 When adding a new sensor, you'll be guided through a **multi-step configuration flow**:
 
 ### Step 1: Search Station {: #step-1-search-station }
+
 Enter a search term for your desired station. The system will query the official DBF station database and suggest matching results.
 
 !!! tip "Search Strategy"
@@ -21,11 +22,13 @@ Enter a search term for your desired station. The system will query the official
     The autocomplete will present you with the exact official names (e.g., "München Hbf", "München Ost", "München Pasing") so you can select the correct one.
 
 ### Step 2: Select Station (if multiple matches)
+
 If your search returns multiple stations, you'll see a selection list with all matching results. Simply choose the correct station from the dropdown.
 
 **Special case**: If no match is found in the official database, you can still proceed with your manual entry. A warning icon (⚠️) will indicate that the station name couldn't be verified.
 
 ### Step 3: Configure Details
+
 Once the station is selected, you'll configure all sensor options (update interval, filters, platforms, etc.).
 
 ---
@@ -33,6 +36,7 @@ Once the station is selected, you'll configure all sensor options (update interv
 ## 🔧 Technical Details
 
 ### Station Database
+
 - **Source**: [DBF Autocomplete API](https://dbf.finalrewind.org/dyn/v110/autocomplete.js)
 - **Update Frequency**: The station list is cached locally for 24 hours to reduce API load
 - **Coverage**: Includes all stations supported by DBF (DB, ÖBB, SBB, regional transport associations)
@@ -81,21 +85,25 @@ This is useful for:
 ## 💡 Best Practices
 
 ### For City Stations
+
 Start with the city name only:
 
     München → Select from: München Hbf, München Ost, München Pasing, etc.
 
 ### For Smaller Stations
+
 Use the full station name or a unique part:
 
     Erlangen → Exact match: Erlangen
 
 ### For Airports
+
 Use the keyword "Flughafen":
 
     Flughafen → Select from: München Flughafen Terminal, Frankfurt Flughafen, etc.
 
 ### For Ambiguous Names
+
 If you know the region, include it:
 
     Neustadt → Many results
@@ -106,18 +114,22 @@ If you know the region, include it:
 ## 🐛 Troubleshooting
 
 ### "No stations found"
+
 - **Cause**: Your search term doesn't match any station in the database
 - **Solution**: Try a broader term or check the [DS100 List](https://ds100.frankfurtium.de/dumps/orte_de.html) for the official name
 
 ### "Failed to connect to DBF"
+
 - **Cause**: The DBF API is temporarily unavailable
 - **Solution**: Wait a moment and try again. The integration will use cached station data if available.
 
 ### "Station not found in official IRIS list"
+
 - **Cause**: You entered a custom identifier (DS100, EVA, or trip number)
 - **Solution**: This is expected. Proceed with your entry if you're confident it's correct. The integration will attempt to fetch data using your identifier.
 
 ### Station ID not working after update
+
 - **Cause**: You're using a station ID (like `901795`) with a regional HAFAS backend
 - **Solution**: See the HAFAS section below for the correct data source selection
 
@@ -171,6 +183,7 @@ For the complete list, see [Data Sources](data-sources.md).
 ---
 
 ## 🔗 Related Documentation
+
 - [Entities Reference](entities.md)
 - [Configuration Reference](configuration.md)
 - [Installation Guide](installation.md)

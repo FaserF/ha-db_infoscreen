@@ -32,17 +32,20 @@ If you run Home Assistant OS or Supervised, you can install the DBF App as a loc
   5. Start the add-on.
 
 #### Ingress Support
+
 The add-on fully supports Home Assistant Ingress. You can access the DB-Infoscreen web interface directly inside your Home Assistant UI by clicking **Open Web UI** on the add-on page or adding it to your sidebar.
 
 #### Configuration Options
+
 You can configure the add-on via the **Configuration** tab:
 
-- **`workers`**: (Default `2`) Number of worker processes for the hypnotoad web server. Increase if you have many simultaneous users.
-- **`log_level`**: (Default `info`) Set the logging detail level. Possible values: `debug`, `info`, `warning`, `error`, `fatal`.
-- **`imprint_name`** / **`imprint_address`**: Configures the imprint information shown on the web interface footer.
-- **`privacy_policy_url`**: Configures a link to your external privacy policy if required.
+* **`workers`**: (Default `2`) Number of worker processes for the hypnotoad web server. Increase if you have many simultaneous users.
+* **`log_level`**: (Default `info`) Set the logging detail level. Possible values: `debug`, `info`, `warning`, `error`, `fatal`.
+* **`imprint_name`** / **`imprint_address`**: Configures the imprint information shown on the web interface footer.
+* **`privacy_policy_url`**: Configures a link to your external privacy policy if required.
 
 #### 🧩 Automatic Integration Management & Synchronization
+
 When this add-on starts, it automatically manages the **DB Infoscreen Integration** for you:
 
 1. **Detection**: It checks if the `db_infoscreen` custom component is installed in your `/config/custom_components/` directory.
@@ -57,9 +60,11 @@ The official backend `db-fakedisplay` is available as a Docker image.
 
 * **GitHub Repository**: [derf/db-fakedisplay](https://github.com/derf/db-fakedisplay)
 * **Run command**:
+
   ```bash
   docker run -d -p 8092:8092 derf/db-fakedisplay:latest
   ```
+
 * Once running, point the **Custom API URL** in your integration configuration to `http://<your-docker-host-ip>:8092`.
 
 ---

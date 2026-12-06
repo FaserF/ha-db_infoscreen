@@ -41,14 +41,16 @@ The availability of real-time delay data depends on the **Data Source**.
 Because this integration provides rich metadata (attributes), it can impact your Home Assistant host's resources.
 
 ### State Storage (The Recorder)
+
 If you enable features like **"Detailed Information"** or **"Keep Route"**, the sensor attributes will contain large JSON objects.
 
 -   **The Risk**: These attributes are saved to your Home Assistant database (`home-assistant_v2.db`) every time the sensor updates. Over weeks and months, this can lead to a massive database file, potentially slowing down backups or wearing out SD cards on Raspberry Pi devices.
 -   **Recommendation**:
-  - Only enable "Keep Route" if you are actively using that data in a custom card.
-  - Consider excluding these sensors from your [Recorder configuration](https://www.home-assistant.io/integrations/recorder/#exclude).
+- Only enable "Keep Route" if you are actively using that data in a custom card.
+- Consider excluding these sensors from your [Recorder configuration](https://www.home-assistant.io/integrations/recorder/#exclude).
 
 ### Memory Consumption
+
 On low-end hardware (like the Raspberry Pi 3), having 30+ sensors with detailed route tracking enabled can consume a noticeable amount of RAM. Ensure your hardware is sized appropriately for your configuration.
 
 ---
@@ -58,9 +60,11 @@ On low-end hardware (like the Raspberry Pi 3), having 30+ sensors with detailed 
 The integration is only as good as the data it receives from the transport associations.
 
 ### "Ghost" Trains
+
 Occasionally, the API might report a train that has been cancelled but the cancellation hasn't propagated through the various transit systems yet. This is an upstream issue and cannot be fixed within the integration.
 
 ### Coverage Gaps
+
 While the backend supports dozens of providers, not all providers offer the same level of detail.
 
 -   **IRIS-TTS**: Highly detailed (platform changes, quality notes).
@@ -72,6 +76,7 @@ While the backend supports dozens of providers, not all providers offer the same
 -   **[Markdown Card](automations.md#premium-departure-board-card)**: Detailed departure board with colors and delays.
 
 ### Routing vs. Departures
+
 This integration is **not a router**. It will not tell you which train to take to reach a specific destination if that involves changes. It only tells you what is leaving the current station.
 
 ??? info "How to replicate 'Routing'?"

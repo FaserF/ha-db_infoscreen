@@ -23,6 +23,7 @@ This service allows you to monitor a specific train (today) and receive push not
 You can call this service from an automation, a dashboard button, or via the Developer Tools.
 
 **Call from Automation:**
+
 ```yaml
 service: db_infoscreen.watch_train
 data:
@@ -58,6 +59,7 @@ This service extends the monitoring capability by tracking the connecting train 
 ### Example Usage
 
 **Call from Automation:**
+
 ```yaml
 service: db_infoscreen.track_connection
 data:

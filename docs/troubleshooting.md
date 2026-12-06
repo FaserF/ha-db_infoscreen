@@ -15,6 +15,7 @@ If things aren't working as expected, follow this guide to identify and resolve 
 -   **Station Name**: Ensure the station name is spelled correctly or use the DS100 ID.
 
 ### Values are not persisting
+
 If you change a setting in the "Options" menu and it doesn't seem to take effect:
 
 -   **Fixed (v2026.1.1+)**: Ensure you are using **commas** `,` to separate multiple stations or platforms. Old versions used pipes `|`, which are no longer supported in the UI.
@@ -34,12 +35,14 @@ The availability of real-time delay data depends on the **Data Source**.
 To help developers diagnose complex issues, please provide debug logs.
 
 1.  Add the following to your `configuration.yaml`:
+
     ```yaml
     logger:
       default: info
       logs:
         custom_components.db_infoscreen: debug
     ```
+
 2.  Restart Home Assistant.
 3.  Observe the issues and copy the relevant logs from the System Logs.
 

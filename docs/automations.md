@@ -56,6 +56,7 @@ action:
 ```
 
 ### 3. Cancelled Train Alert
+
 Don't rush to the station if the train isn't coming.
 
 ```yaml
@@ -79,6 +80,7 @@ action:
 ## ☕ Comfort & Facilities
 
 ### 4. No WiFi / Bistro Closed
+
 Know before you go if you can work or grab a coffee.
 
 ```yaml
@@ -99,6 +101,7 @@ action:
 ```
 
 ### 5. Sector Information (Stop Position)
+
 Tell you exactly where to stand on the platform (e.g., Section A-C).
 
 ```yaml
@@ -119,6 +122,7 @@ action:
 ## 🧠 Advanced Logic
 
 ### 6. Track Specific Trip (Trip-ID)
+
 Track a specific train run regardless of delay. Useful if you are meeting someone.
 
 ```yaml
@@ -139,6 +143,7 @@ action:
 ```
 
 ### 7. "Should I Run?" Light
+
 Turn a light RED if delay is < 5 min (run!), YELLOW if < 10 min, GREEN if > 10 min.
 
 ```yaml
@@ -178,6 +183,7 @@ action:
 ## 🌍 Multi-Source & Complex Configurations
 
 ### 8. Regional Train Filter (e.g., ÖBB / SBB)
+
 If you use the `ÖBB` data source, you might want to filter simply by line name.
 
 ```yaml
@@ -194,6 +200,7 @@ action:
 ```
 
 ### 9. "Via" Station Priority
+
 Sometimes two trains go to the same destination but one takes a faster or specific route (e.g., via Airport).
 
 ```yaml
@@ -211,6 +218,7 @@ action:
 ```
 
 ### 10. Dashboard Card Swipe (Conditional)
+
 Hide your departure card if no trains are running (e.g., at night), keeping your dashboard clean.
 
 ```yaml
@@ -230,6 +238,7 @@ card:
 ```
 
 ### 11. Smart Alarm Adjustment
+
 Use the `android.intent` command to set your phone alarm 30 mins before the train leaves.
 
 ```yaml
@@ -256,6 +265,7 @@ action:
 ## 🎨 Lovelace Dashboard Examples
 
 ### 12. Premium Departure Board Card {: #premium-departure-board-card }
+
 A beautiful, dynamic departure board using a Markdown card. Shows delays, platform changes, and wagon order.
 
 ```yaml
@@ -281,6 +291,7 @@ content: >
 ```
 
 ### 13. Compact Next Train Widget
+
 A minimal card showing just the next train with key info.
 
 ```yaml
@@ -310,6 +321,7 @@ custom_fields:
 ```
 
 ### 14. Wagon Order Display
+
 Show the wagon order summary for the next ICE/IC train.
 
 ```yaml
@@ -326,6 +338,7 @@ card:
 ```
 
 ### 15. Alternative Connections Card
+
 Show backup trains if you miss the first one.
 
 ```yaml
@@ -344,6 +357,7 @@ content: >
 ```
 
 ### 16. Trip Watchdog Status
+
 Display the delay status at the previous station.
 
 ```yaml
@@ -358,6 +372,7 @@ icon: mdi:eye-check
 ## 🔋 Smart Power & API Management {: #smart-pausing }
 
 ### 17. Pause Updates when leaving Home (Zone-based)
+
 Automatically stop fetching data when you leave the house to save API queries.
 
 ```yaml
@@ -377,6 +392,7 @@ action:
 ```
 
 ### 18. Resume Updates when arriving Home
+
 Automatically resume data fetching when you return.
 
 ```yaml
@@ -395,6 +411,7 @@ action:
 ```
 
 ### 19. Schedule-based Pausing (Night Mode)
+
 If you don't want to specify complex time ranges in the UI, use this simple automation to turn off updates at night.
 
 ```yaml

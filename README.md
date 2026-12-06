@@ -41,15 +41,18 @@ The `db-infoscreen` integration provides detailed **departure times** and train 
 For a reliable and unrestricted setup, it is highly recommended to host your own **DBF (DB-Fahrplan / db-fakedisplay)** backend API.
 
 ### Why Self-Host?
+
 * **No Sensor Limits**: Bypasses the default **30-sensor limit** enforced on the public API to protect public infrastructure.
 * **No Rate Limits or IP Bans**: Avoids the strict public API rate limits (30 requests/min total, 1 request/station/min).
 * **Improved Performance**: Faster updates as queries stay on your local network.
 
 ### Hosting Options
+
 * **Home Assistant Add-on**: [DBF Add-on Repository](https://github.com/FaserF/hassio-addons/tree/master/dbf) – simple one-click install for Home Assistant OS.
 * **Docker Container**: [derf/db-fakedisplay](https://github.com/derf/db-fakedisplay) – run via Docker on Unraid, Synology, or any container host: `docker run -d -p 8092:8092 derf/db-fakedisplay:latest`.
 
 ### Data Sources & Rate Limits
+
 Even when self-hosted, the backend fetches real-time train data directly from official APIs (like Deutsche Bahn IRIS-TTS and local transit HAFAS endpoints). Because these endpoints are designed to scale, a private home instance querying every few minutes will not trigger upstream rate limits or bans.
 
 For detailed setup instructions, see the **[Self-Hosting Documentation](https://faserf.github.io/ha-db_infoscreen/self-hosting/)**.
@@ -99,15 +102,15 @@ Starting with Home Assistant 2026.11, the community integration store is nativel
 ## ⚙️ Configuration
 
 ### 🔍 Auto-Discovery (Zeroconf / mDNS & Supervisor)
-- **Automatic Detection**: When running the official DBF Add-on (with `host_network: true`), Home Assistant will **automatically discover** the instance via Zeroconf (`_ha-db_infoscreen._tcp.local.`) and display a discovery notification in **Settings ➔ Devices & Services**.
-- **Supervisor Integration**: If discovered or added manually on a Home Assistant OS / Supervised system, the integration automatically pre-fills the local Add-on URL (`http://<host>:8092`).
+
+* **Automatic Detection**: When running the official DBF Add-on (with `host_network: true`), Home Assistant will **automatically discover** the instance via Zeroconf (`_ha-db_infoscreen._tcp.local.`) and display a discovery notification in **Settings ➔ Devices & Services**.
+* **Supervisor Integration**: If discovered or added manually on a Home Assistant OS / Supervised system, the integration automatically pre-fills the local Add-on URL (`http://<host>:8092`).
 
 ### ✍️ Manual Setup
 
 1.  Go to **Settings** -> **Devices & Services**.
 2.  Click **Add Integration**.
 3.  Search for **DB Infoscreen**.
-
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=db_infoscreen)
 
@@ -160,8 +163,11 @@ All other settings are available via the **Configure** button on the integration
 > **Deduplication for KVV**
 > If you are using Karlsruher Verkehrsverbund (KVV) and see duplicate entries for different platforms, try setting the `deduplicate_key` to `{line}` or `{key}`. The default key may be too specific because the KVV API includes the scheduled time in the trip ID.
 
+<!-- -->
+
 > [!WARNING]
 > **Limitations & Performance**
+>
 > *   **Sensor Limit**: You are limited to **30 sensors** unless using a custom_api_url.
 > *   **Update Interval**: Minimum is 1 minute to prevent API bans/throttling.
 > *   **Storage**: Enabling `detailed`, `keep_route`, or a high number of `next_departures` can hit Home Assistant's state storage limits. See [Issue #22](https://github.com/FaserF/ha-db_infoscreen/issues/22).
@@ -244,7 +250,6 @@ This integration allows fetching data from various backend sources via [DBF](htt
 *   **mobiliteit – mobilitéits zentral**
 *   **ÖBB – Österreichische Bundesbahnen**
 
-
 > Note: To use HAFAS for stations also found in IRIS-TTS (e.g. "Frankenforst Kippekausen"), choose the specific backend or set `hafas=1`. See [Issue #8](https://github.com/FaserF/ha-db_infoscreen/issues/8).
 
 </details>
@@ -259,13 +264,13 @@ Direct migration is not possible due to API differences. The old integration sup
 
 1.  **Via Stations**: Use `via_stations` to filter trains going *through* your destination or key stops.
 
-    -   **Single Station**: If only one station is entered, filtering is performed **server-side** (at the API) for maximum efficiency.
+    *   **Single Station**: If only one station is entered, filtering is performed **server-side** (at the API) for maximum efficiency.
 
-    -   **Multiple Stations**: If multiple stations are entered, the sensor switches to **local filtering** to support complex logic.
+    *   **Multiple Stations**: If multiple stations are entered, the sensor switches to **local filtering** to support complex logic.
 
-    -   **Logic (AND/OR)**:
-        -   **OR** (Default): Includes trains passing through *at least one* of the specified stations. Ideal for stations with multiple platform names (e.g., "Frankfurt Hbf" vs "Frankfurt Hbf (tief)").
-        -   **AND**: Includes only trains passing through *all* specified stations.
+    *   **Logic (AND/OR)**:
+        *   **OR** (Default): Includes trains passing through *at least one* of the specified stations. Ideal for stations with multiple platform names (e.g., "Frankfurt Hbf" vs "Frankfurt Hbf (tief)").
+        *   **AND**: Includes only trains passing through *all* specified stations.
 
 2.  **Platforms**: Filter by platform if trains to your destination always use specific tracks.
 
@@ -314,6 +319,7 @@ sensor:
             No connection
           {% endif %}
 ```
+
 *Result: "ICE 2935 at 07:15 +5"*
 
 <details>
@@ -401,6 +407,7 @@ The integration attributes provide data in JSON format. Use this to build your o
   ]
 }
 ```
+
 </details>
 
 ### Frontend Cards

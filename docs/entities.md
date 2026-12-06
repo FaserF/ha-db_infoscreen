@@ -7,6 +7,7 @@ The DB Infoscreen integration creates multiple entities for each configured stat
 ## 🚦 Sensor Entities
 
 ### Main Departure Sensor
+
 The primary sensor that displays the next departure time.
 
 | Attribute | Description |
@@ -46,6 +47,7 @@ The primary sensor that displays the next departure time.
 ---
 
 ### Leave Now Alarm Sensor {: #leave-now-alarm }
+
 **Entity ID**: `sensor.db_infoscreen_{station}_leave_now_alarm`
 
 !!! note "Disabled by Default"
@@ -67,6 +69,7 @@ The primary sensor that displays the next departure time.
 ---
 
 ### Station Punctuality Sensor
+
 **Entity ID**: `sensor.db_infoscreen_{station}_station_punctuality`
 
 !!! note "Disabled by Default"
@@ -88,6 +91,7 @@ The primary sensor that displays the next departure time.
 ---
 
 ### Trip Watchdog Sensor
+
 **Entity ID**: `sensor.db_infoscreen_{station}_trip_watchdog`
 
 !!! note "Disabled by Default"
@@ -112,6 +116,7 @@ The primary sensor that displays the next departure time.
 Three binary sensors are automatically created to provide quick status indicators.
 
 ### Delay Sensor {: #delay-sensor }
+
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_delay`
 
 !!! note "Disabled by Default"
@@ -145,6 +150,7 @@ Three binary sensors are automatically created to provide quick status indicator
 ---
 
 ### Cancellation Sensor {: #cancellation-sensor }
+
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_cancellation`
 
 !!! note "Disabled by Default"
@@ -164,6 +170,7 @@ Three binary sensors are automatically created to provide quick status indicator
 ---
 
 ### API Connection Sensor {: #api-connection-sensor }
+
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_api_connection`
 
 !!! note "Disabled by Default"
@@ -183,6 +190,7 @@ Three binary sensors are automatically created to provide quick status indicator
 ---
 
 ### Accessibility Sensor (Elevator) {: #accessibility-sensor }
+
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_elevator_{platform}` or `_general_`
 
 !!! note "Disabled by Default"
@@ -203,6 +211,7 @@ Three binary sensors are automatically created to provide quick status indicator
 ---
 
 ### Update Status Sensor {: #paused-sensor }
+
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_paused`
 
 !!! note "Disabled by Default"
@@ -270,6 +279,7 @@ The integration automatically monitors for issues and creates repair entries in 
 | **Connection Error** | Temporary network issue | ✅ On next success |
 
 ### Self-Healing Actions
+
 When you view a repair issue, you can choose:
 
 - **Retry** - Attempt to fetch data again

@@ -34,15 +34,21 @@ This integration is designed for:
 <div class="grid cards" markdown>
 
 -   :material-tablet-dashboard: **Wall-mounted Dashboards**
+
     ---
+
     Perfect for hallway tablets or kitchen kiosks.
 
 -   :material-mirror: **Magic Mirrors**
+
     ---
+
     At-a-glance information while getting ready.
 
 -   :fontawesome-solid-train: **Commuter Checks**
+
     ---
+
     Quickly check if your S-Bahn is delayed before leaving the house.
 
 </div>
