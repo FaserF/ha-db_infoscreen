@@ -237,8 +237,8 @@ class StaleDataRepairFlow(RepairsFlow):
                 if self._entry_id in self.hass.data.get(DOMAIN, {}):
                     coordinator = self.hass.data[DOMAIN][self._entry_id]
                     await coordinator.async_request_refresh()
-                    # Delete the issue
-                    ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
+                    if coordinator.last_update_success:
+                        ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
                 return self.async_create_entry(data={})
             elif user_input.get("action") == "report":
                 # Redirect to GitHub issues (handled by frontend via learn_more_url)
@@ -287,7 +287,8 @@ class APIErrorRepairFlow(RepairsFlow):
                 if self._entry_id in self.hass.data.get(DOMAIN, {}):
                     coordinator = self.hass.data[DOMAIN][self._entry_id]
                     await coordinator.async_request_refresh()
-                    ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
+                    if coordinator.last_update_success:
+                        ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
                 return self.async_create_entry(data={})
             elif user_input.get("action") == "change_source":
                 return await self.async_step_change_source()
@@ -374,7 +375,8 @@ class StationUnsupportedRepairFlow(RepairsFlow):
                 if self._entry_id in self.hass.data.get(DOMAIN, {}):
                     coordinator = self.hass.data[DOMAIN][self._entry_id]
                     await coordinator.async_request_refresh()
-                    ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
+                    if coordinator.last_update_success:
+                        ir.async_delete_issue(self.hass, DOMAIN, self._issue_id)
                 return self.async_create_entry(data={})
             elif action == "change_source":
                 return await self.async_step_change_source()
