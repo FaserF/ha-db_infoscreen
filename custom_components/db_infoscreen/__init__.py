@@ -865,7 +865,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                         raise UpdateFailed(
                             f"Rate limited (429) while fetching {self.fetch_url}"
                         )
-                    if err.status in (502, 503, 504):
+                    if err.status in (500, 502, 503, 504):
                         _LOGGER.warning(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             err.status,
@@ -882,7 +882,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                         await asyncio.sleep(retry_delay)
                         retry_delay *= 2  # Exponential backoff
                     else:
-                        if err.status in (502, 503, 504):
+                        if err.status in (500, 502, 503, 504):
                             _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
@@ -913,7 +913,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                     Exception,
                 ) as err:
                     status_code = getattr(err, "status", None)
-                    if status_code in (502, 503, 504):
+                    if status_code in (500, 502, 503, 504):
                         _LOGGER.warning(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             status_code,
@@ -930,7 +930,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                         await asyncio.sleep(retry_delay)
                         retry_delay *= 2  # Exponential backoff
                     else:
-                        if status_code in (502, 503, 504):
+                        if status_code in (500, 502, 503, 504):
                             _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
