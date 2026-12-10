@@ -496,6 +496,15 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             ]
         else:
             self.via_stations = []
+        # Drop via stations identical to the station itself: the upstream
+        # API returns HTTP 500 for e.g. Gauting.json?via=Gauting (#282),
+        # and such a filter would match every departure anyway.
+        _station_norm = " ".join(str(self.station).split()).casefold()
+        self.via_stations = [
+            s
+            for s in self.via_stations
+            if " ".join(s.split()).casefold() != _station_norm
+        ]
         self.direction = config.get(CONF_DIRECTION, "")
         self.excluded_directions = config.get(CONF_EXCLUDED_DIRECTIONS, "")
 
