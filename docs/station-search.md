@@ -116,7 +116,7 @@ If you know the region, include it:
 ### "No stations found"
 
 - **Cause**: Your search term doesn't match any station in the database
-- **Solution**: Try a broader term or check the [DS100 List](https://ds100.frankfurtium.de/dumps/orte_de.html) for the official name
+- **Solution**: Try a broader term or check [bahnhof.de](https://www.bahnhof.de/) for the official station name
 
 ### "Failed to connect to DBF"
 
