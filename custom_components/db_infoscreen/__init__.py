@@ -899,7 +899,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                                 err,
                             )
                         else:
-                            _LOGGER.error(
+                            _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
                                 max_retries,
@@ -947,7 +947,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                                 err,
                             )
                         else:
-                            _LOGGER.error(
+                            _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
                                 max_retries,
