@@ -3,6 +3,12 @@ name: Issue Triage
 on:
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to triage"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -11,7 +17,8 @@ permissions:
 
 jobs:
   triage:
-    uses: FaserF/repo-template/.github/workflows/reusable-issue-triage.yml@v1.4.2
+    uses: FaserF/repo-template/.github/workflows/reusable-issue-triage.yml@v1
     with:
       auto_openhands: true
+      issue_number: ${{ github.event.inputs.issue_number || '' }}
     secrets: inherit
