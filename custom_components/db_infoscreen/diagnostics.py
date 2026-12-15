@@ -23,7 +23,6 @@ TO_REDACT = {
 ISSUE_KEYS_TO_REDACT = {"station", "via", "url"}
 
 
-
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
