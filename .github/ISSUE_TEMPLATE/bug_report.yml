@@ -1,109 +1,57 @@
-name: Bug Report
-description: Report a bug with the Deutsche Bahn Infoscreen integration
-title: '[Bug]: '
-labels: ['bug', 'triage']
-assignees:
-  - FaserF
+name: 🐛 Bug Report
+description: Create a report to help improve this project.
+title: "[Bug]: "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## Before submitting
-        - 🔍 Search [existing issues](https://github.com/FaserF/ha-db_infoscreen/issues) to avoid duplicates
-        - 📖 Check the [documentation](https://github.com/FaserF/ha-db_infoscreen/blob/master/README.md)
-        - 🔗 View the integration: [![Open your Home Assistant instance and show the db_infoscreen integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=db_infoscreen)
+        Thanks for opening an issue! Automated triage and diagnostics are provided by [faserf-hermes-agent[bot]](https://github.com/apps/faserf-hermes-agent).
 
   - type: input
-    id: integration_version
+    id: version
     attributes:
-      label: Integration Version
-      description: Which version of ha-db_infoscreen are you running? (Marketplace or integration page)
-      placeholder: e.g. v2026.11.2-dev0
+      label: Version / Release
+      description: Which version of this repository/component are you using? (e.g. v1.2.0, latest commit)
+      placeholder: "e.g. 1.2.0"
     validations:
       required: true
 
   - type: input
-    id: ha_version
+    id: env_version
     attributes:
-      label: Home Assistant Version
-      description: |
-        [![Open your Home Assistant instance and show your Home Assistant version information.](https://my.home-assistant.io/badges/info.svg)](https://my.home-assistant.io/redirect/info/)
-      placeholder: e.g. 2026.11.2
+      label: Environment Version (Home Assistant / Python / OS)
+      description: Applicable runtime environment details (e.g. Home Assistant 2026.11.2, Python 3.14, Ubuntu 24.04).
+      placeholder: "e.g. Home Assistant 2026.11.2"
     validations:
-      required: true
+      required: false
 
-  - type: dropdown
-    id: ha_install_type
+  - type: checkboxes
+    id: pre_release
     attributes:
-      label: Home Assistant Installation Type
-      description: |
-        Can be found in: [![Open your Home Assistant instance and show your Home Assistant version information.](https://my.home-assistant.io/badges/info.svg)](https://my.home-assistant.io/redirect/info/)
+      label: Release Channel
       options:
-        - Home Assistant OS
-        - Home Assistant Container
-        - Home Assistant Supervised
-        - Home Assistant Core
-    validations:
-      required: true
-
-  - type: input
-    id: station_name
-    attributes:
-      label: Station Name
-      description: Which station are you using? (helps narrow down API issues — leave blank for privacy)
-      placeholder: e.g. München Hbf, Berlin Hbf, Frankfurt(Main)Hbf
-    validations:
-      required: false
-
-  - type: dropdown
-    id: api_endpoint
-    attributes:
-      label: API Endpoint
-      description: Which API endpoint is the integration configured to use?
-      options:
-        - dbf.fabiseitz.de (default)
-        - Custom self-hosted instance
-    validations:
-      required: false
-
-  - type: dropdown
-    id: departure_type
-    attributes:
-      label: Departure Type
-      description: What departure type is configured in the integration?
-      options:
-        - Departures
-        - Arrivals
-        - Both
-    validations:
-      required: false
-
-  - type: input
-    id: num_departures
-    attributes:
-      label: Number of Departures Configured
-      description: How many departures are you displaying in your sensor configuration?
-      placeholder: e.g. 10
-    validations:
-      required: false
+        - label: I am using a Beta or Pre-release version
+          required: false
 
   - type: textarea
     id: description
     attributes:
-      label: Describe the Bug
-      description: A clear and concise description of what the bug is.
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
     validations:
       required: true
 
   - type: textarea
-    id: steps
+    id: reproduction
     attributes:
       label: Steps to Reproduce
-      description: Step-by-step instructions to reproduce the behavior.
+      description: Steps to reproduce the behavior.
       placeholder: |
-        1. Configure station '...'
-        2. Set departure type to '...'
-        3. Observe sensor state / error
+        1. Go to '...'
+        2. Click on '....'
+        3. Scroll down to '....'
+        4. See error
     validations:
       required: true
 
@@ -111,34 +59,25 @@ body:
     id: expected
     attributes:
       label: Expected Behavior
-      description: What did you expect to happen?
+      description: What did you expect to happen instead?
     validations:
       required: true
-
-  - type: textarea
-    id: diagnostics
-    attributes:
-      label: Diagnostics
-      description: |
-        Download diagnostics from the integration page and paste here (very helpful!):
-        [![Open your Home Assistant instance and show the db_infoscreen integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=db_infoscreen)
-      render: json
-    validations:
-      required: false
 
   - type: textarea
     id: logs
     attributes:
-      label: Relevant Log Output
-      description: |
-        Enable debug logging and paste relevant log lines here.
-        Add to `configuration.yaml`:
-        ```yaml
-        logger:
-          default: warning
-          logs:
-            custom_components.db_infoscreen: debug
-        ```
+      label: Diagnostic Logs & Tracebacks
+      description: Paste relevant debug logs or stack traces here (enclosed in code blocks).
       render: shell
     validations:
-      required: true
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have checked existing issues and documentation for duplicates.
+          required: true
+        - label: I understand this project is maintained in free time by @FaserF with assistance from Hermes Fleet AI.
+          required: true
