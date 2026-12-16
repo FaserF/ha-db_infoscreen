@@ -88,7 +88,7 @@ def parse_datetime_flexible(value: Any, now: datetime) -> datetime | None:
         if isinstance(value, str) and ":" in value:
             return _parse_hhmm(value, now)
 
-    except ValueError, TypeError:
+    except (ValueError, TypeError):
         pass
 
     return None
