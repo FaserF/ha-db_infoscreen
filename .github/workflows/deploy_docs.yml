@@ -22,5 +22,5 @@ concurrency:
 
 jobs:
   deploy:
-    uses: FaserF/repo-template/.github/workflows/reusable-deploy-docs.yml@v1
+    uses: FaserF/repo-template/.github/workflows/reusable-deploy-docs.yml@v1.5.2
     secrets: inherit
