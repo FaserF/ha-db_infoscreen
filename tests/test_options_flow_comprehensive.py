@@ -119,6 +119,8 @@ async def test_via_station_delimiter_mismatch(hass):
         {CONF_VIA_STATIONS: "A, B"},
     )
 
+    if result_save.get("step_id") == "privacy":
+        result_save = await flow.async_step_privacy({"privacy_accepted": True})
     assert result_save["type"] == FlowResultType.CREATE_ENTRY
 
     via_list = result_save["data"][CONF_VIA_STATIONS]
@@ -157,5 +159,7 @@ async def test_delete_via_stations_clears_filter(hass):
         {CONF_VIA_STATIONS: ""},
     )
 
+    if result_save.get("step_id") == "privacy":
+        result_save = await flow.async_step_privacy({"privacy_accepted": True})
     assert result_save["type"] == FlowResultType.CREATE_ENTRY
     assert result_save["data"][CONF_VIA_STATIONS] == []

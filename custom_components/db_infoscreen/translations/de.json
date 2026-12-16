@@ -123,6 +123,9 @@
       "station_validation_failed": "Validierung fehlgeschlagen. Keine Abfahrtsdaten empfangen.",
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert. Die Integration wird mit den neuen Einstellungen neu geladen.",
       "not_supported": "Dieses Gerät oder diese Installation wird nicht unterstützt."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
