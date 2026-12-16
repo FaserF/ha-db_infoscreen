@@ -88,6 +88,8 @@ async def test_form_create_entry(hass):
             }
         )
 
+    if result3.get("step_id") == "privacy":
+        result3 = await flow.async_step_privacy({"privacy_accepted": True})
     assert result3["type"] == FlowResultType.CREATE_ENTRY
     mock_create.assert_called_once()
 
@@ -129,6 +131,8 @@ async def test_form_create_entry_advanced(hass):
             }
         )
 
+    if result_advanced.get("step_id") == "privacy":
+        result_advanced = await flow.async_step_privacy({"privacy_accepted": True})
     assert result_advanced["type"] == FlowResultType.CREATE_ENTRY
     mock_create.assert_called_once()
     args, _kwargs = mock_create.call_args

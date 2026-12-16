@@ -93,6 +93,13 @@
           "server_url": "Server URL/IP",
           "data_source": "Data Source"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
@@ -106,7 +113,9 @@
       "station_invalid": "❌ Could not retrieve data for this station. {error_detail}",
       "station_ambiguous": "⚠️ The station name is ambiguous. Please be more specific or check the selected Data Source.",
       "station_validation_failed": "Station validation failed. Please check your settings and try again.",
-      "addon_install_error": "Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs."
+      "addon_install_error": "Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "invalid_auth": "Invalid authentication credentials."
     },
     "abort": {
       "already_configured": "This station is already configured.",

@@ -94,6 +94,8 @@ async def test_search_single_result(hass: HomeAssistant) -> None:
         result = await flow.async_step_details(user_input={})
 
         # Verify creation
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == "create_entry"
         assert result["title"] == "Frankfurt (Main) Hbf"
         # Suffix should be stripped
@@ -147,6 +149,8 @@ async def test_search_multiple_results(hass: HomeAssistant) -> None:
         # Call details step
         result = await flow.async_step_details(user_input={})
 
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == "create_entry"
         assert result["title"] == "Frankfurt (Oder)"
         assert result["data"][CONF_STATION] == "Frankfurt (Oder)"
@@ -195,6 +199,8 @@ async def test_manual_entry(hass: HomeAssistant) -> None:
         # 3. Proceed to details
         result = await flow.async_step_details(user_input={})
 
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == "create_entry"
         # Should use Manual suffix stripped name
         assert result["title"] == "MyCustomStation"
@@ -209,6 +215,8 @@ async def test_manual_entry(hass: HomeAssistant) -> None:
         # 5. Submit advanced form
         result = await flow.async_step_advanced(user_input={CONF_DATA_SOURCE: "MVV"})
 
+        if result.get("step_id") == "privacy":
+            result = await flow.async_step_privacy({"privacy_accepted": True})
         assert result["type"] == "create_entry"
         assert result["title"] == "MyCustomStation"
         assert result["data"][CONF_STATION] == "MyCustomStation"

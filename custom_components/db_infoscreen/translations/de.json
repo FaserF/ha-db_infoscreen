@@ -93,6 +93,13 @@
           "server_url": "Server URL/IP",
           "data_source": "Datenquelle"
         }
+      },
+      "privacy": {
+        "title": "Datenverarbeitung & Datenschutz",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "data": {
+          "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
+        }
       }
     },
     "error": {
@@ -107,7 +114,9 @@
       "station_invalid": "❌ Daten konnten nicht abgerufen werden: {error_detail}",
       "station_ambiguous": "⚠️ Der Stationsname ist mehrdeutig. Bitte gib den Namen genauer an oder prüfe die gewählte Datenquelle.",
       "station_validation_failed": "Stations-Validierung fehlgeschlagen.",
-      "addon_install_error": "Das DBF (DB-Infoscreen) Add-on konnte nicht installiert werden. Bitte überprüfe die Supervisor-Protokolle."
+      "addon_install_error": "Das DBF (DB-Infoscreen) Add-on konnte nicht installiert werden. Bitte überprüfe die Supervisor-Protokolle.",
+      "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
+      "invalid_auth": "Ungültige Zugangsdaten."
     },
     "abort": {
       "already_configured": "Diese Station ist bereits konfiguriert.",

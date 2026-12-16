@@ -22,6 +22,7 @@ try:
 except ImportError:
     ZeroconfServiceInfo = Any  # type: ignore[misc,assignment]
 
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     CONF_ADMODE,
     CONF_CACHE_TTL,
@@ -294,7 +295,7 @@ async def async_validate_station_on_url(
             return {"valid": False, "error": f"{err_msg}{e!s}"}
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
+class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
     """
     Handle the initial configuration and setup wizard for DB Infoscreen.
 
@@ -879,7 +880,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         if same_station_entries:
             full_title += f" ({data_source})"
 
-        return self.async_create_entry(
+        return await self.async_finish_with_privacy(
             title=full_title,
             data=user_input,
         )
@@ -1354,7 +1355,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call
         )
 
 
-class OptionsFlowHandler(config_entries.OptionsFlow):
+class OptionsFlowHandler(BaseOptionsFlow):
     """
     Handle post-setup configuration changes for DB Infoscreen.
 
