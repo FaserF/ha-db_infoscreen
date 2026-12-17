@@ -457,7 +457,7 @@ For a beautiful dashboard display, check out these custom cards:
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
 1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
-2. Search for **ha-db_infoscreen** (or add `https://github.com/FaserF/ha-db_infoscreen` as a custom repository).
+2. Search for **repo** (or add `https://github.com/FaserF/ha-db_infoscreen` as a custom repository).
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`db_infoscreen`).
 
