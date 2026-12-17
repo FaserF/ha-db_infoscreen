@@ -1,4 +1,3 @@
-# Hermes Fleet Configuration
 type: ha-integration
 ha_integration:
   domain: db_infoscreen
@@ -24,6 +23,10 @@ permissions:
   - autofix
   - pause
   min_ha_version: 2026.11.0
-
 pages:
   enabled: true
+frontend:
+  enabled: true
+  mode: ha-panel
+  panel:
+    show_in_sidebar: false

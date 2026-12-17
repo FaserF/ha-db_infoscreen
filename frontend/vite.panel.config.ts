@@ -1,0 +1,27 @@
+import { defineConfig } from "vite";
+import { compression } from "vite-plugin-compression2";
+import { haRepoMetaPlugin } from "./shared/vite-repo-meta.ts";
+
+export default defineConfig({
+  base: "./",
+  build: {
+    outDir: "../custom_components/db_infoscreen/static/panel",
+    emptyOutDir: true,
+    target: "es2021",
+    lib: {
+      entry: "panel/src/index.ts",
+      formats: ["es"],
+      fileName: () => "db-infoscreen-panel.js",
+    },
+    rollupOptions: {
+      output: {
+        chunkFileNames: "chunks/[name]-[hash].js",
+      },
+    },
+  },
+  plugins: [
+    haRepoMetaPlugin(),
+    compression({ algorithm: "gzip", exclude: [/\.(br|gz)$/] }),
+    compression({ algorithm: "brotliCompress", exclude: [/\.(br|gz)$/] }),
+  ],
+});
