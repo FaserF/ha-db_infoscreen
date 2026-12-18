@@ -32,7 +32,7 @@ jobs:
       - name: Generate Bot Token
         id: app-token
         if: ${{ steps.app-token-check.outputs.ready == 'true' }}
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         continue-on-error: true
         with:
           client-id: ${{ secrets.BOT_APP_ID }}
