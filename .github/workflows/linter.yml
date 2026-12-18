@@ -12,4 +12,4 @@ permissions:
   packages: read
 jobs:
   lint:
-    uses: FaserF/repo-template/.github/workflows/reusable-linter.yml@v1.5.3
+    uses: FaserF/repo-template/.github/workflows/reusable-linter.yml@v1.7.1
