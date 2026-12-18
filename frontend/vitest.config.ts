@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { haRepoMetaPlugin } from "./shared/vite-repo-meta.ts";
+import { haRepoMetaPlugin } from "@faserf/ha-ui/vite-repo-meta";
 
 export default defineConfig({
   plugins: [haRepoMetaPlugin()],

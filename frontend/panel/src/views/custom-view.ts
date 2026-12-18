@@ -1,5 +1,5 @@
 import { html, type TemplateResult } from "lit";
-import { type HaRepoMeta, renderHeroCard, renderStatusPill } from "../../../shared/ha-ui";
+import { type HaRepoMeta, renderHeroCard, renderStatusPill } from "@faserf/ha-ui";
 
 /**
  * Integration-specific Custom Subpage — preserved across template syncs.

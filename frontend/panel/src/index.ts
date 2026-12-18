@@ -27,7 +27,7 @@ import {
   renderToast,
   resolveInitialPanelRoute,
   submitIntegrationOptionsFlow,
-} from "../../shared/ha-ui";
+} from "@faserf/ha-ui";
 import { renderCustomView } from "./views/custom-view";
 import { renderHomeView } from "./views/home-view";
 

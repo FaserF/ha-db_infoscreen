@@ -5,7 +5,7 @@ import {
   type HaRepoMeta,
   type OverviewHassApi,
   renderAutoOverview,
-} from "../../../shared/ha-ui";
+} from "@faserf/ha-ui";
 
 /**
  * Default Overview — dynamically renders all integration devices, entities, and attributes.
