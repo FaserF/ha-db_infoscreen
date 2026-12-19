@@ -9,8 +9,9 @@ on:
 
 permissions:
   contents: write
+  packages: write
   pull-requests: write
 
 jobs:
   sync-pr:
-    uses: FaserF/repo-template/.github/workflows/reusable-template-sync-pr.yml@v2.3.0
+    uses: FaserF/repo-template/.github/workflows/reusable-template-sync-pr.yml@v1
