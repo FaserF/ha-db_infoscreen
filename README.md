@@ -47,27 +47,6 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 ---
 
-## ❤️ Support This Project
-
-> I maintain this integration in my **free time alongside my regular job** — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.
->
-> Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪
-
-<div align="center">
-
-
-</div>
-
----
-
-The `db-infoscreen` integration provides detailed **departure times** and train information for a given station directly in Home Assistant. Aggregating data from multiple sources (primarily **Deutsche Bahn IRIS-TTS**), it offers a powerful and comprehensive departure board for stations across Germany and Europe.
-
-📚 **[View the Full Documentation](https://faserf.github.io/ha-db_infoscreen/)**
-
-<div align="center">
-  <img src="docs/images/sensor.png" alt="Departure Board" width="600px">
-</div>
-
 ## 🐳 Self-Hosting the DBF Backend
 
 For a reliable and unrestricted setup, it is highly recommended to host your own **DBF (DB-Fahrplan / db-fakedisplay)** backend API.
@@ -116,7 +95,6 @@ Starting with Home Assistant 2026.11, the community integration store is nativel
 3.  Click **Download / Install**.
 4.  Restart Home Assistant if prompted.
 
-
 > [!TIP]
 > The Marketplace ensures you stay up-to-date with the latest API changes and bug fixes natively under **Settings > Updates** alongside standard Home Assistant system updates.
 
@@ -142,7 +120,6 @@ Starting with Home Assistant 2026.11, the community integration store is nativel
 1.  Go to **Settings** -> **Devices & Services**.
 2.  Click **Add Integration**.
 3.  Search for **DB Infoscreen**.
-
 
 ### Configuration Options
 
