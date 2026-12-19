@@ -223,7 +223,7 @@ var b = class extends HTMLElement {
 		}
 		let e = !1, t = this._$AL;
 		try {
-			e = this.shouldUpdate(t), e ? (this.willUpdate(t), this._$EO?.forEach((e) => e.hostUpdate?.()), this.update(t)) : this._$EM();
+			(e = this.shouldUpdate(t)) ? (this.willUpdate(t), this._$EO?.forEach((e) => e.hostUpdate?.()), this.update(t)) : this._$EM();
 		} catch (t) {
 			throw e = !1, this._$EM(), t;
 		}
@@ -253,29 +253,30 @@ var b = class extends HTMLElement {
 };
 b.elementStyles = [], b.shadowRootOptions = { mode: "open" }, b[_("elementProperties")] = /* @__PURE__ */ new Map(), b[_("finalized")] = /* @__PURE__ */ new Map(), te?.({ ReactiveElement: b }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
-var x = globalThis, re = (e) => e, S = x.trustedTypes, ie = S ? S.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ae = "$lit$", C = `lit$${Math.random().toFixed(9).slice(2)}$`, oe = "?" + C, se = `<${oe}>`, w = document, T = () => w.createComment(""), E = (e) => e === null || typeof e != "object" && typeof e != "function", D = Array.isArray, ce = (e) => D(e) || typeof e?.[Symbol.iterator] == "function", O = "[ 	\n\f\r]", k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, le = /-->/g, ue = />/g, A = RegExp(`>|${O}(?:([^\\s"'>=/]+)(${O}*=${O}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), de = /'/g, fe = /"/g, pe = /^(?:script|style|textarea|title)$/i, me = (e) => (t, ...n) => ({
+var x = globalThis, re = (e) => e, S = x.trustedTypes, ie = S ? S.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, ae = "$lit$", C = `lit$${Math.random().toFixed(9).slice(2)}$`, oe = "?" + C, se = `<${oe}>`, w = document, T = () => w.createComment(""), E = (e) => e === null || typeof e != "object" && typeof e != "function", D = Array.isArray, ce = (e) => D(e) || typeof e?.[Symbol.iterator] == "function", O = "[ 	\n\f\r]", k = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, le = /-->/g, ue = />/g, A = RegExp(`>|${O}(?:([^\\s"'>=/]+)(${O}*=${O}*(?:[^ 	
+\r"'\`<>=]|("|')|))|$)`, "g"), de = /'/g, et = /"/g, tt = /^(?:script|style|textarea|title)$/i, nt = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
-}), j = me(1), M = me(2), N = Symbol.for("lit-noChange"), P = Symbol.for("lit-nothing"), he = /* @__PURE__ */ new WeakMap(), F = w.createTreeWalker(w, 129);
-function ge(e, t) {
+}), j = nt(1), M = nt(2), N = Symbol.for("lit-noChange"), P = Symbol.for("lit-nothing"), rt = /* @__PURE__ */ new WeakMap(), F = w.createTreeWalker(w, 129);
+function it(e, t) {
 	if (!D(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
 	return ie === void 0 ? t : ie.createHTML(t);
 }
-var _e = (e, t) => {
+var at = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = k;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, c = o.exec(n), c !== null);) u = o.lastIndex, o === k ? c[1] === "!--" ? o = le : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = A) : (pe.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = A) : o = ue : o === A ? c[0] === ">" ? (o = i ?? k, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? A : c[3] === "\"" ? fe : de) : o === fe || o === de ? o = A : o === le || o === ue ? o = k : (o = A, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === k ? c[1] === "!--" ? o = le : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = A) : (tt.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = A) : o = ue : o === A ? c[0] === ">" ? (o = i ?? k, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? A : c[3] === "\"" ? et : de) : o === et || o === de ? o = A : o === le || o === ue ? o = k : (o = A, i = void 0);
 		let d = o === A && e[t + 1].startsWith("/>") ? " " : "";
 		a += o === k ? n + se : l >= 0 ? (r.push(s), n.slice(0, l) + ae + n.slice(l) + C + d) : n + C + (l === -2 ? t : d);
 	}
-	return [ge(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, ve = class e {
+	return [it(e, a + (e[n] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
+}, ot = class e {
 	constructor({ strings: t, _$litType$: n }, r) {
 		let i;
 		this.parts = [];
-		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = _e(t, n);
+		let a = 0, o = 0, s = t.length - 1, c = this.parts, [l, u] = at(t, n);
 		if (this.el = e.createElement(l, r), F.currentNode = this.el.content, n === 2 || n === 3) {
 			let e = this.el.content.firstChild;
 			e.replaceWith(...e.childNodes);
@@ -289,13 +290,13 @@ var _e = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? be : r[1] === "?" ? xe : r[1] === "@" ? Se : R
+						ctor: r[1] === "." ? ct : r[1] === "?" ? lt : r[1] === "@" ? ut : R
 					}), i.removeAttribute(e);
 				} else e.startsWith(C) && (c.push({
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (pe.test(i.tagName)) {
+				if (tt.test(i.tagName)) {
 					let e = i.textContent.split(C), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = S ? S.emptyScript : "";
@@ -330,9 +331,9 @@ var _e = (e, t) => {
 function I(e, t, n = e, r) {
 	if (t === N) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = E(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = I(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e))._$AT(e, n, r), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = I(e, i._$AS(e, t.values), i, r)), t;
 }
-var ye = class {
+var st = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -349,7 +350,7 @@ var ye = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new L(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ce(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new L(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new dt(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = F.nextNode(), a++);
 		}
@@ -389,16 +390,16 @@ var ye = class {
 		this._$AH !== P && E(this._$AH) ? this._$AA.nextSibling.data = e : this.T(w.createTextNode(e)), this._$AH = e;
 	}
 	$(e) {
-		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ve.createElement(ge(n.h, n.h[0]), this.options)), n);
+		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = ot.createElement(it(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new ye(r, this), n = e.u(this.options);
+			let e = new st(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
 	_$AC(e) {
-		let t = he.get(e.strings);
-		return t === void 0 && he.set(e.strings, t = new ve(e)), t;
+		let t = rt.get(e.strings);
+		return t === void 0 && rt.set(e.strings, t = new ot(e)), t;
 	}
 	k(t) {
 		D(this._$AH) || (this._$AH = [], this._$AR());
@@ -427,31 +428,31 @@ var ye = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = I(this, e, t, 0), a = !E(e) || e !== this._$AH && e !== N, a && (this._$AH = e);
+		if (i === void 0) e = I(this, e, t, 0), (a = !E(e) || e !== this._$AH && e !== N) && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = I(this, r[n + o], t, o), s === N && (s = this._$AH[o]), a ||= !E(s) || s !== this._$AH[o], s === P ? e = P : e !== P && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) (s = I(this, r[n + o], t, o)) === N && (s = this._$AH[o]), a ||= !E(s) || s !== this._$AH[o], s === P ? e = P : e !== P && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === P ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, be = class extends R {
+}, ct = class extends R {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === P ? void 0 : e;
 	}
-}, xe = class extends R {
+}, lt = class extends R {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== P);
 	}
-}, Se = class extends R {
+}, ut = class extends R {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
@@ -463,7 +464,7 @@ var ye = class {
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Ce = class {
+}, dt = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -474,8 +475,8 @@ var ye = class {
 		I(this, e);
 	}
 };
-(0, x.litHtmlPolyfillSupport)?.(ve, L), (x.litHtmlVersions ??= []).push("3.3.3");
-var we = (e, t, n) => {
+(0, x.litHtmlPolyfillSupport)?.(ot, L), (x.litHtmlVersions ??= []).push("3.3.3");
+var en = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
@@ -492,7 +493,7 @@ var we = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = we(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = en(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -506,17 +507,17 @@ var we = (e, t, n) => {
 };
 B._$litElement$ = !0, B.finalized = !0, z.litElementHydrateSupport?.({ LitElement: B }), (0, z.litElementPolyfillSupport)?.({ LitElement: B }), (z.litElementVersions ??= []).push("4.2.2");
 // node_modules/@lit/reactive-element/decorators/custom-element.js
-var Te = (e) => (t, n) => {
+var tn = (e) => (t, n) => {
 	n === void 0 ? customElements.define(e, t) : n.addInitializer(() => {
 		customElements.define(e, t);
 	});
-}, Ee = {
+}, nn = {
 	attribute: !0,
 	type: String,
 	converter: v,
 	reflect: !1,
 	hasChanged: y
-}, De = (e = Ee, t, n) => {
+}, rn = (e = nn, t, n) => {
 	let { kind: r, metadata: i } = n, a = globalThis.litPropertyMetadata.get(i);
 	if (a === void 0 && globalThis.litPropertyMetadata.set(i, a = /* @__PURE__ */ new Map()), r === "setter" && ((e = Object.create(e)).wrapped = !0), a.set(n.name, e), r === "accessor") {
 		let { name: r } = n;
@@ -540,7 +541,7 @@ var Te = (e) => (t, n) => {
 	throw Error("Unsupported decorator location: " + r);
 };
 function V(e) {
-	return (t, n) => typeof n == "object" ? De(e, t, n) : ((e, t, n) => {
+	return (t, n) => typeof n == "object" ? rn(e, t, n) : ((e, t, n) => {
 		let r = t.hasOwnProperty(n);
 		return t.constructor.createProperty(n, e), r ? Object.getOwnPropertyDescriptor(t, n) : void 0;
 	})(e, t, n);
@@ -568,17 +569,17 @@ var U = {
 		{
 			id: "overview",
 			title: "Overview",
-			html: "<p><a href=\"https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml/badge.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![CI</a>](https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml)</p>\n<p><a href=\"https://img.shields.io/github/downloads/FaserF/ha-db_infoscreen/latest/db_infoscreen.zip?label=Downloads%20(Current%20release\" target=\"_blank\" rel=\"noopener noreferrer\">![Downloads (Current release)</a>&amp;style=flat-square)](https://github.com/FaserF/ha-db_infoscreen/releases)</p>\n<p><a href=\"https://img.shields.io/github/v/release/FaserF/ha-db_infoscreen?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Release</a>](https://github.com/FaserF/ha-db_infoscreen/releases)</p>\n<p><a href=\"https://img.shields.io/github/license/FaserF/ha-db_infoscreen.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![License</a>](LICENSE)</p>\n<p><a href=\"https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Home Assistant Marketplace (fka HACS)</a>](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-db_infoscreen&amp;category=integration)</p>\n<p><a href=\"https://my.home-assistant.io/badges/config_flow_start.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![Add to Home Assistant</a>](https://my.home-assistant.io/redirect/config_flow_start/?domain=db_infoscreen)</p>\n<p><a href=\"https://img.shields.io/badge/docs-Material--MkDocs-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Documentation</a>](https://faserf.github.io/ha-db_infoscreen/)</p>"
+			html: "<p>  &lt;img src=&quot;https://capsule-render.vercel.app/api?type=waving&amp;color=03a9f4&amp;height=200&amp;section=header&amp;text=db-infoscreen&amp;fontSize=44&amp;fontColor=ffffff&amp;fontAlignY=40&amp;desc=db-infoscreen%20Homeassistant%20fetching%20%28superior%20of%20ha-deutschebahn%29&amp;descAlignY=68&amp;descSize=18&quot; alt=&quot;db-infoscreen Banner&quot; width=&quot;100%&quot;&gt;</p>\n<p><a href=\"https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml/badge.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![CI</a>](https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml)</p>\n<p><a href=\"https://img.shields.io/github/downloads/FaserF/ha-db_infoscreen/latest/db_infoscreen.zip?label=Downloads%20(Current%20release\" target=\"_blank\" rel=\"noopener noreferrer\">![Downloads (Current release)</a>&amp;style=flat-square)](https://github.com/FaserF/ha-db_infoscreen/releases)</p>\n<p><a href=\"https://img.shields.io/github/v/release/FaserF/ha-db_infoscreen?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Release</a>](https://github.com/FaserF/ha-db_infoscreen/releases)</p>\n<p><a href=\"https://img.shields.io/github/license/FaserF/ha-db_infoscreen.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![License</a>](LICENSE)</p>\n<p><a href=\"https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Home Assistant Marketplace (fka HACS)</a>](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-db_infoscreen&amp;category=integration)</p>\n<p><a href=\"https://my.home-assistant.io/badges/config_flow_start.svg\" target=\"_blank\" rel=\"noopener noreferrer\">![Add to Home Assistant</a>](https://my.home-assistant.io/redirect/config_flow_start/?domain=db_infoscreen)</p>\n<p><a href=\"https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square\" target=\"_blank\" rel=\"noopener noreferrer\">![Documentation</a>](https://faserf.github.io/ha-db_infoscreen/)</p>\n<p>db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)</p>"
 		},
 		{
 			id: "quick-links",
 			title: "🧭 Quick Links",
-			html: "<p>| | | | |</p>\n<p>| :--- | :--- | :--- | :--- |</p>\n<p>| <a href=\"https://faserf.github.io/ha-db_infoscreen/\" target=\"_blank\" rel=\"noopener noreferrer\">📖 Docs</a> | [✨ Features](#-features) | [📦 Installation](#-installation) | <a href=\"https://github.com/FaserF/ha-db_infoscreen/issues\" target=\"_blank\" rel=\"noopener noreferrer\">🐛 Issues</a> |</p>\n<p>| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |</p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p>  &lt;img src=&quot;docs/images/logo.png&quot; alt=&quot;Logo&quot; width=&quot;200px&quot;&gt;</p>\n<p>  &lt;h1&gt;DB-Infoscreen for Home Assistant 🚆&lt;/h1&gt;</p>\n<p>  &lt;p&gt;&lt;strong&gt;A comprehensive departure board integration for Home Assistant.&lt;/strong&gt;&lt;/p&gt;</p>\n<p>&lt;/div&gt;</p>\n<p>---</p>"
+			html: "<p>| | | | |</p>\n<p>| :--- | :--- | :--- | :--- |</p>\n<p>| <a href=\"https://faserf.github.io/ha-db_infoscreen/\" target=\"_blank\" rel=\"noopener noreferrer\">📖 Docs</a> | [✨ Features](#-features) | [📦 Installation](#-installation) | <a href=\"https://github.com/FaserF/ha-db_infoscreen/issues\" target=\"_blank\" rel=\"noopener noreferrer\">🐛 Issues</a> |</p>\n<p>| <a href=\"https://fabiseitz.de/ha\" target=\"_blank\" rel=\"noopener noreferrer\">🏠 All HA Projects</a> | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |</p>"
 		},
 		{
-			id: "support-this-project",
-			title: "❤️ Support This Project",
-			html: "<p>&gt; I maintain this integration in my <strong>free time alongside my regular job</strong> — bug hunting, new features, and testing on real hardware. Test devices cost money, and every donation helps me stay independent and free up more time for open-source work.</p>\n<p>&gt;</p>\n<p>&gt; Donations are completely voluntary — but the more support I receive, the less I depend on other income sources and the more time I can realistically invest into these GitHub projects. 💪</p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p>&lt;/div&gt;</p>\n<p>---</p>\n<p>The <code>db-infoscreen</code> integration provides detailed <strong>departure times</strong> and train information for a given station directly in Home Assistant. Aggregating data from multiple sources (primarily <strong>Deutsche Bahn IRIS-TTS</strong>), it offers a powerful and comprehensive departure board for stations across Germany and Europe.</p>\n<p>📚 <strong><a href=\"https://faserf.github.io/ha-db_infoscreen/\" target=\"_blank\" rel=\"noopener noreferrer\">View the Full Documentation</a></strong></p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p>  &lt;img src=&quot;docs/images/sensor.png&quot; alt=&quot;Departure Board&quot; width=&quot;600px&quot;&gt;</p>\n<p>&lt;/div&gt;</p>"
+			id: "documentation-guides",
+			title: "📖 Documentation & Guides",
+			html: "<p>&gt; Browse the interactive documentation UI at <strong><a href=\"https://faserf.github.io/ha-db_infoscreen/\" target=\"_blank\" rel=\"noopener noreferrer\">https://faserf.github.io/ha-db_infoscreen/</a></strong> — featuring full-text search, dark/light mode, configuration guides, and FAQ.</p>\n<p><a href=\"https://faserf.github.io/ha-db_infoscreen/installation/\" target=\"_blank\" rel=\"noopener noreferrer\">📦 Installation</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/configuration/\" target=\"_blank\" rel=\"noopener noreferrer\">⚙️ Configuration</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/troubleshooting/\" target=\"_blank\" rel=\"noopener noreferrer\">🛠️ Troubleshooting</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/development/\" target=\"_blank\" rel=\"noopener noreferrer\">🧪 Development</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/security/\" target=\"_blank\" rel=\"noopener noreferrer\">🛡️ Security</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/advanced/\" target=\"_blank\" rel=\"noopener noreferrer\">📄 Advanced</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/automations/\" target=\"_blank\" rel=\"noopener noreferrer\">📄 Automations</a> · <a href=\"https://faserf.github.io/ha-db_infoscreen/data-sources/\" target=\"_blank\" rel=\"noopener noreferrer\">📄 Data Sources</a></p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p>  &lt;img src=&quot;docs/images/logo.png&quot; alt=&quot;Logo&quot; width=&quot;200px&quot;&gt;</p>\n<p>  &lt;h1&gt;DB-Infoscreen for Home Assistant 🚆&lt;/h1&gt;</p>\n<p>  &lt;p&gt;&lt;strong&gt;A comprehensive departure board integration for Home Assistant.&lt;/strong&gt;&lt;/p&gt;</p>\n<p>&lt;/div&gt;</p>\n<p>---</p>"
 		},
 		{
 			id: "self-hosting-the-dbf-backend",
@@ -633,12 +634,12 @@ var U = {
 		{
 			id: "installation",
 			title: "📦 Installation",
-			html: "<h4>Home Assistant Marketplace (fka HACS) (Recommended)</h4>\n<p>1. Open <strong>Home Assistant Marketplace</strong> (or <strong>HACS</strong>) in Home Assistant.</p>\n<p>2. Search for <strong>ha-db_infoscreen</strong> (or add <code>https://github.com/FaserF/ha-db_infoscreen</code> as a custom repository).</p>\n<p>3. Download the integration and restart Home Assistant.</p>\n<p>4. Add the integration via <strong>Settings → Devices &amp; Services → Add Integration</strong> (<code>db_infoscreen</code>).</p>"
+			html: "<h4>Home Assistant Marketplace (fka HACS) (Recommended)</h4>\n<p>1. Open <strong>Home Assistant Marketplace</strong> (or <strong>HACS</strong>) in Home Assistant.</p>\n<p>2. Search for <strong>ha-db_infoscreen</strong> (or add <code>https://github.com/FaserF/ha-db_infoscreen</code> as a custom repository).</p>\n<p>3. Download the integration and restart Home Assistant.</p>\n<p>4. Add the integration via <strong>Settings → Devices &amp; Services → Add Integration</strong> (<code>db_infoscreen</code>).</p>\n<p>&gt; 💡 <strong>Browse all FaserF Home Assistant integrations &amp; add-ons:</strong> <a href=\"https://fabiseitz.de/ha\" target=\"_blank\" rel=\"noopener noreferrer\">https://fabiseitz.de/ha</a></p>"
 		},
 		{
 			id: "support-this-project",
 			title: "❤️ Support This Project",
-			html: "<p>&gt; I maintain this project in my <strong>free time</strong> — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.</p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p><a href=\"https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&amp;logo=github-sponsors&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Sponsors</a>](https://github.com/sponsors/FaserF)&amp;nbsp;&amp;nbsp;</p>\n<p><a href=\"https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![PayPal</a>](https://paypal.me/FaserF)</p>\n<p>&lt;/div&gt;</p>"
+			html: "<p>&gt; I maintain this project in my <strong>free time</strong> — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.</p>\n<p>&lt;div align=&quot;center&quot;&gt;</p>\n<p><a href=\"https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&amp;logo=github-sponsors&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![GitHub Sponsors</a>](https://github.com/sponsors/FaserF)&amp;nbsp;&amp;nbsp;</p>\n<p><a href=\"https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&amp;logo=paypal&amp;logoColor=white\" target=\"_blank\" rel=\"noopener noreferrer\">![PayPal</a>](https://paypal.me/FaserF)</p>\n<p>&lt;/div&gt;</p>\n<p>More sponsorship options: <a href=\"https://fabiseitz.de/sponsor.html\" target=\"_blank\" rel=\"noopener noreferrer\">https://fabiseitz.de/sponsor.html</a></p>"
 		},
 		{
 			id: "autonomous-agent-commands",
@@ -901,7 +902,7 @@ var U = {
 		},
 		flatDescriptions: {}
 	}
-}, Oe = [
+}, an = [
 	{
 		id: "glass",
 		label: "FaserF Glass"
@@ -914,21 +915,15 @@ var U = {
 		id: "minimal",
 		label: "Minimal"
 	}
-], ke = "faserf_ui_theme";
-function Ae() {
+], on = "faserf_ui_theme";
+function sn() {
 	try {
-		let e = globalThis.localStorage?.getItem(ke);
+		let e = globalThis.localStorage?.getItem(on);
 		if (e === "oled" || e === "minimal" || e === "glass") return e;
 	} catch {}
 	return "glass";
 }
-function je(e, t) {
-	try {
-		globalThis.localStorage?.setItem(ke, e);
-	} catch {}
-	return t && t.setAttribute("data-faserf-theme", e), e;
-}
-var Me = o`
+var cn = o`
   :host {
     --ha-ui-spring: var(--faserf-spring, cubic-bezier(0.22, 1, 0.36, 1));
     --ha-ui-spring-fast: var(--faserf-spring-fast, 180ms cubic-bezier(0.22, 1, 0.36, 1));
@@ -1038,7 +1033,7 @@ var Me = o`
       transition: none !important;
     }
   }
-`, Ne = o`
+`, ln = o`
   :host {
     display: block;
     min-height: 100vh;
@@ -1545,19 +1540,7 @@ var Me = o`
     }
   }
 `;
-function Pe(e) {
-	e.dispatchEvent(new CustomEvent("hass-toggle-menu", {
-		bubbles: !0,
-		composed: !0
-	}));
-	try {
-		((window.parent?.document)?.querySelector("home-assistant"))?.dispatchEvent(new CustomEvent("hass-toggle-menu", {
-			bubbles: !0,
-			composed: !0
-		}));
-	} catch {}
-}
-function Fe() {
+function un() {
 	try {
 		if (window.parent && window.parent !== window) {
 			if (window.parent.history.length > 1) {
@@ -1570,12 +1553,11 @@ function Fe() {
 	} catch {}
 	window.history.length > 1 ? window.history.back() : window.location.assign("/");
 }
-function Ie(e) {
-	let t = Ae();
-	return e.setAttribute("data-faserf-theme", t), t;
-}
-function Le(e) {
-	e.host.hasAttribute("data-faserf-theme") || Ie(e.host);
+function dn(e) {
+	e.host.hasAttribute("data-faserf-theme") || function(e) {
+		let t = sn();
+		return e.setAttribute("data-faserf-theme", t), t;
+	}(e.host);
 	let t = e.showSidebarToggle ?? !0, n = e.showBack ?? !0;
 	return j`
     <header class="ha-topbar">
@@ -1585,7 +1567,18 @@ function Le(e) {
                 class="ha-icon-btn"
                 title="Toggle Home Assistant sidebar"
                 aria-label="Toggle Home Assistant sidebar"
-                @click=${() => Pe(e.host)}
+                @click=${() => function(e) {
+		e.dispatchEvent(new CustomEvent("hass-toggle-menu", {
+			bubbles: !0,
+			composed: !0
+		}));
+		try {
+			((window.parent?.document)?.querySelector("home-assistant"))?.dispatchEvent(new CustomEvent("hass-toggle-menu", {
+				bubbles: !0,
+				composed: !0
+			}));
+		} catch {}
+	}(e.host)}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
@@ -1597,7 +1590,7 @@ function Le(e) {
                 class="ha-icon-btn"
                 title="Back to Home Assistant"
                 aria-label="Back to Home Assistant"
-                @click=${() => e.onBack ? e.onBack() : Fe()}
+                @click=${() => e.onBack ? e.onBack() : un()}
               >
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
@@ -1613,7 +1606,7 @@ function Le(e) {
     </header>
   `;
 }
-function Re(e, t, n, r = "Panel sections", i) {
+function er(e, t, n, r = "Panel sections", i) {
 	let a = j`
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
@@ -1648,7 +1641,7 @@ function Re(e, t, n, r = "Panel sections", i) {
     </div>
   `;
 }
-function ze(e, t = typeof window < "u" ? window.location.search : "") {
+function tr(e, t = typeof window < "u" ? window.location.search : "") {
 	let n = new URLSearchParams(t), r = n.get("config_entry") || void 0, i = (n.get("tab") || n.get("view") || "").toLowerCase();
 	if (r || i === "settings" || i === "config") return {
 		tab: "system",
@@ -1683,17 +1676,17 @@ function ze(e, t = typeof window < "u" ? window.location.search : "") {
 	};
 }
 // node_modules/lit-html/directive.js
-var Be = {
+var nr = {
 	ATTRIBUTE: 1,
 	CHILD: 2,
 	PROPERTY: 3,
 	BOOLEAN_ATTRIBUTE: 4,
 	EVENT: 5,
 	ELEMENT: 6
-}, Ve = (e) => (...t) => ({
+}, rr = (e) => (...t) => ({
 	_$litDirective$: e,
 	values: t
-}), He = class {
+}), ir = class {
 	constructor(e) {}
 	get _$AU() {
 		return this._$AM._$AU;
@@ -1707,9 +1700,9 @@ var Be = {
 	update(e, t) {
 		return this.render(...t);
 	}
-}, Ue = class extends He {
+}, ar = class extends ir {
 	constructor(e) {
-		if (super(e), this.it = P, e.type !== Be.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
+		if (super(e), this.it = P, e.type !== nr.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
 	}
 	render(e) {
 		if (e === P || e == null) return this._t = void 0, this.it = e;
@@ -1725,8 +1718,8 @@ var Be = {
 		};
 	}
 };
-Ue.directiveName = "unsafeHTML", Ue.resultType = 1;
-var We = Ve(Ue), Ge = o`
+ar.directiveName = "unsafeHTML", ar.resultType = 1;
+var or = rr(ar), sr = o`
   .ha-glass-card {
     background: var(--ha-ui-glass-bg);
     border: 1px solid var(--ha-ui-glass-border);
@@ -1958,14 +1951,14 @@ function G(e) {
     </section>
   `;
 }
-function Ke(e = 4, t = 88) {
+function cr(e = 4, t = 88) {
 	return j`
     <div class="ha-kpi-grid" aria-busy="true" aria-label="Loading">
       ${Array.from({ length: e }).map(() => j`<div class="ha-ui-skeleton" style="height:${t}px"></div>`)}
     </div>
   `;
 }
-function qe(e = 4, t = 44) {
+function lr(e = 4, t = 44) {
 	return j`
     <div style="display:flex;flex-direction:column;gap:8px" aria-busy="true">
       ${Array.from({ length: e }).map(() => j`<div class="ha-ui-skeleton" style="height:${t}px"></div>`)}
@@ -1982,7 +1975,7 @@ function K(e) {
   `;
 }
 // node_modules/@faserf/ha-ui/dist/ha-ui/about-view.js
-var Je = o`
+var ur = o`
   .ha-subtabs {
     display: flex;
     flex-wrap: wrap;
@@ -2073,13 +2066,13 @@ var Je = o`
     color: var(--accent);
   }
 `;
-async function Ye(e) {
+async function dr(e) {
 	if (!e) return [];
 	let t = await fetch(`https://api.github.com/repos/${e}/issues?state=open&per_page=8`, { headers: { Accept: "application/vnd.github+json" } });
 	if (!t.ok) throw Error(`GitHub API ${t.status}`);
 	return (await t.json()).filter((e) => !e.pull_request);
 }
-function Xe(e, t, n, r) {
+function ei(e, t, n, r) {
 	let i = e.issueTracker ? `${e.issueTracker.replace(/\/$/, "")}/new/choose` : "";
 	return j`
     <div class="ha-tab-enter">
@@ -2143,11 +2136,11 @@ function Xe(e, t, n, r) {
                     </div>
                   ` : P}
             </div>
-          ` : t.subTab === "readme" ? Ze(e, t, n) : Qe(e, t, i, r)}
+          ` : t.subTab === "readme" ? ti(e, t, n) : ni(e, t, i, r)}
     </div>
   `;
 }
-function Ze(e, t, n) {
+function ti(e, t, n) {
 	if (!e.readmeSections.length) return K({
 		title: "No README found",
 		subtitle: "Add a README.md to the repository root."
@@ -2166,12 +2159,12 @@ function Ze(e, t, n) {
     </div>
     <div class="ha-glass-card ha-md">
       <h3 style="margin:0 0 8px;font-size:1.05rem">${r.title}</h3>
-      ${We(r.html)}
+      ${or(r.html)}
     </div>
   `;
 }
-function Qe(e, t, n, r) {
-	if (t.issuesLoading) return qe(4, 52);
+function ni(e, t, n, r) {
+	if (t.issuesLoading) return lr(4, 52);
 	if (t.issuesError) return K({
 		title: "Could not load GitHub issues",
 		subtitle: t.issuesError,
@@ -2399,7 +2392,7 @@ o`
     }
   `;
 // node_modules/@faserf/ha-ui/dist/ha-ui/config-view.js
-var $e = o`
+var ri = o`
   .ha-cfg-field {
     display: flex;
     flex-direction: column;
@@ -2610,7 +2603,7 @@ function q(e) {
 	}
 	return t;
 }
-async function et(e, t, n) {
+async function ii(e, t, n) {
 	let r = await e.callApi("GET", `config/config_entries/entry?domain=${encodeURIComponent(t)}`);
 	if (!r.length) return {
 		entries: [],
@@ -2650,23 +2643,23 @@ async function et(e, t, n) {
 		error: ""
 	};
 }
-async function tt(e, t, n) {
+async function ai(e, t, n) {
 	return e.callApi("POST", `config/config_entries/options/flow/${t}`, n);
 }
-async function nt(e, t) {
+async function oi(e, t) {
 	await e.callApi("POST", `config/config_entries/entry/${encodeURIComponent(t)}/reload`);
 }
 function J(e) {
 	return e.replace(/_/g, " ").replace(/\b\w/g, (e) => e.toUpperCase());
 }
-function rt(e, t, n, r, i) {
+function si(e, t, n, r, i) {
 	let a = t ? n?.fieldDocs?.steps?.[t] : void 0, o = r && t ? i?.[`component.${r}.options.step.${t}.data.${e}`] : void 0, s = r && t ? i?.[`component.${r}.options.step.${t}.data_description.${e}`] : void 0;
 	return {
 		label: o || a?.data?.[e] || n?.fieldDocs?.flatLabels?.[e] || J(e),
 		description: s || a?.dataDescriptions?.[e] || n?.fieldDocs?.flatDescriptions?.[e] || void 0
 	};
 }
-function it(e, t, n, r) {
+function ci(e, t, n, r) {
 	if (!n) return P;
 	let i = r?.meta, a = [`Type: ${e.type || "custom"}`];
 	e.default !== void 0 && e.default !== "" && a.push(`Default: ${String(e.default)}`);
@@ -2701,23 +2694,8 @@ function it(e, t, n, r) {
     </div>
   `;
 }
-function at(e, t, n) {
-	return n ? j`
-    <button
-      type="button"
-      class="ha-cfg-info-btn ${t ? "active" : ""}"
-      title="Show setting details & documentation"
-      aria-expanded=${t ? "true" : "false"}
-      @click=${(t) => {
-		t.preventDefault(), t.stopPropagation(), n(e);
-	}}
-    >
-      i
-    </button>
-  ` : P;
-}
-function ot(e, t, n, r, i, a, o) {
-	let s = Ae(), c = a ? j`
+function li(e, t, n, r, i, a, o) {
+	let s = sn(), c = a ? j`
         <div class="ha-glass-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <div>
@@ -2725,12 +2703,17 @@ function ot(e, t, n, r, i, a, o) {
               <div style="font-size:0.82rem;color:var(--muted);margin-top:2px">Choose your preferred theme preset.</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              ${Oe.map((e) => j`
+              ${an.map((e) => j`
                   <button
                     class="ha-ui-btn ${s === e.id ? "primary" : ""}"
                     style="padding:6px 12px;font-size:0.78rem"
                     @click=${() => {
-		je(e.id, a), a.requestUpdate?.();
+		(function(e, t) {
+			try {
+				globalThis.localStorage?.setItem(on, e);
+			} catch {}
+			return t && t.setAttribute("data-faserf-theme", e), e;
+		})(e.id, a), a.requestUpdate?.();
 	}}
                   >
                     ${e.label}
@@ -2740,7 +2723,7 @@ function ot(e, t, n, r, i, a, o) {
           </div>
         </div>
       ` : P;
-	if (t.loading) return j`${c}${qe(4, 54)}`;
+	if (t.loading) return j`${c}${lr(4, 54)}`;
 	let l = t.entries ?? [];
 	if (!l.length) return j`${c}${K({
 		title: "No Config Entries Found",
@@ -2799,39 +2782,9 @@ function ot(e, t, n, r, i, a, o) {
 		subtitle: d.reason ? `Reason: ${d.reason}` : "The configuration flow ended.",
 		actionLabel: "Restart Flow",
 		onAction: () => i(u.entry_id)
-	}) : d?.type === "menu" && d.menu_options ? st(d, m, p?.description, o) : f.length ? j`
-                    <div class="ha-cfg-step-head">
-                      <div>
-                        <strong style="font-size:0.96rem">${m}</strong>
-                        ${p?.description ? j`<div style="font-size:0.8rem;color:var(--muted);margin-top:2px">${p.description}</div>` : P}
-                      </div>
-                      ${(t.stepHistory?.length ?? 0) > 1 ? W(`Step ${t.stepHistory?.length}`, "accent") : P}
-                    </div>
-                    ${d?.errors?.base ? j`<div class="ha-cfg-err" style="margin-bottom:10px">${d.errors.base}</div>` : P}
-                    ${f.map((e) => ct(e, t.values[e.name], t, d?.step_id, d?.errors?.[e.name], n, o))}
-                    ${t.error ? j`<div class="ha-cfg-err" style="margin-bottom:10px">${t.error}</div>` : P}
-                    ${t.savedMsg ? j`<div style="color:var(--pos);font-size:0.84rem;margin-bottom:10px">${t.savedMsg}</div>` : P}
-                    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
-                      <button class="ha-ui-btn" ?disabled=${t.saving} @click=${() => i(u.entry_id)}>
-                        Reset
-                      </button>
-                      <button class="ha-ui-btn primary" ?disabled=${t.saving} @click=${r}>
-                        ${t.saving ? "Applying..." : "Save & Continue"}
-                      </button>
-                    </div>
-                  ` : K({
-		title: "No Inline Options Available",
-		subtitle: "This integration uses entity-based or zero-config settings.",
-		actionLabel: "Open in HA Settings",
-		onAction: () => window.parent?.location?.assign(`/config/integrations/integration/${e}`)
-	})}
-      </div>
-    </div>
-  `;
-}
-function st(e, t, n, r) {
-	let i = e.menu_options ?? [], a = Array.isArray(i) ? i.map((e) => [e, J(e)]) : Object.entries(i).map(([e, t]) => [e, String(t)]);
-	return j`
+	}) : d?.type === "menu" && d.menu_options ? function(e, t, n, r) {
+		let i = e.menu_options ?? [], a = Array.isArray(i) ? i.map((e) => [e, J(e)]) : Object.entries(i).map(([e, t]) => [e, String(t)]);
+		return j`
     <div class="ha-cfg-step-head">
       <div>
         <strong style="font-size:0.96rem">${t}</strong>
@@ -2852,9 +2805,52 @@ function st(e, t, n, r) {
         `)}
     </div>
   `;
+	}(d, m, p?.description, o) : f.length ? j`
+                    <div class="ha-cfg-step-head">
+                      <div>
+                        <strong style="font-size:0.96rem">${m}</strong>
+                        ${p?.description ? j`<div style="font-size:0.8rem;color:var(--muted);margin-top:2px">${p.description}</div>` : P}
+                      </div>
+                      ${(t.stepHistory?.length ?? 0) > 1 ? W(`Step ${t.stepHistory?.length}`, "accent") : P}
+                    </div>
+                    ${d?.errors?.base ? j`<div class="ha-cfg-err" style="margin-bottom:10px">${d.errors.base}</div>` : P}
+                    ${f.map((e) => ui(e, t.values[e.name], t, d?.step_id, d?.errors?.[e.name], n, o))}
+                    ${t.error ? j`<div class="ha-cfg-err" style="margin-bottom:10px">${t.error}</div>` : P}
+                    ${t.savedMsg ? j`<div style="color:var(--pos);font-size:0.84rem;margin-bottom:10px">${t.savedMsg}</div>` : P}
+                    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+                      <button class="ha-ui-btn" ?disabled=${t.saving} @click=${() => i(u.entry_id)}>
+                        Reset
+                      </button>
+                      <button class="ha-ui-btn primary" ?disabled=${t.saving} @click=${r}>
+                        ${t.saving ? "Applying..." : "Save & Continue"}
+                      </button>
+                    </div>
+                  ` : K({
+		title: "No Inline Options Available",
+		subtitle: "This integration uses entity-based or zero-config settings.",
+		actionLabel: "Open in HA Settings",
+		onAction: () => window.parent?.location?.assign(`/config/integrations/integration/${e}`)
+	})}
+      </div>
+    </div>
+  `;
 }
-function ct(e, t, n, r, i, a, o) {
-	let { label: s, description: c } = rt(e.name, r, o?.meta, o?.meta?.domain, n.liveTranslations), l = !!n.openInfoKeys?.[e.name], u = at(e.name, l, o?.onToggleInfo), d = it(e, c, l, o), f = i ? j`<div class="ha-cfg-err">${i}</div>` : P;
+function ui(e, t, n, r, i, a, o) {
+	let { label: s, description: c } = si(e.name, r, o?.meta, o?.meta?.domain, n.liveTranslations), l = !!n.openInfoKeys?.[e.name], u = function(e, t, n) {
+		return n ? j`
+    <button
+      type="button"
+      class="ha-cfg-info-btn ${t ? "active" : ""}"
+      title="Show setting details & documentation"
+      aria-expanded=${t ? "true" : "false"}
+      @click=${(t) => {
+			t.preventDefault(), t.stopPropagation(), n(e);
+		}}
+    >
+      i
+    </button>
+  ` : P;
+	}(e.name, l, o?.onToggleInfo), d = ci(e, c, l, o), f = i ? j`<div class="ha-cfg-err">${i}</div>` : P;
 	if (e.type === "boolean" || e.selector?.boolean !== void 0) return j`
       <div class="ha-cfg-toggle-card">
         <div class="ha-cfg-toggle-top">
@@ -3083,7 +3079,7 @@ function ct(e, t, n, r, i, a, o) {
   `;
 }
 // node_modules/@faserf/ha-ui/dist/ha-ui/controls.js
-var lt = o`
+var di = o`
   .ha-filter-bar {
     display: flex;
     flex-direction: column;
@@ -3303,7 +3299,7 @@ var lt = o`
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--neg) 22%, transparent);
   }
 `;
-function ut(e) {
+function ea(e) {
 	return j`
     <div class="ha-filter-bar">
       <div class="ha-filter-top">
@@ -3338,7 +3334,7 @@ function ut(e) {
     </div>
   `;
 }
-function dt(e, t = "info", n, r, i) {
+function ta(e, t = "info", n, r, i) {
 	return e ? j`
     <div class="ha-toast ${t === "info" ? "" : t}" role="status" aria-live="polite">
       <span>${e}</span>
@@ -3350,7 +3346,7 @@ function dt(e, t = "info", n, r, i) {
   ` : P;
 }
 // node_modules/@faserf/ha-ui/dist/ha-ui/overview-view.js
-var ft = o`
+var na = o`
   .ha-ov-kpi-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -3488,7 +3484,7 @@ var ft = o`
     max-width: 150px;
   }
 `;
-async function pt(e, t) {
+async function ra(e, t) {
 	if (!e.callWS) return {
 		entities: Object.keys(e.states ?? {}).filter((e) => e.includes(t)).map((e) => ({
 			entity_id: e,
@@ -3506,11 +3502,11 @@ async function pt(e, t) {
 		error: ""
 	};
 }
-function mt(e, t) {
+function ia(e, t) {
 	let n = e.toLowerCase();
 	return n === "unavailable" || n === "unknown" || n === "error" || n === "problem" ? "neg" : n === "on" || n === "connected" || n === "ok" || n === "home" || n === "active" ? "pos" : n === "off" || n === "idle" || n === "standby" || n === "not_home" ? "neutral" : t === "update" && n === "on" ? "warn" : "accent";
 }
-function ht(e) {
+function aa(e) {
 	if (e == null) return "—";
 	if (typeof e == "object") try {
 		return JSON.stringify(e, null, 2);
@@ -3534,21 +3530,21 @@ async function Y(e, t, n, r, i) {
 		i.onStateChange({ busyEntityId: void 0 });
 	}
 }
-function gt(e, t) {
+function oa(e, t) {
 	e && e.dispatchEvent(new CustomEvent("hass-more-info", {
 		detail: { entityId: t },
 		bubbles: !0,
 		composed: !0
 	}));
 }
-async function _t(e, t) {
+async function sa(e, t) {
 	try {
 		await navigator.clipboard?.writeText(e), t.onNotify?.(`Copied ${e}`);
 	} catch {
 		t.onNotify?.(e);
 	}
 }
-function vt(e, t, n, r, i, a) {
+function ca(e, t, n, r, i, a) {
 	if (!t || !e.callService || t.state === "unavailable") return P;
 	let [o] = n.split(".");
 	if (o === "switch" || o === "light" || o === "input_boolean") {
@@ -3598,8 +3594,8 @@ function vt(e, t, n, r, i, a) {
       />
     ` : P;
 }
-function yt(e, t, n, r, i) {
-	if (n.loading && !n.entities.length) return j`<div class="ha-tab-enter">${i?.headerSlot ?? P}${Ke(3, 92)}</div>`;
+function la(e, t, n, r, i) {
+	if (n.loading && !n.entities.length) return j`<div class="ha-tab-enter">${i?.headerSlot ?? P}${cr(3, 92)}</div>`;
 	if (n.error) return K({
 		title: "Could not load integration entities",
 		subtitle: n.error,
@@ -3669,7 +3665,7 @@ function yt(e, t, n, r, i) {
 
       ${i?.beforeDevicesSlot ?? P}
 
-      ${ut({
+      ${ea({
 		query: n.query,
 		placeholder: "Search entities, states, or IDs...",
 		onQueryChange: (e) => r.onStateChange({ query: e }),
@@ -3699,24 +3695,24 @@ function yt(e, t, n, r, i) {
 			return j`
                       <div class="ha-ov-ent-row">
                         <div class="ha-ov-ent-main">
-                          <div class="ha-ov-ent-info" style="cursor:pointer" @click=${(e) => gt(e.currentTarget, t.entity_id)}>
+                          <div class="ha-ov-ent-info" style="cursor:pointer" @click=${(e) => oa(e.currentTarget, t.entity_id)}>
                             <div class="ha-ov-ent-name">${s}</div>
                             <div class="ha-ov-ent-id">${t.entity_id}</div>
                           </div>
                           <div class="ha-ov-ent-actions">
-                            ${e ? vt(e, i, t.entity_id, o, n.busyEntityId === t.entity_id, r) : P}
-                            ${W(`${c}${l}`, mt(c, o))}
+                            ${e ? ca(e, i, t.entity_id, o, n.busyEntityId === t.entity_id, r) : P}
+                            ${W(`${c}${l}`, ia(c, o))}
                             <button
                               class="ha-ov-inline-btn"
                               title="Copy Entity ID"
-                              @click=${() => void _t(t.entity_id, r)}
+                              @click=${() => void sa(t.entity_id, r)}
                             >
                               Copy ID
                             </button>
                             <button
                               class="ha-ov-inline-btn"
                               title="Open HA History & More Info"
-                              @click=${(e) => gt(e.currentTarget, t.entity_id)}
+                              @click=${(e) => oa(e.currentTarget, t.entity_id)}
                             >
                               Details
                             </button>
@@ -3740,7 +3736,7 @@ function yt(e, t, n, r, i) {
                                         ${d.map(([e, t]) => j`
                                             <div class="ha-ov-attr-item">
                                               <span class="ha-ov-attr-k">${e}</span>
-                                              <span class="ha-ov-attr-v">${ht(t)}</span>
+                                              <span class="ha-ov-attr-v">${aa(t)}</span>
                                             </div>
                                           `)}
                                       </div>
@@ -3769,7 +3765,7 @@ function yt(e, t, n, r, i) {
   `;
 }
 // node_modules/@faserf/ha-ui/dist/ha-ui/panel-base.js
-var bt, X = function(e, t, n, r) {
+var ua, X = function(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
 	else for (var s = e.length - 1; s >= 0; s--) (o = e[s]) && (a = (i < 3 ? o(a) : i > 3 ? o(t, n, a) : o(t, n)) || a);
@@ -3801,7 +3797,7 @@ var bt, X = function(e, t, n, r) {
 			...this._about,
 			readmeSectionId: e.readmeSections[0]?.id ?? "overview"
 		};
-		let t = ze(e.panelConfig);
+		let t = tr(e.panelConfig);
 		this._tab = t.tab, this._sysTab = t.sysTab, this._preferredEntryId = t.entryId;
 	}
 	disconnectedCallback() {
@@ -3823,7 +3819,7 @@ var bt, X = function(e, t, n, r) {
 				error: ""
 			};
 			try {
-				let e = await pt(this.hass, this.repoMeta.domain);
+				let e = await ra(this.hass, this.repoMeta.domain);
 				this._overview = {
 					...this._overview,
 					...e
@@ -3849,7 +3845,7 @@ var bt, X = function(e, t, n, r) {
 				savedMsg: ""
 			};
 			try {
-				let t = await et(this.hass, this.repoMeta.domain, e);
+				let t = await ii(this.hass, this.repoMeta.domain, e);
 				this._cfg = {
 					...this._cfg,
 					...t
@@ -3873,7 +3869,7 @@ var bt, X = function(e, t, n, r) {
 				savedMsg: ""
 			};
 			try {
-				let n = await tt(this.hass, t, e ?? this._cfg.values);
+				let n = await ai(this.hass, t, e ?? this._cfg.values);
 				if (n.type === "form" || n.type === "menu") {
 					let e = [...this._cfg.stepHistory ?? [], n.step_id || n.type];
 					this._cfg = {
@@ -3906,7 +3902,7 @@ var bt, X = function(e, t, n, r) {
 				error: ""
 			};
 			try {
-				await nt(this.hass, e), this.showToast("Integration entry reloaded."), await this._loadConfig(e), await this._loadOverview();
+				await oi(this.hass, e), this.showToast("Integration entry reloaded."), await this._loadConfig(e), await this._loadOverview();
 			} catch (e) {
 				this._cfg = {
 					...this._cfg,
@@ -3927,7 +3923,7 @@ var bt, X = function(e, t, n, r) {
 			issuesError: ""
 		};
 		try {
-			let e = await Ye(this.repoMeta.githubRepo);
+			let e = await dr(this.repoMeta.githubRepo);
 			this._about = {
 				...this._about,
 				issues: e,
@@ -3968,7 +3964,7 @@ var bt, X = function(e, t, n, r) {
 		n && i.push(a), r && i.push(o);
 		let s = n ? "overview" : "custom", c = this._tab === "system" ? s : this._tab, l = M`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6M12 9v6"/></svg>`;
 		return j`
-      ${Le({
+      ${dn({
 			host: this,
 			title: e.name || t?.title || e.domain,
 			icon: l,
@@ -3980,7 +3976,7 @@ var bt, X = function(e, t, n, r) {
       <div class="ha-content">
         ${this._tab === "overview" && n ? j`
               ${this.renderHomeSection()}
-              ${yt(this.hass, e, this._overview, this.getOverviewCallbacks(), this.getOverviewSlots())}
+              ${la(this.hass, e, this._overview, this.getOverviewCallbacks(), this.getOverviewSlots())}
             ` : this._tab === "custom" && r ? j`${this.renderCustomSection()}` : j`
                 <div class="ha-subtabs">
                   <button
@@ -3996,7 +3992,7 @@ var bt, X = function(e, t, n, r) {
                     About &amp; README
                   </button>
                 </div>
-                ${this._sysTab === "config" ? ot(e.domain, this._cfg, (e, t) => {
+                ${this._sysTab === "config" ? li(e.domain, this._cfg, (e, t) => {
 			this._cfg = {
 				...this._cfg,
 				values: {
@@ -4034,7 +4030,7 @@ var bt, X = function(e, t, n, r) {
 				}, this._openSystem("about");
 			},
 			onReloadEntry: (e) => void this._reloadEntry(e)
-		}) : Xe(e, this._about, (e) => {
+		}) : ei(e, this._about, (e) => {
 			this._about = {
 				...this._about,
 				...e
@@ -4042,10 +4038,10 @@ var bt, X = function(e, t, n, r) {
 		}, () => void this._loadIssues())}
               `}
       </div>
-      ${this._toast ? dt(this._toast, "info", void 0, void 0, () => {
+      ${this._toast ? ta(this._toast, "info", void 0, void 0, () => {
 			this._toast = "";
 		}) : P}
-      ${Re(i, c, (e) => {
+      ${er(i, c, (e) => {
 			this._tab = e;
 		}, "Navigation", {
 			active: this._tab === "system",
@@ -4055,17 +4051,17 @@ var bt, X = function(e, t, n, r) {
     `;
 	}
 };
-bt = Z, bt.baseStyles = [
-	Me,
-	Ne,
-	Ge,
-	lt,
-	ft,
-	Je,
-	$e
+ua = Z, ua.baseStyles = [
+	cn,
+	ln,
+	sr,
+	di,
+	na,
+	ur,
+	ri
 ], X([V({ attribute: !1 })], Z.prototype, "hass", void 0), X([V({ type: Boolean })], Z.prototype, "narrow", void 0), X([H()], Z.prototype, "_tab", void 0), X([H()], Z.prototype, "_sysTab", void 0), X([H()], Z.prototype, "_preferredEntryId", void 0), X([H()], Z.prototype, "_toast", void 0), X([H()], Z.prototype, "_overview", void 0), X([H()], Z.prototype, "_about", void 0), X([H()], Z.prototype, "_cfg", void 0);
 // panel/src/views/custom-view.ts
-function xt(e) {
+function da(e) {
 	return j`
     <div class="ha-tab-enter">
       ${G({
@@ -4084,10 +4080,10 @@ function xt(e) {
   `;
 }
 // panel/src/views/home-view.ts
-function St(e, t, n, r) {
-	return yt(e, t, n, r, { beforeDevicesSlot: P });
+function eo(e, t, n, r) {
+	return la(e, t, n, r, { beforeDevicesSlot: P });
 }
-// \0@oxc-project+runtime@0.161.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
 function Q(e, t, n, r) {
 	var i = arguments.length, a = i < 3 ? t : r === null ? r = Object.getOwnPropertyDescriptor(t, n) : r, o;
 	if (typeof Reflect == "object" && typeof Reflect.decorate == "function") a = Reflect.decorate(e, t, n, r);
@@ -4095,7 +4091,7 @@ function Q(e, t, n, r) {
 	return i > 3 && a && Object.defineProperty(t, n, a), a;
 }
 // panel/src/index.ts
-var Ct = class extends B {
+var to = class extends B {
 	constructor(...e) {
 		super(...e), this._tab = "overview", this._sysTab = "config", this._toast = "", this._overview = {
 			entities: [],
@@ -4110,7 +4106,7 @@ var Ct = class extends B {
 	}
 	connectedCallback() {
 		super.connectedCallback();
-		let e = ze(U.panelConfig);
+		let e = tr(U.panelConfig);
 		this._tab = e.tab, this._sysTab = e.sysTab, this._preferredEntryId = e.entryId;
 	}
 	willUpdate(e) {
@@ -4124,7 +4120,7 @@ var Ct = class extends B {
 				error: ""
 			};
 			try {
-				let e = await pt(this.hass, U.domain);
+				let e = await ra(this.hass, U.domain);
 				this._overview = {
 					...this._overview,
 					...e
@@ -4150,7 +4146,7 @@ var Ct = class extends B {
 				savedMsg: ""
 			};
 			try {
-				let t = await et(this.hass, U.domain, e);
+				let t = await ii(this.hass, U.domain, e);
 				this._cfg = {
 					...this._cfg,
 					...t
@@ -4174,7 +4170,7 @@ var Ct = class extends B {
 				savedMsg: ""
 			};
 			try {
-				let n = await tt(this.hass, t, e ?? this._cfg.values);
+				let n = await ai(this.hass, t, e ?? this._cfg.values);
 				if (n.type === "form" || n.type === "menu") {
 					let e = [...this._cfg.stepHistory ?? [], n.step_id || n.type];
 					this._cfg = {
@@ -4207,7 +4203,7 @@ var Ct = class extends B {
 				error: ""
 			};
 			try {
-				await nt(this.hass, e), this._toast = "Integration entry reloaded.", await this._loadConfig(e), await this._loadOverview();
+				await oi(this.hass, e), this._toast = "Integration entry reloaded.", await this._loadConfig(e), await this._loadOverview();
 			} catch (e) {
 				this._cfg = {
 					...this._cfg,
@@ -4228,7 +4224,7 @@ var Ct = class extends B {
 			issuesError: ""
 		};
 		try {
-			let e = await Ye(U.githubRepo);
+			let e = await dr(U.githubRepo);
 			this._about = {
 				...this._about,
 				issues: e,
@@ -4256,7 +4252,7 @@ var Ct = class extends B {
 		e?.overviewMode === "subpage" ? (n && r.push(a), r.push(i)) : (t && r.push(i), n && r.push(a));
 		let o = M`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></svg>`, s = r[0]?.id ?? "overview";
 		return j`
-      ${Le({
+      ${dn({
 			host: this,
 			title: U.name,
 			icon: o,
@@ -4264,7 +4260,7 @@ var Ct = class extends B {
 			onBack: () => this._tab = s
 		})}
       <div class="ha-content">
-        ${this._tab === "overview" && t ? St(this.hass, U, this._overview, {
+        ${this._tab === "overview" && t ? eo(this.hass, U, this._overview, {
 			onStateChange: (e) => this._overview = {
 				...this._overview,
 				...e
@@ -4272,7 +4268,7 @@ var Ct = class extends B {
 			onReload: () => void this._loadOverview(),
 			onNotify: (e) => this._toast = e,
 			onOpenSettings: () => this._openSystem("config")
-		}) : this._tab === "custom" && n ? xt(U) : j`
+		}) : this._tab === "custom" && n ? da(U) : j`
                 <div class="ha-subtabs">
                   <button class="ha-subtab ${this._sysTab === "config" ? "active" : ""}" @click=${() => this._openSystem("config")}>
                     Settings
@@ -4281,7 +4277,7 @@ var Ct = class extends B {
                     About & README
                   </button>
                 </div>
-                ${this._sysTab === "config" ? ot(U.domain, this._cfg, (e, t) => this._cfg = {
+                ${this._sysTab === "config" ? li(U.domain, this._cfg, (e, t) => this._cfg = {
 			...this._cfg,
 			values: {
 				...this._cfg.values,
@@ -4313,7 +4309,7 @@ var Ct = class extends B {
 				}, this._openSystem("about");
 			},
 			onReloadEntry: (e) => void this._reloadEntry(e)
-		}) : Xe(U, this._about, (e) => {
+		}) : ei(U, this._about, (e) => {
 			this._about = {
 				...this._about,
 				...e
@@ -4321,22 +4317,22 @@ var Ct = class extends B {
 		}, () => void this._loadIssues())}
               `}
       </div>
-      ${this._toast ? dt(this._toast, "info", void 0, void 0, () => this._toast = "") : P}
-      ${Re(r, this._tab === "system" ? s : this._tab, (e) => this._tab = e, "Navigation", {
+      ${this._toast ? ta(this._toast, "info", void 0, void 0, () => this._toast = "") : P}
+      ${er(r, this._tab === "system" ? s : this._tab, (e) => this._tab = e, "Navigation", {
 			active: this._tab === "system",
 			label: "Settings & About",
 			onClick: () => this._openSystem(this._sysTab)
 		})}
     `;
 	}
-}, $ = (Ct.styles = [
-	Me,
-	Ne,
-	Ge,
-	lt,
-	ft,
-	Je,
-	$e
-], Ct);
-Q([V({ attribute: !1 })], $.prototype, "hass", void 0), Q([H()], $.prototype, "_tab", void 0), Q([H()], $.prototype, "_sysTab", void 0), Q([H()], $.prototype, "_preferredEntryId", void 0), Q([H()], $.prototype, "_toast", void 0), Q([H()], $.prototype, "_overview", void 0), Q([H()], $.prototype, "_about", void 0), Q([H()], $.prototype, "_cfg", void 0), $ = Q([Te("db-infoscreen-panel")], $);
+}, $ = (to.styles = [
+	cn,
+	ln,
+	sr,
+	di,
+	na,
+	ur,
+	ri
+], to);
+Q([V({ attribute: !1 })], $.prototype, "hass", void 0), Q([H()], $.prototype, "_tab", void 0), Q([H()], $.prototype, "_sysTab", void 0), Q([H()], $.prototype, "_preferredEntryId", void 0), Q([H()], $.prototype, "_toast", void 0), Q([H()], $.prototype, "_overview", void 0), Q([H()], $.prototype, "_about", void 0), Q([H()], $.prototype, "_cfg", void 0), $ = Q([tn("db-infoscreen-panel")], $);
 export { $ as HaIntegrationPanel };
