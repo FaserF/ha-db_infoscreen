@@ -1,0 +1,249 @@
+/* Framework-agnostic 120+Hz FaserF Design Tokens v2.0.0 (Unified fabiseitz.de + HA 2026.12+ Glass/OLED/Light/Minimal) */
+:root {
+  /* Motion & Spring Physics (120+Hz GPU Composited) */
+  --faserf-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --faserf-spring-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --faserf-spring-slow: 360ms cubic-bezier(0.19, 1, 0.22, 1);
+  --faserf-spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Unified Cyan/Turquoise Signature Accent (per-project override via --primary-color or --faserf-accent) */
+  --faserf-accent-h: 195;
+  --faserf-accent-s: 85%;
+  --faserf-accent-l: 60%;
+  --faserf-accent: var(--primary-color, #03a9f4);
+  --faserf-accent-dark: color-mix(in srgb, var(--faserf-accent) 84%, #000000);
+  --faserf-accent-light: color-mix(in srgb, var(--faserf-accent) 72%, #ffffff);
+  --faserf-accent-alpha: color-mix(in srgb, var(--faserf-accent) 14%, transparent);
+  --faserf-accent-glow: color-mix(in srgb, var(--faserf-accent) 28%, transparent);
+  --faserf-accent-2: #6366f1;
+  --faserf-ok: #22c55e;
+  --faserf-warn: #f59e0b;
+  --faserf-err: #ef4444;
+
+  /* Spacing Scale (from fabiseitz.de) */
+  --faserf-space-xs: 0.5rem;
+  --faserf-space-sm: 0.75rem;
+  --faserf-space-md: 1rem;
+  --faserf-space-lg: 1.5rem;
+  --faserf-space-xl: 2rem;
+  --faserf-space-2xl: 3rem;
+  --faserf-space-3xl: 4rem;
+  --faserf-space-4xl: 6rem;
+
+  /* Typography Scale (Inter + IBM Plex Sans/Mono) */
+  --faserf-font-sans: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --faserf-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --faserf-text-xs: 0.75rem;
+  --faserf-text-sm: 0.875rem;
+  --faserf-text-base: 1rem;
+  --faserf-text-lg: 1.125rem;
+  --faserf-text-xl: 1.25rem;
+  --faserf-text-2xl: 1.5rem;
+  --faserf-text-3xl: clamp(1.75rem, 3vw, 2.15rem);
+  --faserf-text-4xl: clamp(2.1rem, 4vw, 2.65rem);
+  --faserf-text-5xl: clamp(2.45rem, 5vw, 3.25rem);
+  --faserf-text-6xl: clamp(2.75rem, 6vw, 4rem);
+  --faserf-leading-tight: 1.18;
+  --faserf-leading-normal: 1.55;
+  --faserf-leading-relaxed: 1.75;
+
+  /* Layout & Centralized Navigation Chrome Contract (propagate changes via Renovate) */
+  --faserf-container-max: 1200px;
+  --faserf-nav-height: 4.25rem;
+  --faserf-nav-position: top;
+  --faserf-nav-blur: blur(24px) saturate(180%);
+  --faserf-nav-bg: color-mix(in srgb, var(--faserf-surface-2) 78%, transparent);
+  --faserf-footer-bg: color-mix(in srgb, var(--faserf-surface-2) 65%, transparent);
+
+  /* Surfaces & Glassmorphism */
+  --faserf-surface-1: var(--ha-panel-background, var(--primary-background-color, #070a0f));
+  --faserf-surface-2: var(--ha-card-background, var(--card-background-color, #0f141d));
+  --faserf-surface-3: var(--secondary-background-color, rgba(255, 255, 255, 0.06));
+  --faserf-text-primary: var(--primary-text-color, #f3f6fb);
+  --faserf-text-secondary: var(--secondary-text-color, #94a3b8);
+
+  --faserf-glass-bg: color-mix(in srgb, var(--faserf-surface-2) 74%, transparent);
+  --faserf-glass-elevated: color-mix(in srgb, var(--faserf-surface-2) 88%, transparent);
+  --faserf-glass-border: color-mix(in srgb, var(--faserf-text-primary) 11%, transparent);
+  --faserf-glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--faserf-text-primary) 9%, transparent);
+  --faserf-glass-blur: blur(28px) saturate(170%);
+
+  /* Radii */
+  --faserf-radius-sm: 10px;
+  --faserf-radius-md: var(--ha-card-border-radius, 14px);
+  --faserf-radius-lg: 18px;
+  --faserf-radius-xl: 24px;
+  --faserf-radius-pill: 999px;
+
+  /* Elevation & Focus */
+  --faserf-focus-ring: 0 0 0 2px color-mix(in srgb, var(--faserf-accent) 50%, transparent);
+  --faserf-shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.18);
+  --faserf-shadow-float: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --faserf-shadow-glow: 0 10px 32px var(--faserf-accent-glow);
+
+  /* HA 2026.12+ list spacing defaults */
+  --ha-list-padding: 8px 0;
+  --ha-list-gap: 4px;
+}
+
+[data-theme="oled"] {
+  --faserf-glass-bg: rgba(14, 14, 18, 0.8);
+  --faserf-glass-elevated: rgba(20, 20, 26, 0.9);
+  --faserf-glass-border: rgba(255, 255, 255, 0.13);
+  --faserf-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 120+Hz ProMotion GPU Compositing & Containment */
+.faserf-gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.faserf-virtual-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+.faserf-touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+}
+
+.faserf-spring {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--faserf-spring-slow),
+    opacity 220ms var(--faserf-spring),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms var(--faserf-spring);
+}
+
+/* Modern Glass Surface & Interactive Card */
+.faserf-glass {
+  background: var(--faserf-glass-bg);
+  border: 1px solid var(--faserf-glass-border);
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-soft);
+  backdrop-filter: var(--faserf-glass-blur);
+  -webkit-backdrop-filter: var(--faserf-glass-blur);
+}
+
+.faserf-card-interactive {
+  transition:
+    transform 280ms var(--faserf-spring),
+    border-color 200ms ease,
+    box-shadow 280ms var(--faserf-spring),
+    background-color 200ms ease;
+}
+
+.faserf-card-interactive:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: color-mix(in srgb, var(--faserf-accent) 45%, var(--faserf-glass-border));
+  box-shadow: var(--faserf-glass-highlight), var(--faserf-shadow-float), 0 0 24px var(--faserf-accent-alpha);
+}
+
+/* Scroll-Reveal Animation System (hooked via IntersectionObserver) */
+.faserf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 540ms var(--faserf-spring),
+    transform 540ms var(--faserf-spring);
+  will-change: transform, opacity;
+}
+
+.faserf-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.faserf-stagger > *:nth-child(1) { transition-delay: 0ms; }
+.faserf-stagger > *:nth-child(2) { transition-delay: 60ms; }
+.faserf-stagger > *:nth-child(3) { transition-delay: 120ms; }
+.faserf-stagger > *:nth-child(4) { transition-delay: 180ms; }
+.faserf-stagger > *:nth-child(5) { transition-delay: 240ms; }
+.faserf-stagger > *:nth-child(6) { transition-delay: 300ms; }
+
+@keyframes faserf-shimmer {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
+}
+
+.faserf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.faserf-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.11) 50%, transparent 100%);
+  animation: faserf-shimmer 1.35s var(--faserf-spring) infinite;
+  will-change: transform;
+}
+
+@keyframes faserf-tab-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.faserf-tab-enter {
+  animation: faserf-tab-enter 260ms var(--faserf-spring) both;
+}
+
+@keyframes faserf-ambient-glow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06) translate3d(0, -6px, 0);
+  }
+}
+
+.faserf-ambient-glow {
+  animation: faserf-ambient-glow 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes faserf-vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.faserf-vinyl-spin {
+  animation: faserf-vinyl-spin 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faserf-spring,
+  .faserf-card-interactive,
+  .faserf-reveal,
+  .faserf-skeleton::after,
+  .faserf-tab-enter,
+  .faserf-ambient-glow,
+  .faserf-vinyl-spin {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .faserf-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

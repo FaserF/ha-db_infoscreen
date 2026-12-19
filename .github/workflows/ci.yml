@@ -17,12 +17,12 @@ on:
 
 permissions:
   contents: write
-  packages: read
+  packages: write
   pull-requests: write
 
 jobs:
   ci:
-    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v1.7.4
+    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v2.7.4
     with:
       project_type: "ha-integration"
     secrets: inherit
