@@ -1,5 +1,11 @@
 <!-- readme:header-start -->
-# ha-db_infoscreen
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=db-infoscreen&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=db-infoscreen%20Homeassistant%20fetching%20%28superior%20of%20ha-deutschebahn%29&descAlignY=68&descSize=18" alt="db-infoscreen Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# db-infoscreen
 
 <!-- ha-marketplace:exclude-start -->
 [![CI](https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-db_infoscreen/actions/workflows/ci.yml)
@@ -8,16 +14,26 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-db_infoscreen.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-db_infoscreen&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=db_infoscreen)
-[![Documentation](https://img.shields.io/badge/docs-Material--MkDocs-blue.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/)
 <!-- ha-marketplace:exclude-end -->
+
+db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 ## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
 | [📖 Docs](https://faserf.github.io/ha-db_infoscreen/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
+
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[📦 Installation](https://faserf.github.io/ha-db_infoscreen/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/automations/) · [📄 Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
+<!-- readme:docs-end -->
 
 <!-- readme:custom-start -->
 <div align="center">
@@ -461,6 +477,8 @@ For a beautiful dashboard display, check out these custom cards:
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`db_infoscreen`).
 
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
 
@@ -475,6 +493,8 @@ For a beautiful dashboard display, check out these custom cards:
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
