@@ -794,7 +794,10 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
 
         # Fetch server version in background task if we don't have it yet to avoid delaying initial startup
         if self.server_version is None:
-            self.hass.async_create_task(self.async_fetch_server_version())
+            self.hass.async_create_background_task(
+                self.async_fetch_server_version(),
+                f"{DOMAIN}_server_version_{self.station}",
+            )
 
         do_api_fetch = (
             now.timestamp() - self._last_api_fetch >= self._api_update_interval
