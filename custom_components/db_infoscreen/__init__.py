@@ -881,11 +881,11 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                             self.fetch_url,
                         )
                     if attempt < max_retries:
-                        _LOGGER.warning(
+                        _LOGGER.debug(
                             "Attempt %d failed fetching data from %s: %s. Retrying in %d seconds...",
                             attempt + 1,
                             self.fetch_url,
-                            err,
+                            str(err) or type(err).__name__,
                             retry_delay,
                         )
                         await asyncio.sleep(retry_delay)
@@ -929,11 +929,11 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                             self.fetch_url,
                         )
                     if attempt < max_retries:
-                        _LOGGER.warning(
+                        _LOGGER.debug(
                             "Attempt %d failed fetching data from %s: %s. Retrying in %d seconds...",
                             attempt + 1,
                             self.fetch_url,
-                            err,
+                            str(err) or type(err).__name__,
                             retry_delay,
                         )
                         await asyncio.sleep(retry_delay)
@@ -1889,7 +1889,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                         notify = True
                         message += f"Delay is now {delay_int} min. "
                         watch_config["last_notified_delay"] = delay_int
-            except (ValueError, TypeError):
+            except ValueError, TypeError:
                 pass
 
             # 2. Check Platform
@@ -2052,7 +2052,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                 if dt_obj is not None:
                     try:
                         timestamp = int(dt_obj.timestamp())
-                    except (AttributeError, OSError, OverflowError):
+                    except AttributeError, OSError, OverflowError:
                         timestamp = None
 
             history_key = (
@@ -2085,7 +2085,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                     delay_val = int(match.group(1)) if match else 0
                 else:
                     delay_val = int(raw_delay) if raw_delay not in (None, "") else 0
-            except (ValueError, TypeError):
+            except ValueError, TypeError:
                 delay_val = 0
 
             is_cancelled_val = bool(
