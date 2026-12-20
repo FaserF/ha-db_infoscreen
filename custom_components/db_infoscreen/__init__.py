@@ -668,8 +668,12 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             headers = {
                 "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
             }
+            entry = getattr(self, "config_entry", None)
+            startup_timeout = float(
+                (entry.options.get("startup_timeout", 5.0) if entry else 5.0)
+            )
             async with (
-                asyncio.timeout(30),
+                asyncio.timeout(startup_timeout),
                 session.get(
                     about_url, headers=headers, allow_redirects=True
                 ) as response,
