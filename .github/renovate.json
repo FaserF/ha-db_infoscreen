@@ -95,7 +95,7 @@
       "enabled": false
     },
     {
-      "description": "Pin FaserF/repo-template reusable workflows to @major only (e.g. @v1); skip minor/patch PRs",
+      "description": "Pin FaserF/repo-template reusable workflows to @major only (e.g. @v5); skip minor/patch PRs",
       "matchManagers": [
         "github-actions"
       ],

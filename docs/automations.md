@@ -264,7 +264,7 @@ action:
 
 ## 🎨 Lovelace Dashboard Examples
 
-### 12. Premium Departure Board Card {: #premium-departure-board-card }
+### 12. Premium Departure Board Card
 
 A beautiful, dynamic departure board using a Markdown card. Shows delays, platform changes, and wagon order.
 
@@ -369,7 +369,7 @@ icon: mdi:eye-check
 
 ---
 
-## 🔋 Smart Power & API Management {: #smart-pausing }
+## 🔋 Smart Power & API Management
 
 ### 17. Pause Updates when leaving Home (Zone-based)
 
@@ -431,8 +431,10 @@ action:
 # Create a second automation for 06:00:00 with paused: false to resume.
 ```
 
-!!! tip "Targeting specific stations"
-    You can target stations in three ways:
-    1. **Target**: Use the `entity_id` or `device_id` picker in the UI.
-    2. **Station Name**: Provide the exact `station` name as text.
-    3. **All**: Leave both blank to pause/resume **all** configured stations at once.
+:::tip[Targeting specific stations]
+You can target stations in three ways:
+
+1. **Target**: Use the `entity_id` or `device_id` picker in the UI.
+2. **Station Name**: Provide the exact `station` name as text.
+3. **All**: Leave both blank to pause/resume **all** configured stations at once.
+:::

@@ -31,27 +31,13 @@
 
 This integration is designed for:
 
-<div class="grid cards" markdown>
 
--   :material-tablet-dashboard: **Wall-mounted Dashboards**
+- **Wall-mounted Dashboards**: Perfect for hallway tablets or kitchen kiosks.
 
-    ---
+- **Magic Mirrors**: At-a-glance information while getting ready.
 
-    Perfect for hallway tablets or kitchen kiosks.
+- **Commuter Checks**: Quickly check if your S-Bahn is delayed before leaving the house.
 
--   :material-mirror: **Magic Mirrors**
-
-    ---
-
-    At-a-glance information while getting ready.
-
--   :fontawesome-solid-train: **Commuter Checks**
-
-    ---
-
-    Quickly check if your S-Bahn is delayed before leaving the house.
-
-</div>
 
 ---
 
@@ -87,10 +73,11 @@ If you have been a Home Assistant user in Germany for a while, you might remembe
 
 This project is a bridge between the Home Assistant ecosystem and the wider open-source world.
 
-!!! success "Project Hero: derf"
-    A massive amount of credit goes to [**derf**](https://github.com/derf) for her tireless work on [**db-fakedisplay**](https://github.com/derf/db-fakedisplay).
+:::tip[Project Hero: derf]
+A massive amount of credit goes to [**derf**](https://github.com/derf) for her tireless work on [**db-fakedisplay**](https://github.com/derf/db-fakedisplay).
 
-    Her backend project does the "heavy lifting": aggregating data from dozens of European transport associations (DB, ÖBB, SBB, and many more) and providing a unified, stable API. Without her work, this integration would not be possible. **Please consider starring her repository!**
+Her backend project does the "heavy lifting": aggregating data from dozens of European transport associations (DB, ÖBB, SBB, and many more) and providing a unified, stable API. Without her work, this integration would not be possible. **Please consider starring her repository!**
+:::
 
 ---
 
@@ -114,4 +101,9 @@ This project is a bridge between the Home Assistant ecosystem and the wider open
 
 ## 🚀 Getting Started
 
-[Install with Marketplace](installation.md){ .md-button .md-button--primary } [Station Search Guide](station-search.md){ .md-button } [Entities Reference](entities.md){ .md-button } [Data Sources](data-sources.md){ .md-button } [View Settings](configuration.md){ .md-button } [Example Automations](automations.md){ .md-button }
+- [Install with Marketplace](installation.md)
+- [Station Search Guide](station-search.md)
+- [Entities Reference](entities.md)
+- [Data Sources](data-sources.md)
+- [View Settings](configuration.md)
+- [Example Automations](automations.md)

@@ -18,8 +18,9 @@ Starting with Home Assistant 2026.11, the official built-in **Marketplace** (for
 
 [![Open Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FaserF&repository=ha-db_infoscreen&category=integration)
 
-!!! tip "Why Marketplace?"
-    The Marketplace handles updates natively under **Settings > Updates** directly alongside Home Assistant core updates, ensuring you always have the latest fixes (like API URL changes) and features.
+:::tip[Why Marketplace?]
+The Marketplace handles updates natively under **Settings > Updates** directly alongside Home Assistant core updates, ensuring you always have the latest fixes (like API URL changes) and features.
+:::
 
 ## Option 2: Manual Installation
 
@@ -88,6 +89,6 @@ Once installed (and after a restart), you need to add the integration to your in
 
 ### 🚀 Next Steps
 
-- [Station Search Guide](station-search.md){ .md-button }
-- [Configuration Reference](configuration.md){ .md-button }
-- [Entities Reference](entities.md){ .md-button }
+- [Station Search Guide](station-search.md)
+- [Configuration Reference](configuration.md)
+- [Entities Reference](entities.md)

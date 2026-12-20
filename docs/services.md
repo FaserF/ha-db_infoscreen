@@ -124,8 +124,10 @@ data:
 
 ---
 
-!!! tip "Tip: Targeting Stations"
-    You can target stations by their **Station Name** (text), by selecting their **Entities**, or by selecting the **Device**. If you leave the target/station blank, the service will apply to **all** configured stations.
+:::tip[Tip: Targeting Stations]
+You can target stations by their **Station Name** (text), by selecting their **Entities**, or by selecting the **Device**. If you leave the target/station blank, the service will apply to **all** configured stations.
+:::
 
-!!! tip "Tip: Track from Dashboard"
-    You can use a `button` card in Lovelace to start watching your next train with a single tap before you leave the house!
+:::tip[Tip: Track from Dashboard]
+You can use a `button` card in Lovelace to start watching your next train with a single tap before you leave the house!
+:::

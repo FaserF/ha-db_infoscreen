@@ -79,5 +79,8 @@ While the backend supports dozens of providers, not all providers offer the same
 
 This integration is **not a router**. It will not tell you which train to take to reach a specific destination if that involves changes. It only tells you what is leaving the current station.
 
-??? info "How to replicate 'Routing'?"
-    You can use the **Via Stations** filter to see only trains reaching your destination, but for complex trips with multiple transfers, you are better served by a dedicated routing integration or the official DB Navigator app.
+<details><summary>How to replicate 'Routing'?</summary>
+
+You can use the **Via Stations** filter to see only trains reaching your destination, but for complex trips with multiple transfers, you are better served by a dedicated routing integration or the official DB Navigator app.
+
+</details>

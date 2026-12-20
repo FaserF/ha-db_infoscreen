@@ -2,7 +2,8 @@
 
 This integration is developed and maintained **entirely in my free time, alongside a regular full-time job**. Every feature, every bug fix, and every documentation update happens in the evenings and on weekends.
 
-!!! tip "If this integration saves you time at the station, please consider supporting its continued development!"
+:::tip[If this integration saves you time at the station, please consider supporting its continued development!]
+:::
 
 ---
 
@@ -33,13 +34,13 @@ Donations are completely **voluntary** — this integration will always be free 
 
 GitHub Sponsors is the best way to support me on a recurring basis. Even a small monthly amount makes a huge difference.
 
-[Become a Sponsor on GitHub :fontawesome-brands-github:](https://github.com/sponsors/FaserF){ .md-button .md-button--primary }
+[Become a Sponsor on GitHub](https://github.com/sponsors/FaserF)
 
-### :fontawesome-brands-paypal: PayPal
+### PayPal
 
 Prefer a one-time donation? PayPal is the easiest option.
 
-[Donate via PayPal](https://paypal.me/FaserF){ .md-button }
+[Donate via PayPal](https://paypal.me/FaserF)
 
 ---
 
@@ -47,17 +48,17 @@ Prefer a one-time donation? PayPal is the easiest option.
 
 Not in a position to donate financially? No problem — there are many other ways to contribute!
 
-- :octicons-star-fill-24: **Star the [GitHub repository](https://github.com/FaserF/ha-db_infoscreen)** — visibility helps a lot.
+- **Star the [GitHub repository](https://github.com/FaserF/ha-db_infoscreen)** — visibility helps a lot.
 
-- :octicons-bug-24: **Report bugs** and provide detailed logs when you encounter issues.
+- **Report bugs** and provide detailed logs when you encounter issues.
 
-- :octicons-pencil-24: **Improve the documentation** — PRs with corrections are always welcome.
+- **Improve the documentation** — PRs with corrections are always welcome.
 
-- :octicons-comment-discussion-24: **Help other users** in GitHub Issues and community forums.
+- **Help other users** in GitHub Issues and community forums.
 
-- :octicons-megaphone-24: **Spread the word** — share this integration with fellow commuters and HA enthusiasts!
+- **Spread the word** — share this integration with fellow commuters and HA enthusiasts!
 
-- :fontawesome-brands-github: **Star [derf's db-fakedisplay](https://github.com/derf/db-fakedisplay)** — the backbone of this project!
+- **Star [derf's db-fakedisplay](https://github.com/derf/db-fakedisplay)** — the backbone of this project!
 
 ---
 

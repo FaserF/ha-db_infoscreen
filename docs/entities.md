@@ -46,12 +46,13 @@ The primary sensor that displays the next departure time.
 
 ---
 
-### Leave Now Alarm Sensor {: #leave-now-alarm }
+### Leave Now Alarm Sensor
 
 **Entity ID**: `sensor.db_infoscreen_{station}_leave_now_alarm`
 
-!!! note "Disabled by Default"
-    This sensor is disabled by default. Enable it if you want to be notified when it's time to leave for the station.
+:::note[Disabled by Default]
+This sensor is disabled by default. Enable it if you want to be notified when it's time to leave for the station.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -72,8 +73,9 @@ The primary sensor that displays the next departure time.
 
 **Entity ID**: `sensor.db_infoscreen_{station}_station_punctuality`
 
-!!! note "Disabled by Default"
-    This sensor is disabled by default. It tracks the punctuality of all trains at this station over a rolling 24-hour window.
+:::note[Disabled by Default]
+This sensor is disabled by default. It tracks the punctuality of all trains at this station over a rolling 24-hour window.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -94,8 +96,9 @@ The primary sensor that displays the next departure time.
 
 **Entity ID**: `sensor.db_infoscreen_{station}_trip_watchdog`
 
-!!! note "Disabled by Default"
-    This sensor is disabled by default. Enable it if you want to monitor the status of the next train at its previous stop.
+:::note[Disabled by Default]
+This sensor is disabled by default. Enable it if you want to monitor the status of the next train at its previous stop.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -115,13 +118,14 @@ The primary sensor that displays the next departure time.
 
 Three binary sensors are automatically created to provide quick status indicators.
 
-### Delay Sensor {: #delay-sensor }
+### Delay Sensor
 
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_delay`
 
-!!! note "Disabled by Default"
+:::note[Disabled by Default]
 
-    This sensor is disabled by default. Enable it in the entity settings if you wish to track delays.
+This sensor is disabled by default. Enable it in the entity settings if you wish to track delays.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -134,28 +138,30 @@ Three binary sensors are automatically created to provide quick status indicator
 - `max_delay` - Highest delay in minutes
 - `delayed_count` - Number of delayed trains
 
-!!! example "Automation Example"
-    ```yaml
-    trigger:
-      - platform: state
-        entity_id: binary_sensor.db_infoscreen_muenchen_hbf_delay
-        to: "on"
-    action:
-      - service: notify.mobile
-        data:
-          title: "🚆 Train Delay"
-          message: "Trains at München Hbf are delayed!"
-    ```
+:::tip[Automation Example]
+```yaml
+trigger:
+  - platform: state
+    entity_id: binary_sensor.db_infoscreen_muenchen_hbf_delay
+    to: "on"
+action:
+  - service: notify.mobile
+    data:
+      title: "🚆 Train Delay"
+      message: "Trains at München Hbf are delayed!"
+```
+:::
 
 ---
 
-### Cancellation Sensor {: #cancellation-sensor }
+### Cancellation Sensor
 
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_cancellation`
 
-!!! note "Disabled by Default"
+:::note[Disabled by Default]
 
-    This sensor is disabled by default. Enable it in the entity settings if you wish to track cancellations.
+This sensor is disabled by default. Enable it in the entity settings if you wish to track cancellations.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -169,13 +175,14 @@ Three binary sensors are automatically created to provide quick status indicator
 
 ---
 
-### API Connection Sensor {: #api-connection-sensor }
+### API Connection Sensor
 
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_api_connection`
 
-!!! note "Disabled by Default"
+:::note[Disabled by Default]
 
-    This sensor is disabled by default. Enable it in the entity settings if you need to monitor API health.
+This sensor is disabled by default. Enable it in the entity settings if you need to monitor API health.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -189,13 +196,14 @@ Three binary sensors are automatically created to provide quick status indicator
 
 ---
 
-### Accessibility Sensor (Elevator) {: #accessibility-sensor }
+### Accessibility Sensor (Elevator)
 
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_elevator_{platform}` or `_general_`
 
-!!! note "Disabled by Default"
+:::note[Disabled by Default]
 
-    This sensor is disabled by default. Enable it in the entity settings if you require accessibility information.
+This sensor is disabled by default. Enable it in the entity settings if you require accessibility information.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -210,13 +218,14 @@ Three binary sensors are automatically created to provide quick status indicator
 
 ---
 
-### Update Status Sensor {: #paused-sensor }
+### Update Status Sensor
 
 **Entity ID**: `binary_sensor.db_infoscreen_{station}_paused`
 
-!!! note "Disabled by Default"
+:::note[Disabled by Default]
 
-    This sensor is disabled by default. Enable it in the entity settings if you wish to monitor whether updates are currently paused.
+This sensor is disabled by default. Enable it in the entity settings if you wish to monitor whether updates are currently paused.
+:::
 
 | State | Meaning |
 | :--- | :--- |
@@ -227,12 +236,13 @@ Three binary sensors are automatically created to provide quick status indicator
 
 ---
 
-## 📅 Calendar Entity {: #calendar-entity }
+## 📅 Calendar Entity
 
 **Entity ID**: `calendar.db_infoscreen_{station}_departures`
 
-!!! note "Disabled by Default"
-    The calendar entity is disabled by default. Enable it in the entity settings when you want to visualize departures on a calendar view.
+:::note[Disabled by Default]
+The calendar entity is disabled by default. Enable it in the entity settings when you want to visualize departures on a calendar view.
+:::
 
 The calendar entity converts each departure into a calendar event, perfect for:
 
@@ -255,13 +265,14 @@ The calendar entity converts each departure into a calendar event, perfect for:
 - `(+Xmin)` - Delay indicator
 - `⚠️ CANCELLED` - Cancellation warning
 
-!!! tip "Calendar Card"
-    Add a calendar card to your dashboard:
-    ```yaml
-    type: calendar
-    entities:
-      - calendar.db_infoscreen_muenchen_hbf_departures
-    ```
+:::tip[Calendar Card]
+Add a calendar card to your dashboard:
+```yaml
+type: calendar
+entities:
+  - calendar.db_infoscreen_muenchen_hbf_departures
+```
+:::
 
 ---
 

@@ -81,8 +81,9 @@ These backends cover transit systems in Austria, Switzerland, Luxembourg, Denmar
 1.  **During Setup**: Enable "Show Advanced Options" in the details step.
 2.  **After Setup**: Go to **Settings → Devices & Services → DB Infoscreen** → **Configure** → **Advanced Options**.
 
-!!! tip "Finding the Right Backend"
-    If your local station isn't found with IRIS-TTS, try your regional network (e.g., MVV for Munich, VRN for Mannheim/Heidelberg).
+:::tip[Finding the Right Backend]
+If your local station isn't found with IRIS-TTS, try your regional network (e.g., MVV for Munich, VRN for Mannheim/Heidelberg).
+:::
 
 ---
 
@@ -90,4 +91,4 @@ These backends cover transit systems in Austria, Switzerland, Luxembourg, Denmar
 
 This list is automatically synchronized with `dbf.finalrewind.org` via a monthly GitHub Action.
 
-[View the update script](https://github.com/FaserF/ha-db_infoscreen/blob/main/scripts/update_backends.py){ .md-button }
+[View the update script](https://github.com/FaserF/ha-db_infoscreen/blob/main/scripts/update_backends.py)

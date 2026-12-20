@@ -11,5 +11,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["panel/src/**/*.ts", "shared/**/*.ts"]
+  "include": ["panel/src/**/*.ts"]
 }

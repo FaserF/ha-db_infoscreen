@@ -8,18 +8,19 @@ The DB Infoscreen integration features an intelligent station search system that
 
 When adding a new sensor, you'll be guided through a **multi-step configuration flow**:
 
-### Step 1: Search Station {: #step-1-search-station }
+### Step 1: Search Station
 
 Enter a search term for your desired station. The system will query the official DBF station database and suggest matching results.
 
-!!! tip "Search Strategy"
-    **Use broader, simpler terms** for better results:
+:::tip[Search Strategy]
+**Use broader, simpler terms** for better results:
 
-    - ✅ **Good**: `München`, `Frankfurt`, `Berlin`
+- ✅ **Good**: `München`, `Frankfurt`, `Berlin`
 
-    - ❌ **Avoid**: `München Hbf`, `Frankfurt (Main) Hauptbahnhof`
+- ❌ **Avoid**: `München Hbf`, `Frankfurt (Main) Hauptbahnhof`
 
-    The autocomplete will present you with the exact official names (e.g., "München Hbf", "München Ost", "München Pasing") so you can select the correct one.
+The autocomplete will present you with the exact official names (e.g., "München Hbf", "München Ost", "München Pasing") so you can select the correct one.
+:::
 
 ### Step 2: Select Station (if multiple matches)
 
@@ -135,10 +136,11 @@ If you know the region, include it:
 
 ---
 
-## 🚌 Using HAFAS Station IDs {: #hafas-station-ids }
+## 🚌 Using HAFAS Station IDs
 
-!!! important "Station IDs vs. Station Names"
-    The autocomplete database only contains **official Deutsche Bahn station names**. If you're tracking a **regional bus/train stop** that's not in the DB network, you need to use a **HAFAS station ID** with the appropriate backend.
+:::caution[Station IDs vs. Station Names]
+The autocomplete database only contains **official Deutsche Bahn station names**. If you're tracking a **regional bus/train stop** that's not in the DB network, you need to use a **HAFAS station ID** with the appropriate backend.
+:::
 
 ### Finding Your HAFAS Station ID
 
@@ -159,10 +161,12 @@ If you know the region, include it:
 
 -   etc. (see [Data Sources](data-sources.md) for full list)
 
-!!! example "Example: Bremen VBN Station"
-    - **Station ID**: `901795`
-    - **Data Source**: `VBN`
-    - **URL Preview**: `https://dbf.finalrewind.org/901795?hafas=VBN`
+:::tip[Example: Bremen VBN Station]
+
+- **Station ID**: `901795`
+- **Data Source**: `VBN`
+- **URL Preview**: `https://dbf.finalrewind.org/901795?hafas=VBN`
+:::
 
 ### Common HAFAS Backends
 

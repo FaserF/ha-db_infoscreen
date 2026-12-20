@@ -53,5 +53,6 @@ To help developers diagnose complex issues, please provide debug logs.
 -   **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/FaserF/ha-db_infoscreen/issues).
 -   **Discussions**: Check the [GitHub Discussions](https://github.com/FaserF/ha-db_infoscreen/discussions) (if enabled) or community forums for setup help.
 
-!!! help "Need Help?"
-    When opening an issue, please always include your **Diagnostic Information** (available on the Integration entry via the three-dot menu).
+:::tip[Need Help?]
+When opening an issue, please always include your **Diagnostic Information** (available on the Integration entry via the three-dot menu).
+:::

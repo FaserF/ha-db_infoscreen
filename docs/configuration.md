@@ -15,8 +15,9 @@ When you first add a "DB Infoscreen" integration, you meet the setup wizard. Thi
 | **Departures** | How many upcoming trains should be tracked (Default: 4). | No | `5` |
 | **Travel Time** | Minutes it takes you to walk to the station. | No | `5` |
 
-!!! info "Station Search"
-    The setup flow includes an **autocomplete search** to help find the correct official name. For more details, see the [Station Search Guide](station-search.md).
+:::note[Station Search]
+The setup flow includes an **autocomplete search** to help find the correct official name. For more details, see the [Station Search Guide](station-search.md).
+:::
 
 ---
 
@@ -24,7 +25,7 @@ When you first add a "DB Infoscreen" integration, you meet the setup wizard. Thi
 
 Once a sensor is created, click **Configure** on the integration card to access granular settings. These are categorized into meaningful groups. Use the "Finish and Save" button in the main menu to apply all changes at once.
 
-### :material-clock-outline: General Options {: #general-options }
+### General Options
 
 Basic update behavior and timing.
 
@@ -38,12 +39,13 @@ Basic update behavior and timing.
     -   *Monitoring*: You can monitor the pause state via the `is_paused` attribute on the main departures sensor or the (disabled by default) `Update Status` binary sensor.
     -   *How to automate?*: This is a simple `True/False` toggle. To create "schedules" or "location-based pausing", use Home Assistant automations. See the [Automation Cookbook](automations.md#smart-pausing) for "idiot-proof" examples.
 
-### :material-filter-variant: Filter Options {: #filter-options }
+### Filter Options
 
 Refine which trains are shown on your dashboard.
 
-!!! important "Delimiter Rule"
-    **Always use a comma `,`** to separate multiple values in text fields.
+:::caution[Delimiter Rule]
+**Always use a comma `,`** to separate multiple values in text fields.
+:::
 
 -   **Platforms**: Filter by platform names (e.g. `1, 4a, 5`).
 -   **Via Stations**: Comma-separated list of stations the train must pass through.
@@ -58,7 +60,7 @@ Refine which trains are shown on your dashboard.
     -   `False` (Default): Cancelled trains stay in the list (marked as `isCancelled: true`).
 -   **Favorite Trains**: A comma-separated list of specific train names (e.g., `ICE 123, RE 5`) to filter the board for commuters.
 
-### :material-calendar-range: Calendar Options {: #calendar-options }
+### Calendar Options
 
 Configure the integrated departure calendar.
 
@@ -66,7 +68,7 @@ Configure the integrated departure calendar.
 -   **Calendar: Only include favorite trains**: Only generate calendar events for trains in your **Favorite Trains** list.
 -   **Calendar: Only include delayed trains**: Only generate calendar events for trains that are delayed.
 
-### :material-monitor-dashboard: Display Options {: #display-options }
+### Display Options
 
 Control how data is presented in Home Assistant entities.
 
@@ -80,7 +82,7 @@ Control how data is presented in Home Assistant entities.
 -   **Hide Low Delay**: Removes delay noise for delays less than 5 minutes.
 -   **Show Occupancy**: Enables fetching of train occupancy data (load factor 1-4) if available.
 
-### :material-flask: Advanced Options {: #advanced-options }
+### Advanced Options
 
 Technical settings and provider-specific fixes.
 
@@ -105,6 +107,6 @@ Technical settings and provider-specific fixes.
 
 ### 🚀 Next Steps
 
-- [Entities Reference](entities.md){ .md-button }
-- [Automation Cookbook](automations.md){ .md-button }
-- [Troubleshooting](troubleshooting.md){ .md-button }
+- [Entities Reference](entities.md)
+- [Automation Cookbook](automations.md)
+- [Troubleshooting](troubleshooting.md)

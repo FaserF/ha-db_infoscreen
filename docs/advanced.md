@@ -16,7 +16,7 @@ The departures are provided as a list of dictionaries in the `departures` attrib
 
 The sensor stores its main payload in the `departures` attribute as a JSON list. This makes it incredibly easy to use Jinja2 templates for custom notifications or cards.
 
-### Example: Delay Notification {: #example-delay-notification }
+### Example: Delay Notification
 
 Trigger an automation only if the next train toward "Mainz" is delayed by more than 10 minutes.
 
@@ -64,7 +64,7 @@ The `departures` list contains rich data objects. Here are the keys available fo
 | `occupancy` | **Load Factor**. `1` (low) to `4` (full). | `2` |
 | `route_details` | **Real-time Route**. List of stops with delays. | `[{"stop": "Hanau", "delay": 2}, ...]` |
 
-### Example: Wagon Sector & Occupancy {: #example-wagon-sector-occupancy }
+### Example: Wagon Sector & Occupancy
 
 ```yaml
 - type: markdown
@@ -88,7 +88,7 @@ The `departures` list contains rich data objects. Here are the keys available fo
 
 ---
 
-## 🧹 Deduplication Mastery {: #deduplication-mastery }
+## 🧹 Deduplication Mastery
 
 Deduplication is one of the most powerful and misunderstood features of `ha-db_infoscreen`. It is designed to handle "messy" data from transit providers where the same physical train might be reported multiple times (e.g., once for Platform 1 and once for "Platform 1a").
 
@@ -127,12 +127,13 @@ If your dashboard shows the same train twice, follow these exact steps to find t
 5.  **Apply**: Go to **Configure -> Advanced Options** and set the **Deduplication Key** to only that identical field (e.g., `{line}`).
 6.  **Verify**: The duplicates should disappear on the next update.
 
-!!! warning "Key Sensitivity"
-    The Deduplication Key is **case-insensitive** and ignores all whitespace. `{LINE}` is the same as `{line}`.
+:::caution[Key Sensitivity]
+The Deduplication Key is **case-insensitive** and ignores all whitespace. `{LINE}` is the same as `{line}`.
+:::
 
 ---
 
-## 📡 Self-Hosting the Backend {: #self-hosting }
+## 📡 Self-Hosting the Backend
 
 If you have a high number of sensors or want maximum privacy, you can host your own instance of the [db-fakedisplay](https://github.com/derf/db-fakedisplay) API.
 
@@ -164,5 +165,6 @@ A unique feature of this project is its tight integration with the upstream back
 
 -   **Reliability**: This ensures that `ha-db_infoscreen` remains compatible with backend changes without manual intervention.
 
-!!! tip "Looking for Automations?"
-    For practical examples of how to use these attributes in your automations, visit the [Automation Cookbook](automations.md).
+:::tip[Looking for Automations?]
+For practical examples of how to use these attributes in your automations, visit the [Automation Cookbook](automations.md).
+:::
