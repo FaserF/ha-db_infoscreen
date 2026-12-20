@@ -93,7 +93,6 @@ jobs:
   live-test:
     needs: release
     if: always() && needs.release.result == 'success'
-    continue-on-error: true
     uses: FaserF/hassio-addons/.github/workflows/reusable-ha-dev-live-test.yml@master
     with:
       target_type: integration

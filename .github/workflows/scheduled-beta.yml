@@ -30,7 +30,6 @@ jobs:
   live-test:
     needs: scheduled-beta
     if: always() && needs.scheduled-beta.result == 'success'
-    continue-on-error: true
     uses: FaserF/hassio-addons/.github/workflows/reusable-ha-dev-live-test.yml@master
     with:
       target_type: integration
