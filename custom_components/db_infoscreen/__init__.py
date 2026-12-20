@@ -670,7 +670,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             }
             entry = getattr(self, "config_entry", None)
             startup_timeout = float(
-                entry.options.get("startup_timeout", 5.0) if entry else 5.0
+                entry.options.get("startup_timeout", 3.0) if entry else 3.0
             )
             async with (
                 asyncio.timeout(startup_timeout),
