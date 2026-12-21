@@ -16,8 +16,8 @@ try:
     from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 except ImportError:
     ZeroconfServiceInfo = Any  # type: ignore[misc,assignment]
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
-from .const import (  # noqa: E402
+from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from ..const import (  # noqa: E402
     CONF_ADMODE,
     CONF_CACHE_TTL,
     CONF_CALENDAR_EVENT_DURATION,
@@ -71,7 +71,7 @@ from .const import (  # noqa: E402
     SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
-from .utils import async_get_stations, find_station_matches, normalize_whitespace
+from ..utils import async_get_stations, find_station_matches, normalize_whitespace
 _LOGGER = logging.getLogger(__name__)
 ADDON_STABLE_SLUG = "605cee21_dbf"
 ADDON_EDGE_SLUG = "edfe50eb_dbf"
@@ -279,7 +279,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
                 errors[CONF_SERVER_URL] = "invalid_url"
             else:
                 # Availability / Validity check
-                from .utils import async_verify_server
+                from ..utils import async_verify_server
 
                 valid = await async_verify_server(self.hass, url)
                 if not valid:

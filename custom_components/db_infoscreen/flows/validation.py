@@ -22,8 +22,8 @@ try:
 except ImportError:
     ZeroconfServiceInfo = Any  # type: ignore[misc,assignment]
 
-from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
-from .const import (
+from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from ..const import (
     CONF_ADMODE,
     CONF_CACHE_TTL,
     CONF_CALENDAR_EVENT_DURATION,
@@ -77,7 +77,7 @@ from .const import (
     SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
-from .utils import async_get_stations, find_station_matches, normalize_whitespace
+from ..utils import async_get_stations, find_station_matches, normalize_whitespace
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -188,7 +188,7 @@ async def async_validate_station_on_url(
 
     from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-    from .const import DATA_SOURCE_MAP, SERVER_URL_FASERF, SERVER_URL_OFFICIAL
+    from ..const import DATA_SOURCE_MAP, SERVER_URL_FASERF, SERVER_URL_OFFICIAL
 
     # Clean station name
     station_str: str = str(station)
