@@ -34,14 +34,14 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
 
     def __init__(
         self,
-        coordinator,
-        config_entry,
-        station,
-        via_stations,
-        direction,
-        platforms,
-        enable_text_view,
-    ):
+        coordinator: Any,
+        config_entry: Any,
+        station: Any,
+        via_stations: Any,
+        direction: Any,
+        platforms: Any,
+        enable_text_view: Any,
+    ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator, config_entry)
         self.via_stations = via_stations
@@ -67,7 +67,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
         self._attr_icon = "mdi:train"
 
         # Initial value
-        self._last_valid_value = None
+        self._last_valid_value: str | None = None
 
         _LOGGER.debug(
             "DBInfoSensor initialized for station: %s, via_stations: %s, direction: %s, unique_id: %s, name: %s",
@@ -95,7 +95,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
             return dt_val.strftime("%Y-%m-%d %H:%M")
         return dt_val.strftime("%H:%M")
 
-    def _get_filtered_departures(self):
+    def _get_filtered_departures(self) -> Any:
         """
         Filter out departures based on time and sensor-specific settings.
         Also applies filtering for platforms, direction, and via stations.
@@ -285,7 +285,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
                         pass
 
                 class SafeDict(dict):
-                    def __missing__(self, key):
+                    def __missing__(self, key: Any) -> Any:
                         return "{" + str(key) + "}"
 
                 format_dict = {
@@ -312,10 +312,10 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
 
         return attributes
 
-    async def async_update(self):
+    async def async_update(self) -> None:
         _LOGGER.debug("Sensor update triggered but not forcing refresh.")
 
-    async def async_added_to_hass(self):
+    async def async_added_to_hass(self) -> None:
         _LOGGER.debug(
             "Sensor added to Home Assistant for station: %s, via_stations: %s",
             self.station,
@@ -343,7 +343,7 @@ class DBInfoScreenWatchdogSensor(DBInfoScreenBaseEntity, SensorEntity):
     _attr_icon = "mdi:eye-check-outline"
     _attr_entity_registry_enabled_default = False  # Optional feature
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the watchdog sensor."""
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"db_infoscreen_watchdog_{config_entry.entry_id}"
@@ -481,13 +481,13 @@ class DBInfoScreenLeaveNowSensor(DBInfoScreenBaseEntity, SensorEntity):
     _attr_entity_registry_enabled_default = False  # Disabled by default
     _attr_native_unit_of_measurement = "min"
 
-    def __init__(self, coordinator, config_entry):
+    def __init__(self, coordinator: Any, config_entry: Any) -> None:
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"leave_now_{config_entry.entry_id}"
         self._attr_icon = "mdi:walk"
 
     @property
-    def walk_time(self):
+    def walk_time(self) -> Any:
         """Get the walk time from config data or options."""
         # Options override data. 0 is a valid value, so check explicitly for None.
         opt = self.config_entry.options.get(CONF_WALK_TIME)
@@ -495,7 +495,7 @@ class DBInfoScreenLeaveNowSensor(DBInfoScreenBaseEntity, SensorEntity):
             return opt
         return self.config_entry.data.get(CONF_WALK_TIME, 0)
 
-    def _get_next_departure(self):
+    def _get_next_departure(self) -> Any:
         """Get the next non-cancelled departure."""
         if not self.coordinator.data or not isinstance(self.coordinator.data, list):
             return None
@@ -506,7 +506,7 @@ class DBInfoScreenLeaveNowSensor(DBInfoScreenBaseEntity, SensorEntity):
         return None
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """
         Return the number of minutes until the user must leave.
 
@@ -531,7 +531,7 @@ class DBInfoScreenLeaveNowSensor(DBInfoScreenBaseEntity, SensorEntity):
         return int(minutes_until_leave)
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         next_dep = self._get_next_departure()
         if not next_dep:
             return {}
@@ -574,22 +574,22 @@ class DBInfoScreenPunctualitySensor(DBInfoScreenBaseEntity, SensorEntity):
     _attr_entity_registry_enabled_default = False  # Disabled by default
     _attr_native_unit_of_measurement = "%"
 
-    def __init__(self, coordinator, config_entry):
+    def __init__(self, coordinator: Any, config_entry: Any) -> None:
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"punctuality_{config_entry.entry_id}"
         self._attr_icon = "mdi:chart-line"
 
     @property
-    def native_value(self):
+    def native_value(self) -> Any:
         """Return the calculated punctuality percentage."""
         stats = self._get_stats()
         return stats.get("punctuality_percent")
 
     @property
-    def extra_state_attributes(self):
+    def extra_state_attributes(self) -> Any:
         return self._get_stats()
 
-    def _get_stats(self):
+    def _get_stats(self) -> Any:
         """Calculate statistics from history."""
         history = getattr(self.coordinator, "departure_history", {})
         if not history:
@@ -632,7 +632,9 @@ class DBInfoScreenPunctualitySensor(DBInfoScreenBaseEntity, SensorEntity):
         }
 
 
-async def async_setup_entry(hass, config_entry, async_add_entities):
+async def async_setup_entry(
+    hass: Any, config_entry: Any, async_add_entities: Any
+) -> None:
     """
     Set up a DBInfoSensor entity for the given config entry.
     """

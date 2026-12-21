@@ -309,7 +309,7 @@ async def async_get_stations(hass: HomeAssistant, base_url: str) -> list[str]:
         return []
 
 
-def find_station_matches(stations, query):
+def find_station_matches(stations: Any, query: Any) -> Any:
     """
     Find matches for the query in the station list.
     Returns a list of matching station names.

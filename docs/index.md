@@ -31,13 +31,11 @@
 
 This integration is designed for:
 
-
 - **Wall-mounted Dashboards**: Perfect for hallway tablets or kitchen kiosks.
 
 - **Magic Mirrors**: At-a-glance information while getting ready.
 
 - **Commuter Checks**: Quickly check if your S-Bahn is delayed before leaving the house.
-
 
 ---
 

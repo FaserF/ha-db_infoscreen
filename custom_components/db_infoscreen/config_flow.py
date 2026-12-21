@@ -177,7 +177,7 @@ def _generate_entry_title(data: dict) -> str:
 
 
 async def async_validate_station_on_url(
-    hass, server_url: str, station: str, data_source: str
+    hass: Any, server_url: str, station: str, data_source: str
 ) -> dict:
     """
     Validate that the station can be reached with the given data source on the specified server URL.
@@ -310,7 +310,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
 
     VERSION = 2
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the config flow."""
         self.found_stations: list[str] = []
         self.selected_station: str | None = None
@@ -325,7 +325,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
         self._station_map: dict[str, str] = {}
         self.discovery_info: dict[str, Any] = {}
 
-    async def async_step_user(self, user_input=None):
+    async def async_step_user(self, user_input: Any = None) -> Any:
         """
         Handle the first step: Server Selection.
         """
@@ -392,7 +392,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             errors=errors,
         )
 
-    async def async_step_station_search(self, user_input=None):
+    async def async_step_station_search(self, user_input: Any = None) -> Any:
         """
         Handle the station search step.
         """
@@ -509,7 +509,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             errors=errors,
         )
 
-    async def async_step_choose(self, user_input=None):
+    async def async_step_choose(self, user_input: Any = None) -> Any:
         """
         Handle the selection step if multiple stations or no matches were found.
 
@@ -577,7 +577,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             },
         )
 
-    async def async_step_details(self, user_input=None):
+    async def async_step_details(self, user_input: Any = None) -> Any:
         """
         Handle the configuration details step for verified stations.
 
@@ -617,7 +617,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             description_placeholders={"station": str(self.selected_station)},
         )
 
-    async def async_step_manual_config(self, user_input=None):
+    async def async_step_manual_config(self, user_input: Any = None) -> Any:
         """
         Handle configuration for manually entered (non-IRIS) stations.
 
@@ -672,7 +672,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             description_placeholders={"station": str(self.selected_station)},
         )
 
-    def _manual_config_schema(self):
+    def _manual_config_schema(self) -> Any:
         """Schema for manual entry configuration with Data Source prominent."""
         return vol.Schema(
             {
@@ -693,7 +693,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             }
         )
 
-    async def async_step_advanced(self, user_input=None):
+    async def async_step_advanced(self, user_input: Any = None) -> Any:
         """
         Handle advanced configuration options.
 
@@ -729,7 +729,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             description_placeholders={"station": str(self.selected_station)},
         )
 
-    async def _async_create_db_entry(self, user_input):
+    async def _async_create_db_entry(self, user_input: Any) -> Any:
         """
         Finalize the entry creation and save to Home Assistant.
         """
@@ -885,7 +885,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             data=user_input,
         )
 
-    def details_schema(self, basic=True):
+    def details_schema(self, basic: Any = True) -> Any:
         """
         Build the voluptuous Schema used for the integration's details form.
         Does NOT include CONF_STATION as that is already selected.
@@ -907,7 +907,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
 
         return self._get_advanced_schema(is_options_flow=False)
 
-    def _get_advanced_schema(self, is_options_flow=False):
+    def _get_advanced_schema(self, is_options_flow: Any = False) -> Any:
         """Get the schema for advanced options."""
         schema = {
             vol.Optional(CONF_HIDE_LOW_DELAY, default=False): cv.boolean,
@@ -957,7 +957,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
         return await async_verify_server(self.hass, url)
 
     @staticmethod
-    def async_get_options_flow(config_entry):
+    def async_get_options_flow(config_entry: Any) -> Any:
         """Return the options flow handler."""
         return OptionsFlowHandler(config_entry)
 
@@ -1231,7 +1231,9 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
         self.discovery_info[CONF_SERVER_TYPE] = SERVER_TYPE_CUSTOM
         _LOGGER.debug("Pre-filled addon info: %s", self.discovery_info)
 
-    async def async_step_hassio_confirm(self, user_input: dict[str, Any] | None = None):
+    async def async_step_hassio_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> Any:
         """Confirm installation of the official addon."""
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -1368,7 +1370,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
         self._config_entry = config_entry
         self._options = dict(config_entry.options)
 
-    async def _async_save_options(self, user_input=None):
+    async def _async_save_options(self, user_input: Any = None) -> Any:
         """Update options and the entry title before saving."""
         if user_input:
             # Handle empty deduplication key by reverting to default
@@ -1419,7 +1421,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
 
         return self.async_create_entry(title=new_title, data=self._options)
 
-    def _get_config_value(self, key, default=None):
+    def _get_config_value(self, key: Any, default: Any = None) -> Any:
         """Get value from our updated options or fall back to config data."""
         val = self._options.get(key, self._config_entry.data.get(key, default))
 
@@ -1440,7 +1442,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
 
         return val
 
-    async def async_step_init(self, user_input=None):
+    async def async_step_init(self, user_input: Any = None) -> Any:
         """
         Handle the options flow menu.
 
@@ -1458,7 +1460,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
             ],
         )
 
-    async def async_step_general_options(self, user_input=None):
+    async def async_step_general_options(self, user_input: Any = None) -> Any:
         """Handle general options."""
         if user_input is not None:
             return await self._async_save_options(user_input)
@@ -1520,7 +1522,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
             ),
         )
 
-    async def async_step_server_options(self, user_input=None):
+    async def async_step_server_options(self, user_input: Any = None) -> Any:
         """Handle server configuration options."""
         errors = {}
         if user_input is not None:
@@ -1622,7 +1624,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
             errors=errors,
         )
 
-    async def async_step_filter_options(self, user_input=None):
+    async def async_step_filter_options(self, user_input: Any = None) -> Any:
         """Handle filter options."""
         if user_input is not None:
             # Process via_stations from string to list if necessary
@@ -1695,7 +1697,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
             ),
         )
 
-    async def async_step_display_options(self, user_input=None):
+    async def async_step_display_options(self, user_input: Any = None) -> Any:
         """Handle display options."""
         if user_input is not None:
             return await self._async_save_options(user_input)
@@ -1736,7 +1738,7 @@ class OptionsFlowHandler(BaseOptionsFlow):
             ),
         )
 
-    async def async_step_advanced_options(self, user_input=None):
+    async def async_step_advanced_options(self, user_input: Any = None) -> Any:
         """Handle advanced options."""
         errors = {}
         if user_input is not None:
@@ -1851,6 +1853,6 @@ class OptionsFlowHandler(BaseOptionsFlow):
             errors=errors,
         )
 
-    async def async_step_finish(self, user_input=None):
+    async def async_step_finish(self, user_input: Any = None) -> Any:
         """Finish and save the options."""
         return await self._async_save_options()

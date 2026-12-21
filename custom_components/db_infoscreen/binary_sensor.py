@@ -66,7 +66,7 @@ class DBInfoScreenBaseBinarySensor(DBInfoScreenBaseEntity, BinarySensorEntity):
 
     def __init__(
         self,
-        coordinator,
+        coordinator: Any,
         config_entry: ConfigEntry,
         station: str | None = None,
     ) -> None:
@@ -82,7 +82,7 @@ class DBInfoScreenDelayBinarySensor(DBInfoScreenBaseBinarySensor):
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the delay sensor."""
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"db_infoscreen_delay_{config_entry.entry_id}"
@@ -145,7 +145,7 @@ class DBInfoScreenCancellationBinarySensor(DBInfoScreenBaseBinarySensor):
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the cancellation sensor."""
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"db_infoscreen_cancelled_{config_entry.entry_id}"
@@ -193,7 +193,7 @@ class DBInfoScreenConnectionBinarySensor(DBInfoScreenBaseBinarySensor):
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False  # Disabled by default
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the connection sensor."""
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"db_infoscreen_connection_{config_entry.entry_id}"
@@ -231,7 +231,7 @@ class DBInfoScreenPausedBinarySensor(DBInfoScreenBaseBinarySensor):
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the paused sensor."""
         super().__init__(coordinator, config_entry)
         self._attr_unique_id = f"db_infoscreen_paused_{config_entry.entry_id}"
@@ -254,7 +254,7 @@ class DBInfoScreenElevatorBinarySensor(DBInfoScreenBaseBinarySensor):
 
     def __init__(
         self,
-        coordinator,
+        coordinator: Any,
         config_entry: ConfigEntry,
         platform: str | None,
     ) -> None:

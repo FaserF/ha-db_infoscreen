@@ -437,4 +437,5 @@ You can target stations in three ways:
 1. **Target**: Use the `entity_id` or `device_id` picker in the UI.
 2. **Station Name**: Provide the exact `station` name as text.
 3. **All**: Leave both blank to pause/resume **all** configured stations at once.
+
 :::

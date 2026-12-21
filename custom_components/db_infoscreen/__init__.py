@@ -137,7 +137,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 async def async_setup_entry(
     hass: HomeAssistant, config_entry: config_entries.ConfigEntry
-):
+) -> Any:
     """
     Set up DB Infoscreen from a config entry.
 
@@ -167,7 +167,7 @@ async def async_setup_entry(
 
     if not hass.services.has_service(DOMAIN, "watch_train"):
 
-        async def async_watch_train(service_call):
+        async def async_watch_train(service_call: Any) -> None:
             """Handle the watch_train service call."""
             train_id = service_call.data["train_id"]
             notify_service = service_call.data["notify_service"]
@@ -207,7 +207,7 @@ async def async_setup_entry(
 
     if not hass.services.has_service(DOMAIN, "track_connection"):
 
-        async def async_track_connection(service_call):
+        async def async_track_connection(service_call: Any) -> None:
             """Handle the track_connection service call."""
             my_train_id = service_call.data["my_train_id"]
             change_station = service_call.data["change_station"]
@@ -240,7 +240,7 @@ async def async_setup_entry(
 
     if not hass.services.has_service(DOMAIN, "refresh_departures"):
 
-        async def async_refresh_departures(service_call):
+        async def async_refresh_departures(service_call: Any) -> None:
             """Handle the refresh_departures service call."""
             for coord in hass.data[DOMAIN].values():
                 if isinstance(coord, DBInfoScreenCoordinator):
@@ -255,7 +255,7 @@ async def async_setup_entry(
 
     if not hass.services.has_service(DOMAIN, "set_offset"):
 
-        async def async_set_offset(service_call):
+        async def async_set_offset(service_call: Any) -> None:
             """Handle the set_offset service call to dynamically adjust time offset."""
             target_station = normalize_whitespace(service_call.data.get("station"))
             new_offset = service_call.data.get("offset", "00:00")
@@ -316,7 +316,7 @@ async def async_setup_entry(
 
     if not hass.services.has_service(DOMAIN, "set_paused"):
 
-        async def async_set_paused(service_call):
+        async def async_set_paused(service_call: Any) -> None:
             """Handle the set_paused service call to toggle periodic updates."""
             target_station = normalize_whitespace(service_call.data.get("station"))
             paused = service_call.data["paused"]
@@ -379,7 +379,7 @@ async def async_setup_entry(
 
 async def async_migrate_entry(
     hass: HomeAssistant, config_entry: config_entries.ConfigEntry
-):
+) -> Any:
     """Migrate old entry from version 1 to 2."""
     _LOGGER.info("Migrating from version %s", config_entry.version)
 
@@ -423,7 +423,7 @@ async def async_migrate_entry(
 
 async def async_unload_entry(
     hass: HomeAssistant, config_entry: config_entries.ConfigEntry
-):
+) -> Any:
     """
     Unload a config entry.
 
@@ -439,7 +439,7 @@ async def async_unload_entry(
 
 async def update_listener(
     hass: HomeAssistant, config_entry: config_entries.ConfigEntry
-):
+) -> None:
     """Handle options update."""
     await hass.config_entries.async_reload(config_entry.entry_id)
 
@@ -659,7 +659,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             return url
         return None
 
-    async def async_fetch_server_version(self):
+    async def async_fetch_server_version(self) -> None:
         """Fetch server version from the API."""
         session = async_get_clientsession(self.hass)
         try:
@@ -782,7 +782,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             },
         }
 
-    async def _async_update_data(self):
+    async def _async_update_data(self) -> Any:
         """Retrieve and process next departures for the configured station."""
         if self.paused:
             _LOGGER.debug("Updates are paused for %s", self.station)
@@ -1834,7 +1834,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             )
             return self._last_valid_value or []
 
-    async def _check_watched_trips(self, departures):
+    async def _check_watched_trips(self, departures: Any) -> None:
         """Check for important updates on watched trains and send notifications."""
         if not self.watched_trips:
             return
@@ -1954,7 +1954,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             _LOGGER.debug("Removing stale watch for %s", train_id)
             self.watched_trips.pop(train_id, None)
 
-    async def _get_train_departure_at_station(self, station, train_id):
+    async def _get_train_departure_at_station(self, station: Any, train_id: Any) -> Any:
         """
         Fetch departure/arrival information for a specific train at a different station.
 
@@ -2018,7 +2018,7 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
             _LOGGER.debug("Failed to fetch cascaded data for %s: %s", station, e)
         return None
 
-    def _update_history(self, departures):
+    def _update_history(self, departures: Any) -> None:
         """
         Update the 24-hour departure history for punctuality statistics.
 

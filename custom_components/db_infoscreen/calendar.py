@@ -56,7 +56,7 @@ class DBInfoScreenCalendar(DBInfoScreenBaseEntity, CalendarEntity):
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False  # Disabled by default
 
-    def __init__(self, coordinator, config_entry: ConfigEntry) -> None:
+    def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the calendar entity."""
         super().__init__(coordinator, config_entry)
 

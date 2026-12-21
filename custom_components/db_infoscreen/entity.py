@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
@@ -12,7 +14,7 @@ class DBInfoScreenBaseEntity(CoordinatorEntity):
 
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator, config_entry):
+    def __init__(self, coordinator: Any, config_entry: Any) -> None:
         """Initialize the entity."""
         super().__init__(coordinator)
         self.config_entry = config_entry
@@ -22,7 +24,7 @@ class DBInfoScreenBaseEntity(CoordinatorEntity):
         )
 
     @property
-    def device_info(self):
+    def device_info(self) -> Any:
         """Return device info."""
         return {
             "identifiers": {(DOMAIN, self.config_entry.entry_id)},

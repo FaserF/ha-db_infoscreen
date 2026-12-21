@@ -139,6 +139,7 @@ This sensor is disabled by default. Enable it in the entity settings if you wish
 - `delayed_count` - Number of delayed trains
 
 :::tip[Automation Example]
+
 ```yaml
 trigger:
   - platform: state
@@ -150,6 +151,7 @@ action:
       title: "🚆 Train Delay"
       message: "Trains at München Hbf are delayed!"
 ```
+
 :::
 
 ---
@@ -267,11 +269,13 @@ The calendar entity converts each departure into a calendar event, perfect for:
 
 :::tip[Calendar Card]
 Add a calendar card to your dashboard:
+
 ```yaml
 type: calendar
 entities:
   - calendar.db_infoscreen_muenchen_hbf_departures
 ```
+
 :::
 
 ---
