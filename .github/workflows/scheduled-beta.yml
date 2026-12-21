@@ -22,18 +22,7 @@ concurrency:
 
 jobs:
   scheduled-beta:
-    uses: FaserF/repo-template/.github/workflows/reusable-scheduled-beta.yml@v5
+    uses: FaserF/repo-template/.github/workflows/reusable-scheduled-beta.yml@v6
     with:
       force: ${{ github.event.inputs.force || false }}
-    secrets: inherit
-
-  live-test:
-    needs: scheduled-beta
-    if: always() && needs.scheduled-beta.result == 'success'
-    uses: FaserF/hassio-addons/.github/workflows/reusable-ha-dev-live-test.yml@master
-    with:
-      target_type: integration
-      repo_name: ${{ github.repository }}
-      ref: main
-      integration_domain: db_infoscreen
     secrets: inherit

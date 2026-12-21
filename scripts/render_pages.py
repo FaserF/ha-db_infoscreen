@@ -44,7 +44,11 @@ def _inline_md(txt: str) -> str:
             href = href[:-3] + ".html"
         elif href.startswith("../"):
             href = href.lstrip("./")
-        target = ' target="_blank" rel="noopener noreferrer"' if href.startswith(("http://", "https://")) else ""
+        target = (
+            ' target="_blank" rel="noopener noreferrer"'
+            if href.startswith(("http://", "https://"))
+            else ""
+        )
         return f'<a href="{html.escape(href, quote=True)}"{target}>{label}</a>'
 
     esc = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, esc)
@@ -90,8 +94,14 @@ def md_to_html(md: str) -> tuple[str, str]:
         for cell in table_rows[0]:
             out.append(f"<th>{_inline_md(cell)}</th>")
         out.append("</tr></thead><tbody>")
-        for row in table_rows[2:] if len(table_rows) > 1 and all("-" in c for c in table_rows[1]) else table_rows[1:]:
-            out.append("<tr>" + "".join(f"<td>{_inline_md(c)}</td>" for c in row) + "</tr>")
+        for row in (
+            table_rows[2:]
+            if len(table_rows) > 1 and all("-" in c for c in table_rows[1])
+            else table_rows[1:]
+        ):
+            out.append(
+                "<tr>" + "".join(f"<td>{_inline_md(c)}</td>" for c in row) + "</tr>"
+            )
         out.append("</tbody></table>")
         table_rows = []
 
@@ -126,11 +136,17 @@ def md_to_html(md: str) -> tuple[str, str]:
             i += 1
             continue
         stripped = line.lstrip()
-        if stripped.startswith("<") and re.match(r"^<(?:/?(?:div|section|script|style|details|summary|iframe|img|a|table|thead|tbody|tr|th|td|p|span|button|br|hr|ul|ol|li|h[1-6])[\s>/]|!--)", stripped, re.IGNORECASE):
+        if stripped.startswith("<") and re.match(
+            r"^<(?:/?(?:div|section|script|style|details|summary|iframe|img|a|table|thead|tbody|tr|th|td|p|span|button|br|hr|ul|ol|li|h[1-6])[\s>/]|!--)",
+            stripped,
+            re.IGNORECASE,
+        ):
             close_list()
             flush_table()
             out.append(raw)
-            if re.match(r"^<(script|style)\b", stripped, re.IGNORECASE) and not re.search(r"</(?:script|style)>", stripped, re.IGNORECASE):
+            if re.match(
+                r"^<(script|style)\b", stripped, re.IGNORECASE
+            ) and not re.search(r"</(?:script|style)>", stripped, re.IGNORECASE):
                 tag = "script" if stripped.lower().startswith("<script") else "style"
                 i += 1
                 while i < len(lines):
@@ -151,7 +167,9 @@ def md_to_html(md: str) -> tuple[str, str]:
         if line.startswith("> [!"):
             close_list()
             kind = line[4:].split("]", 1)[0].strip().lower()
-            cls = "warn" if kind == "warning" else "caution" if kind == "caution" else ""
+            cls = (
+                "warn" if kind == "warning" else "caution" if kind == "caution" else ""
+            )
             body_lines: list[str] = []
             i += 1
             while i < len(lines) and lines[i].lstrip().startswith(">"):
@@ -159,7 +177,7 @@ def md_to_html(md: str) -> tuple[str, str]:
                 i += 1
             out.append(
                 f'<div class="callout {cls}"><div class="callout-title">{html.escape(kind)}</div>'
-                f'<div>{_inline_md(" ".join(body_lines))}</div></div>'
+                f"<div>{_inline_md(' '.join(body_lines))}</div></div>"
             )
             continue
 
@@ -235,11 +253,15 @@ def _build_hero(
     )
 
 
-def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) -> list[str]:
+def build_pages(
+    repo_root: Path, out_dir: Path, *, check_links: bool = False
+) -> list[str]:
     """Render docs/*.md (or README.md fallback) into Glassmorphic HTML in out_dir."""
     cfg = _load_cfg(repo_root)
     readme_cfg = cfg.get("readme") if isinstance(cfg.get("readme"), dict) else {}
-    ha_cfg = cfg.get("ha_integration") if isinstance(cfg.get("ha_integration"), dict) else {}
+    ha_cfg = (
+        cfg.get("ha_integration") if isinstance(cfg.get("ha_integration"), dict) else {}
+    )
     repo_type = str(cfg.get("type") or "generic")
     repo_name = str(readme_cfg.get("repo_name") or repo_root.resolve().name)
     repo_slug = _detect_repo_slug(repo_root, repo_name, readme_cfg)
@@ -252,10 +274,11 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
 
     docs_dir = repo_root / "docs"
     md_files: list[Path] = sorted(docs_dir.rglob("*.md")) if docs_dir.is_dir() else []
-    has_docs_index = any(
-        p.relative_to(docs_dir).as_posix().lower() == "index.md"
-        for p in md_files
-    ) if docs_dir.is_dir() else False
+    has_docs_index = (
+        any(p.relative_to(docs_dir).as_posix().lower() == "index.md" for p in md_files)
+        if docs_dir.is_dir()
+        else False
+    )
     readme_file = repo_root / "README.md"
     if not has_docs_index and readme_file.is_file():
         md_files.insert(0, readme_file)
@@ -285,10 +308,21 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
             }
         )
 
-    pages.sort(key=lambda x: (0 if x["out"] == "index.html" else 1, x["out"].count("/"), x["title"].lower()))
+    pages.sort(
+        key=lambda x: (
+            0 if x["out"] == "index.html" else 1,
+            x["out"].count("/"),
+            x["title"].lower(),
+        )
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
-    tokens_src = TEMPLATE_DIR.parent / "frontend-template" / "shared-tokens" / "faserf-tokens.css"
+    tokens_src = (
+        TEMPLATE_DIR.parent
+        / "frontend-template"
+        / "shared-tokens"
+        / "faserf-tokens.css"
+    )
     if tokens_src.is_file():
         shutil.copy2(tokens_src, out_dir / "assets" / "faserf-tokens.css")
     shutil.copy2(TEMPLATE_DIR / "styles.css", out_dir / "assets" / "styles.css")
@@ -298,7 +332,10 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
         for asset in docs_dir.rglob("*"):
             if not asset.is_file():
                 continue
-            if asset.suffix.lower() in {".md", ".scss"} or asset.name in {"_config.yml", "404.html"}:
+            if asset.suffix.lower() in {".md", ".scss"} or asset.name in {
+                "_config.yml",
+                "404.html",
+            }:
                 continue
             rel_asset = asset.relative_to(docs_dir)
             dest_asset = out_dir / rel_asset
@@ -306,19 +343,30 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
             shutil.copy2(asset, dest_asset)
 
     pages_cfg = cfg.get("pages") if isinstance(cfg.get("pages"), dict) else {}
-    widgets_cfg = pages_cfg.get("widgets") if isinstance(pages_cfg.get("widgets"), dict) else {}
+    widgets_cfg = (
+        pages_cfg.get("widgets") if isinstance(pages_cfg.get("widgets"), dict) else {}
+    )
     all_html = "\n".join(p["html"] for p in pages)
-    use_tg_embed = bool(widgets_cfg.get("telegram_embed")) or "telegram-widget" in all_html
+    use_tg_embed = (
+        bool(widgets_cfg.get("telegram_embed")) or "telegram-widget" in all_html
+    )
     use_tg_auth = bool(widgets_cfg.get("telegram_auth")) or "auth-gate" in all_html
     widgets_src = TEMPLATE_DIR / "widgets"
     extra_js_list: list[str] = [str(x) for x in (pages_cfg.get("extra_js") or []) if x]
-    extra_css_list: list[str] = [str(x) for x in (pages_cfg.get("extra_css") or []) if x]
+    extra_css_list: list[str] = [
+        str(x) for x in (pages_cfg.get("extra_css") or []) if x
+    ]
     if use_tg_embed and (widgets_src / "telegram-widgets.js").is_file():
-        shutil.copy2(widgets_src / "telegram-widgets.js", out_dir / "assets" / "telegram-widgets.js")
+        shutil.copy2(
+            widgets_src / "telegram-widgets.js",
+            out_dir / "assets" / "telegram-widgets.js",
+        )
         if "assets/telegram-widgets.js" not in extra_js_list:
             extra_js_list.append("assets/telegram-widgets.js")
     if use_tg_auth and (widgets_src / "telegram-auth.js").is_file():
-        shutil.copy2(widgets_src / "telegram-auth.js", out_dir / "assets" / "telegram-auth.js")
+        shutil.copy2(
+            widgets_src / "telegram-auth.js", out_dir / "assets" / "telegram-auth.js"
+        )
         if "assets/telegram-auth.js" not in extra_js_list:
             extra_js_list.append("assets/telegram-auth.js")
 
@@ -334,7 +382,10 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
             else ""
         )
     )
-    logo_rel = str(pages_cfg.get("logo") or ("assets/logo.png" if (docs_dir / "assets" / "logo.png").is_file() else ""))
+    logo_rel = str(
+        pages_cfg.get("logo")
+        or ("assets/logo.png" if (docs_dir / "assets" / "logo.png").is_file() else "")
+    )
     use_mermaid = 'class="mermaid"' in all_html
 
     tpl = (TEMPLATE_DIR / "template.html").read_text(encoding="utf-8")
@@ -364,11 +415,29 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
             f'<a class="nav-link {"active" if item["out"] == page["out"] else ""}" href="{rel_prefix}{item["out"]}">{html.escape(item["title"])}</a>'
             for item in pages
         )
-        hero = _build_hero(site_title, tagline, repo_slug, repo_type, domain, repo_url) if page["out"] == "index.html" else ""
-        favicon_tag = f'<link rel="icon" href="{rel_prefix}{html.escape(favicon_rel, quote=True)}" />' if favicon_rel else ""
-        brand_logo = f'<img src="{rel_prefix}{html.escape(logo_rel, quote=True)}" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:contain" />' if logo_rel else ""
-        extra_css_html = "\n  ".join(f'<link rel="stylesheet" href="{rel_prefix}{html.escape(c, quote=True)}" />' for c in extra_css_list)
-        extra_js_html = "\n  ".join(f'<script defer src="{rel_prefix}{html.escape(j, quote=True)}"></script>' for j in extra_js_list)
+        hero = (
+            _build_hero(site_title, tagline, repo_slug, repo_type, domain, repo_url)
+            if page["out"] == "index.html"
+            else ""
+        )
+        favicon_tag = (
+            f'<link rel="icon" href="{rel_prefix}{html.escape(favicon_rel, quote=True)}" />'
+            if favicon_rel
+            else ""
+        )
+        brand_logo = (
+            f'<img src="{rel_prefix}{html.escape(logo_rel, quote=True)}" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:contain" />'
+            if logo_rel
+            else ""
+        )
+        extra_css_html = "\n  ".join(
+            f'<link rel="stylesheet" href="{rel_prefix}{html.escape(c, quote=True)}" />'
+            for c in extra_css_list
+        )
+        extra_js_html = "\n  ".join(
+            f'<script defer src="{rel_prefix}{html.escape(j, quote=True)}"></script>'
+            for j in extra_js_list
+        )
         if use_mermaid:
             extra_js_html += '\n  <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"dark"});</script>'
         rendered = (
@@ -387,7 +456,10 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
             .replace("{{NAV_LINKS}}", nav_html)
             .replace("{{HERO_BLOCK}}", hero)
             .replace("{{CONTENT_HTML}}", page["html"])
-            .replace("{{ISSUES_WIDGET}}", issues_widget if page["out"] == "index.html" else "")
+            .replace(
+                "{{ISSUES_WIDGET}}",
+                issues_widget if page["out"] == "index.html" else "",
+            )
         )
         if check_links:
             for href in re.findall(r'href="([^"]+\.html)"', page["html"]):
@@ -400,9 +472,13 @@ def build_pages(repo_root: Path, out_dir: Path, *, check_links: bool = False) ->
         out_file = out_dir / page["out"]
         out_file.parent.mkdir(parents=True, exist_ok=True)
         out_file.write_text(rendered, encoding="utf-8")
-        search_index.append({"title": page["title"], "href": page["out"], "excerpt": page["excerpt"]})
+        search_index.append(
+            {"title": page["title"], "href": page["out"], "excerpt": page["excerpt"]}
+        )
 
-    (out_dir / "search-index.json").write_text(json.dumps(search_index, indent=2), encoding="utf-8")
+    (out_dir / "search-index.json").write_text(
+        json.dumps(search_index, indent=2), encoding="utf-8"
+    )
     if repo_slug.lower() == "faserf/repo-template" and gen_tpl.is_file():
         shutil.copy2(gen_tpl, out_dir / "generator.html")
     if broken_links:
@@ -418,7 +494,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     try:
-        built = build_pages(args.root.resolve(), args.out.resolve(), check_links=args.check)
+        built = build_pages(
+            args.root.resolve(), args.out.resolve(), check_links=args.check
+        )
         print(f"Built {len(built)} page(s) in {args.out}")
         return 0
     except ValueError as err:

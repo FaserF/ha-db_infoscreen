@@ -76,7 +76,7 @@ permissions:
 
 jobs:
   release:
-    uses: FaserF/repo-template/.github/workflows/reusable-release.yml@v5
+    uses: FaserF/repo-template/.github/workflows/reusable-release.yml@v6
     with:
       tag_name: ${{ github.event_name == 'push' && github.ref_name || '' }}
       channel: ${{ github.event_name == 'workflow_dispatch' && inputs.channel || 'stable' }}
@@ -88,15 +88,4 @@ jobs:
       draft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
       custom_message: ${{ github.event_name == 'workflow_dispatch' && inputs.custom_message || '' }}
       post_dev_bump: ${{ github.event_name == 'workflow_dispatch' && inputs.post_dev_bump || 'auto' }}
-    secrets: inherit
-
-  live-test:
-    needs: release
-    if: always() && needs.release.result == 'success'
-    uses: FaserF/hassio-addons/.github/workflows/reusable-ha-dev-live-test.yml@master
-    with:
-      target_type: integration
-      repo_name: ${{ github.repository }}
-      ref: ${{ github.ref_name }}
-      integration_domain: db_infoscreen
     secrets: inherit

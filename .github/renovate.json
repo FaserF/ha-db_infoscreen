@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "github>FaserF/repo-template//renovate/default"
   ],
   "customManagers": [
     {
@@ -15,124 +15,6 @@
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "derf/db-fakedisplay",
       "versioningTemplate": "semver"
-    },
-    {
-      "customType": "regex",
-      "description": "Track FaserF/repo-template release version in .github/template-sync.json",
-      "managerFilePatterns": [
-        "/^\\.github/template-sync\\.json$/"
-      ],
-      "matchStrings": [
-        "\"template_ref\":\\s*\"(?<currentValue>v[^\"]+)\""
-      ],
-      "depNameTemplate": "FaserF/repo-template",
-      "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
-      "description": "Track FaserF/repo-template Python wheel URLs in manifest.json and requirements*.txt",
-      "managerFilePatterns": [
-        "/^custom_components/[^/]+/manifest\\.json$/",
-        "/^requirements.*\\.txt$/"
-      ],
-      "matchStrings": [
-        "faserf-(?:ha-templates|addon-sdk)\\s*@\\s*https://github\\.com/FaserF/repo-template/releases/download/(?<currentValue>v[^/]+)/"
-      ],
-      "depNameTemplate": "FaserF/repo-template",
-      "datasourceTemplate": "github-releases"
     }
-  ],
-  "packageRules": [
-    {
-      "matchDepNames": [
-        "derf/db-fakedisplay"
-      ],
-      "labels": [
-        "backend-api-update"
-      ],
-      "prBodyNotes": [
-        ":station: **Backend API Update Detected**",
-        "The upstream project `derf/db-fakedisplay` has released a new version. This Pull Request updates the tracked version to ensure our integration remains compatible."
-      ]
-    },
-    {
-      "matchDatasources": [
-        "pypi"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Avoid pinning Home Assistant manifest.json requirements (Hassfest compliance)",
-      "matchFileNames": [
-        "custom_components/*/manifest.json"
-      ],
-      "rangeStrategy": "widen"
-    },
-    {
-      "description": "Do not manage Home Assistant built-in aiohttp in manifest.json",
-      "matchFileNames": [
-        "custom_components/*/manifest.json"
-      ],
-      "matchPackageNames": [
-        "aiohttp"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Keep GitHub Actions at @Major or @Major.Minor (disable patch & digest PRs to reduce runner/review load)",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Pin FaserF/repo-template reusable workflows to @major only (e.g. @v5); skip minor/patch PRs",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchPackageNames": [
-        "/^FaserF\\/repo-template/"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "enabled": false
-    },
-    {
-      "description": "Group FaserF/repo-template script & template sync updates into one PR per release",
-      "matchManagers": [
-        "custom.regex"
-      ],
-      "matchPackageNames": [
-        "/^FaserF\\/repo-template/"
-      ],
-      "groupName": "FaserF/repo-template",
-      "pinDigests": false,
-      "automerge": false,
-      "addLabels": [
-        "template-sync"
-      ]
-    }
-  ],
-  "pip_requirements": {
-    "managerFilePatterns": [
-      "/^requirements.*\\.txt$/",
-      "/^docs/requirements\\.txt$/"
-    ]
-  },
-  "github-actions": {
-    "enabled": true
-  }
+  ]
 }

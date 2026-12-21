@@ -1,9 +1,3 @@
-import { defineConfig } from "vitest/config";
-import { haRepoMetaPlugin } from "@faserf/ha-ui/vite-repo-meta";
+import { defineFaserfVitest } from "@faserf/toolchain/vitest";
 
-export default defineConfig({
-  plugins: [haRepoMetaPlugin()],
-  test: {
-    environment: "happy-dom",
-  },
-});
+export default defineFaserfVitest();

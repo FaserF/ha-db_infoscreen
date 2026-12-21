@@ -1075,7 +1075,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             from homeassistant.components.hassio import AddonManager
 
             return AddonManager(self.hass, _LOGGER, ADDON_NAME, slug)
-        except (ImportError, AttributeError):
+        except ImportError, AttributeError:
             return None
 
     async def _async_find_installed_addon(self) -> str | None:
@@ -1261,7 +1261,7 @@ class ConfigFlow(BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
                         ADDON_REPOSITORY,
                         repo_err,
                     )
-            except (ImportError, AttributeError, Exception):
+            except ImportError, AttributeError, Exception:
                 pass
 
             installed_slug = None

@@ -1,10 +1,5 @@
 [tool.ruff]
-line-length = 88
-target-version = "py314"
-
-[tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "C4"]
-ignore = ["E501", "B008", "SIM102", "SIM105", "SIM117", "E402", "B017", "B904", "ARG001", "RUF012", "DTZ003", "DTZ007", "DTZ001", "DTZ005", "BLE001", "S110", "S112"]
+extend = ".github/faserf/ruff.toml"
 
 [tool.mypy]
 explicit_package_bases = true
@@ -19,4 +14,5 @@ warn_return_any = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]

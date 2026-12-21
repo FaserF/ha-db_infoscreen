@@ -1,4 +1,8 @@
 type: ha-integration
+keep_local_workflows:
+- backend-api-update.yml
+- rollback.yml
+- update_backends.yml
 ha_integration:
   domain: db_infoscreen
   categories:
