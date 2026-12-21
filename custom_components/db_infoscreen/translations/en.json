@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Select Server",
-        "description": "Due to rate limiting on the official server, please choose which API instance to use. Using a self-hosted instance is recommended for the best experience.",
+        "description": "{start_banner}\n\nDue to rate limiting on the official server, please choose which API instance to use. Using a self-hosted instance is recommended for the best experience.",
         "data": {
           "server_type": "Server Type",
           "server_url": "Server URL/IP (e.g. http://192.168.1.50:8092 or Home Assistant Add-on URL http://127.0.0.1:8092)"
@@ -96,7 +96,7 @@
       },
       "privacy": {
         "title": "Data Processing & Privacy",
-        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **External APIs / Data sources:** {external_apis}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
         "data": {
           "privacy_accepted": "I understand and accept this data processing"
         }
@@ -115,16 +115,27 @@
       "station_validation_failed": "Station validation failed. Please check your settings and try again.",
       "addon_install_error": "Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs.",
       "privacy_required": "Please confirm the data processing notice to continue.",
-      "invalid_auth": "Invalid authentication credentials."
+      "invalid_auth": "Invalid authentication credentials.",
+      "timeout": "Connection timed out. Please try again.",
+      "invalid_url": "Invalid URL format.",
+      "no_results": "No matching results found. Please adjust your search."
     },
     "abort": {
       "already_configured": "This station is already configured.",
       "station_validation_failed": "Could not validate the station. No departure data could be retrieved. Please check the station name and data source.",
       "reconfigure_successful": "Configuration updated successfully. The integration will reload with the new settings.",
-      "not_supported": "This device or installation is not supported."
+      "not_supported": "This device or installation is not supported.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "single_instance_allowed": "Only a single instance is supported.",
+      "unknown": "Unexpected error occurred."
     },
     "progress": {
-      "connecting": "Connecting and validating configuration..."
+      "connecting": "Connecting and validating configuration...",
+      "discovering": "Searching for local services and devices...",
+      "searching": "Searching available entries...",
+      "validating": "Validating credentials and fetching metadata...",
+      "authenticating": "Authenticating with service...",
+      "loading": "Loading options and service capabilities..."
     }
   },
   "options": {
