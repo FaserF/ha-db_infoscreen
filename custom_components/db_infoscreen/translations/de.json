@@ -96,7 +96,7 @@
       },
       "privacy": {
         "title": "Datenverarbeitung & Datenschutz",
-        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
+        "description": "**{integration_name}** — Transparenz-Übersicht:\n\n- **Verarbeitete Daten:** {data_scope}\n- **Externe APIs / Datenquellen:** {external_apis}\n- **Ziel:** {destination}\n- **Aktualisierung:** {frequency}\n- **Lokale Speicherung:** {storage}",
         "data": {
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie"
         }
@@ -116,16 +116,26 @@
       "station_validation_failed": "Stations-Validierung fehlgeschlagen.",
       "addon_install_error": "Das DBF (DB-Infoscreen) Add-on konnte nicht installiert werden. Bitte überprüfe die Supervisor-Protokolle.",
       "privacy_required": "Bitte bestätige den Datenschutzhinweis, um fortzufahren.",
-      "invalid_auth": "Ungültige Zugangsdaten."
+      "invalid_auth": "Ungültige Zugangsdaten.",
+      "timeout": "Zeitüberschreitung bei der Verbindung. Bitte erneut versuchen.",
+      "no_results": "Keine passenden Ergebnisse gefunden. Bitte Suche anpassen."
     },
     "abort": {
       "already_configured": "Diese Station ist bereits konfiguriert.",
       "station_validation_failed": "Validierung fehlgeschlagen. Keine Abfahrtsdaten empfangen.",
       "reconfigure_successful": "Konfiguration erfolgreich aktualisiert. Die Integration wird mit den neuen Einstellungen neu geladen.",
-      "not_supported": "Dieses Gerät oder diese Installation wird nicht unterstützt."
+      "not_supported": "Dieses Gerät oder diese Installation wird nicht unterstützt.",
+      "reauth_successful": "Erneute Authentifizierung erfolgreich.",
+      "single_instance_allowed": "Es wird nur eine Instanz unterstützt.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "progress": {
-      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft...",
+      "discovering": "Suche nach lokalen Diensten und Geräten...",
+      "searching": "Suche verfügbare Einträge...",
+      "validating": "Zugangsdaten werden geprüft und Metadaten geladen...",
+      "authenticating": "Authentifizierung läuft...",
+      "loading": "Optionen und Dienstfunktionen werden geladen..."
     }
   },
   "options": {
