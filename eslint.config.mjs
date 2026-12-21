@@ -10,6 +10,7 @@ export default [
       "dist/**",
       "build/**",
       "coverage/**",
+      "custom_components/**/static/**",
     ],
   },
   {
