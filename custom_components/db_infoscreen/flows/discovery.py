@@ -1,3 +1,4 @@
+# mypy: disable-error-code="attr-defined"
 """Config flow for DB Infoscreen integration."""
 
 import logging
@@ -10,7 +11,6 @@ try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
-from homeassistant import config_entries
 
 try:
     from homeassistant.helpers.service_info.hassio import HassioServiceInfo
@@ -22,25 +22,16 @@ try:
 except ImportError:
     ZeroconfServiceInfo = Any  # type: ignore[misc,assignment]
 
-from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from ..const import (
-    CONF_ADMODE,
-    CONF_CACHE_TTL,
-    CONF_CALENDAR_EVENT_DURATION,
-    CONF_CALENDAR_ONLY_DELAYED,
-    CONF_CALENDAR_ONLY_FAVORITES,
     CONF_DATA_SOURCE,
     CONF_DEDUPLICATE_DEPARTURES,
     CONF_DEDUPLICATE_KEY,
     CONF_DETAILED,
     CONF_DIRECTION,
     CONF_DROP_LATE_TRAINS,
-    CONF_ENABLE_TEXT_VIEW,
-    CONF_EXCLUDE_CANCELLED,
     CONF_EXCLUDED_DIRECTIONS,
     CONF_FAVORITE_TRAINS,
     CONF_HIDE_LOW_DELAY,
-    CONF_IGNORED_TRAINTYPES,
     CONF_KEEP_ENDSTATION,
     CONF_KEEP_ROUTE,
     CONF_MAX_SIZE_BYTES,
@@ -51,33 +42,22 @@ from ..const import (
     CONF_PLATFORMS,
     CONF_SERVER_TYPE,
     CONF_SERVER_URL,
-    CONF_SHOW_OCCUPANCY,
     CONF_STATION,
-    CONF_TEXT_VIEW_TEMPLATE,
     CONF_UPDATE_INTERVAL,
     CONF_VIA_STATIONS,
     CONF_VIA_STATIONS_LOGIC,
     CONF_WALK_TIME,
     DATA_SOURCE_OPTIONS,
-    DEFAULT_CACHE_TTL,
-    DEFAULT_CALENDAR_EVENT_DURATION,
     DEFAULT_DEDUPLICATE_KEY,
     DEFAULT_MAX_SIZE_BYTES,
     DEFAULT_NEXT_DEPARTURES,
     DEFAULT_OFFSET,
-    DEFAULT_TEXT_VIEW_TEMPLATE,
     DEFAULT_UPDATE_INTERVAL,
     DOMAIN,
-    IGNORED_TRAINTYPES_OPTIONS,
     MAX_SENSORS,
-    SERVER_TYPE_CUSTOM,
-    SERVER_TYPE_FASERF,
-    SERVER_TYPE_OFFICIAL,
-    SERVER_URL_FASERF,
-    SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
-from ..utils import async_get_stations, find_station_matches, normalize_whitespace
+from ..utils import normalize_whitespace
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -97,8 +77,10 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
+from .validation import (  # noqa: E402
+    async_validate_station_on_url,
+)
 
-from .validation import _generate_entry_title, _normalize_host_for_comparison, _urls_match_service, async_validate_station_on_url
 
 class ConfigFlowDiscoveryMixin:
     async def async_step_details(self, user_input: Any = None) -> Any:
@@ -483,5 +465,6 @@ class ConfigFlowDiscoveryMixin:
     @staticmethod
     def async_get_options_flow(config_entry: Any) -> Any:
         """Return the options flow handler."""
-        return OptionsFlowHandler(config_entry)
+        from .options import OptionsFlowHandler
 
+        return OptionsFlowHandler(config_entry)

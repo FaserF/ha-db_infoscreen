@@ -1,13 +1,17 @@
 """Config flow for DB Infoscreen integration."""
+
 import logging
 import re
 from typing import Any
+
 import homeassistant.helpers.config_validation as cv
+
 try:
     import probatio as vol
 except ImportError:
     import voluptuous as vol  # type: ignore[no-redef]
 from homeassistant import config_entries
+
 try:
     from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 except ImportError:
@@ -16,7 +20,7 @@ try:
     from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 except ImportError:
     ZeroconfServiceInfo = Any  # type: ignore[misc,assignment]
-from ..config_flow_base import BaseConfigFlow, BaseOptionsFlow
+from ..config_flow_base import BaseOptionsFlow
 from ..const import (  # noqa: E402
     CONF_ADMODE,
     CONF_CACHE_TTL,
@@ -61,9 +65,7 @@ from ..const import (  # noqa: E402
     DEFAULT_OFFSET,
     DEFAULT_TEXT_VIEW_TEMPLATE,
     DEFAULT_UPDATE_INTERVAL,
-    DOMAIN,
     IGNORED_TRAINTYPES_OPTIONS,
-    MAX_SENSORS,
     SERVER_TYPE_CUSTOM,
     SERVER_TYPE_FASERF,
     SERVER_TYPE_OFFICIAL,
@@ -71,7 +73,8 @@ from ..const import (  # noqa: E402
     SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
-from ..utils import async_get_stations, find_station_matches, normalize_whitespace
+from ..utils import normalize_whitespace
+
 _LOGGER = logging.getLogger(__name__)
 ADDON_STABLE_SLUG = "605cee21_dbf"
 ADDON_EDGE_SLUG = "edfe50eb_dbf"
@@ -87,7 +90,11 @@ ADDON_KNOWN_SLUGS = [
 ADDON_NAME = "DBF (DB-Infoscreen)"
 ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
-from .validation import _generate_entry_title, _normalize_host_for_comparison, _urls_match_service, async_validate_station_on_url
+from .validation import (  # noqa: E402
+    _generate_entry_title,
+    async_validate_station_on_url,
+)
+
 
 class OptionsFlowHandler(BaseOptionsFlow):
     """
