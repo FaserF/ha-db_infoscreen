@@ -1,3 +1,4 @@
+# mypy: disable-error-code="attr-defined"
 """Config flow for DB Infoscreen integration."""
 
 import logging
