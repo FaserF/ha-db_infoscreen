@@ -8,6 +8,8 @@ and modern BaseOptionsFlow with collapsible sections & categorized menus.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import asyncio
 import inspect
 import logging
