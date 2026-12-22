@@ -97,8 +97,13 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
+from .validation import (
+    _generate_entry_title,
+    _normalize_host_for_comparison,
+    _urls_match_service,
+    async_validate_station_on_url,
+)
 
-from .validation import _generate_entry_title, _normalize_host_for_comparison, _urls_match_service, async_validate_station_on_url
 
 class ConfigFlowDiscoveryMixin:
     async def async_step_details(self, user_input: Any = None) -> Any:
@@ -484,4 +489,3 @@ class ConfigFlowDiscoveryMixin:
     def async_get_options_flow(config_entry: Any) -> Any:
         """Return the options flow handler."""
         return OptionsFlowHandler(config_entry)
-

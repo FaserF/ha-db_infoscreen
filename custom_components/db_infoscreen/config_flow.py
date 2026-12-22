@@ -97,7 +97,6 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
-
 from .flows.discovery import ConfigFlowDiscoveryMixin
 from .flows.extra_steps import ConfigFlowExtraMixin
 from .flows.options import OptionsFlowHandler  # noqa: F401
@@ -108,7 +107,10 @@ from .flows.validation import (
     async_validate_station_on_url,
 )
 
-class ConfigFlow(ConfigFlowDiscoveryMixin, ConfigFlowExtraMixin, BaseConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
+
+class ConfigFlow(
+    ConfigFlowDiscoveryMixin, ConfigFlowExtraMixin, BaseConfigFlow, domain=DOMAIN
+):  # type: ignore[call-arg]
     """
     Handle the initial configuration and setup wizard for DB Infoscreen.
 
@@ -389,4 +391,3 @@ class ConfigFlow(ConfigFlowDiscoveryMixin, ConfigFlowExtraMixin, BaseConfigFlow,
                 "description": "We found several stations matching your search. Please pick the correct one from the list.\n\n**Station not found?** If your station isn't listed, you can select 'Manual Entry' to configure it manually."
             },
         )
-

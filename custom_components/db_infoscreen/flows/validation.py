@@ -97,7 +97,6 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
-
 def _normalize_host_for_comparison(host: str) -> str:
     """Normalize host string for comparison (handling localhost, 127.0.0.1, etc.)."""
     host = host.strip().lower()
@@ -294,5 +293,3 @@ async def async_validate_station_on_url(
             else:
                 err_msg = "Could not connect to API server: "
             return {"valid": False, "error": f"{err_msg}{e!s}"}
-
-

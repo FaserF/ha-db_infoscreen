@@ -1,0 +1,32 @@
+line_limit:
+  exclude:
+  - path: custom_components/db_infoscreen/static/panel/db-infoscreen-panel.js
+    reason: legacy pre-v8 file pending modular split
+  - path: coverage.xml
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/__init__.py
+    reason: legacy pre-v8 file pending modular split
+  - path: tests/test_coordinator.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/sensor.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/config_flow_introspection.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/flows/options.py
+    reason: legacy pre-v8 file pending modular split
+  - path: frontend/shared/ha-ui/overview-view.ts
+    reason: legacy pre-v8 file pending modular split
+  - path: frontend/shared/ha-ui/chat.ts
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/config_flow_helpers.py
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/config_flow_base.py
+    reason: legacy pre-v8 file pending modular split
+  - path: frontend/shared/ha-ui/panel-shell/styles.ts
+    reason: legacy pre-v8 file pending modular split
+  - path: custom_components/db_infoscreen/utils.py
+    reason: legacy pre-v8 file pending modular split
+  - path: tests/test_config_flow.py
+    reason: legacy pre-v8 file pending modular split
+  - path: scripts/render_pages.py
+    reason: legacy pre-v8 file pending modular split
