@@ -76,7 +76,7 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
-from .validation import (
+from .validation import (  # noqa: E402
     async_validate_station_on_url,
 )
 

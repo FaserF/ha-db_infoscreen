@@ -57,8 +57,8 @@ ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
 
 
-from .flows.discovery import ConfigFlowDiscoveryMixin
-from .flows.extra_steps import ConfigFlowExtraMixin
+from .flows.discovery import ConfigFlowDiscoveryMixin  # noqa: E402
+from .flows.extra_steps import ConfigFlowExtraMixin  # noqa: E402
 from .flows.options import OptionsFlowHandler  # noqa: F401
 
 

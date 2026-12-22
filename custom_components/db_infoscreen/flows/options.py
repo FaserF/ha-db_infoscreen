@@ -90,7 +90,7 @@ ADDON_KNOWN_SLUGS = [
 ADDON_NAME = "DBF (DB-Infoscreen)"
 ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
-from .validation import (
+from .validation import (  # noqa: E402
     _generate_entry_title,
     async_validate_station_on_url,
 )
