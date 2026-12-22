@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   ci:
-    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v6
+    uses: FaserF/repo-template/.github/workflows/reusable-ci.yml@v8
     with:
       project_type: "ha-integration"
       tier: ${{ github.event.inputs.tier || 'auto' }}
