@@ -5,11 +5,6 @@ import re
 from typing import Any
 
 try:
-    import probatio as vol
-except ImportError:
-    pass  # type: ignore[no-redef]
-
-try:
     from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 except ImportError:
     HassioServiceInfo = Any  # type: ignore[misc,assignment]

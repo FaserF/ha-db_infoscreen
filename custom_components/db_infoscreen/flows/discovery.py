@@ -464,4 +464,6 @@ class ConfigFlowDiscoveryMixin:
     @staticmethod
     def async_get_options_flow(config_entry: Any) -> Any:
         """Return the options flow handler."""
+        from .options import OptionsFlowHandler
+
         return OptionsFlowHandler(config_entry)

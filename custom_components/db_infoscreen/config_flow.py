@@ -59,7 +59,7 @@ DEFAULT_PORT = 8092
 
 from .flows.discovery import ConfigFlowDiscoveryMixin  # noqa: E402
 from .flows.extra_steps import ConfigFlowExtraMixin  # noqa: E402
-from .flows.options import OptionsFlowHandler  # noqa: F401
+from .flows.options import OptionsFlowHandler  # noqa: E402, F401
 
 
 class ConfigFlow(
