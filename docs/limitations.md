@@ -73,7 +73,7 @@ While the backend supports dozens of providers, not all providers offer the same
 
 ### Dashboard Examples
 
--   **[Markdown Card](automations.md#premium-departure-board-card)**: Detailed departure board with colors and delays.
+-   **[Markdown Card](automations.md#12-premium-departure-board-card)**: Detailed departure board with colors and delays.
 
 ### Routing vs. Departures
 
