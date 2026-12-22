@@ -30,7 +30,7 @@ rules:
   test-before-configure: done
   test-before-setup: done
   unique-config-entry:
-    status: todo
+    status: exempt
     comment: Handled in flows/discovery.py via async_set_unique_id
 
   # Silver
