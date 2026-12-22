@@ -8,14 +8,12 @@ and modern BaseOptionsFlow with collapsible sections & categorized menus.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import asyncio
 import inspect
 import logging
 from collections.abc import Callable, Coroutine
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 try:
     import probatio as vol
