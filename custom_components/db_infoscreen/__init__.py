@@ -6,14 +6,10 @@ information from the Deutsche Bahn (DBF) API and regional providers.
 """
 
 import asyncio
-import copy
-import json
 import logging
 import os
-import re
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from typing import Any
-from urllib.parse import quote, urlencode, urlparse
 
 import homeassistant.helpers.config_validation as cv
 
@@ -25,71 +21,23 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.network import get_url
-from homeassistant.helpers.update_coordinator import (
-    DataUpdateCoordinator,
-    UpdateFailed,
-)
-from homeassistant.util import dt as dt_util
 
 from . import repairs
 from .const import (
-    CONF_ADMODE,
-    CONF_CACHE_TTL,
-    CONF_CALENDAR_EVENT_DURATION,
-    CONF_CALENDAR_ONLY_DELAYED,
-    CONF_CALENDAR_ONLY_FAVORITES,
     CONF_DATA_SOURCE,
-    CONF_DEDUPLICATE_DEPARTURES,
-    CONF_DEDUPLICATE_KEY,
-    CONF_DETAILED,
-    CONF_DIRECTION,
-    CONF_DROP_LATE_TRAINS,
-    CONF_EXCLUDE_CANCELLED,
-    CONF_EXCLUDED_DIRECTIONS,
-    CONF_FAVORITE_TRAINS,
-    CONF_HIDE_LOW_DELAY,
-    CONF_IGNORED_TRAINTYPES,
-    CONF_KEEP_ENDSTATION,
-    CONF_KEEP_ROUTE,
-    CONF_MAX_SIZE_BYTES,
-    CONF_NEXT_DEPARTURES,
-    CONF_OFFSET,
-    CONF_PAST_60_MINUTES,
     CONF_PAUSED,
-    CONF_PLATFORMS,
     CONF_SERVER_TYPE,
     CONF_SERVER_URL,
-    CONF_SHOW_OCCUPANCY,
-    CONF_STATION,
-    CONF_UPDATE_INTERVAL,
-    CONF_VIA_STATIONS,
-    CONF_VIA_STATIONS_LOGIC,
-    CONF_WALK_TIME,
-    DATA_SOURCE_MAP,
-    DEFAULT_CACHE_TTL,
-    DEFAULT_CALENDAR_EVENT_DURATION,
-    DEFAULT_DEDUPLICATE_KEY,
-    DEFAULT_MAX_SIZE_BYTES,
-    DEFAULT_NEXT_DEPARTURES,
-    DEFAULT_OFFSET,
-    DEFAULT_UPDATE_INTERVAL,
     DOMAIN,
-    MIN_UPDATE_INTERVAL,
     SERVER_TYPE_CUSTOM,
     SERVER_TYPE_FASERF,
     SERVER_TYPE_OFFICIAL,
     SERVER_URL_FASERF,
     SERVER_URL_OFFICIAL,
-    TRAIN_TYPE_MAPPING,
     normalize_data_source,
 )
 from .utils import (
     normalize_whitespace,
-    parse_datetime_flexible,
-    prune_response_cache,
-    simple_serializer,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -443,4 +391,7 @@ async def update_listener(
     """Handle options update."""
     await hass.config_entries.async_reload(config_entry.entry_id)
 
+
 from .coordinator import DBInfoScreenCoordinator  # noqa: E402,F401
+
+__all__ = ["repairs"]

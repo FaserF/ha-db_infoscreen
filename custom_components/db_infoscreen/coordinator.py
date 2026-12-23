@@ -12,11 +12,6 @@ from typing import Any
 from urllib.parse import quote, urlencode
 
 import homeassistant.helpers.config_validation as cv
-
-try:
-    import probatio as vol
-except ImportError:
-    pass  # type: ignore[no-redef]
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import (
@@ -78,12 +73,17 @@ RESPONSE_CACHE: dict[str, Any] = {}
 CACHE_TTL = timedelta(seconds=55)
 
 
-from .__init___part1 import _DBInfoScreenCoordinatorPart1Mixin
-from .__init___part2 import _DBInfoScreenCoordinatorPart2Mixin
-from .__init___part3 import _DBInfoScreenCoordinatorPart3Mixin
+from .__init___part1 import _DBInfoScreenCoordinatorPart1Mixin  # noqa: E402
+from .__init___part2 import _DBInfoScreenCoordinatorPart2Mixin  # noqa: E402
+from .__init___part3 import _DBInfoScreenCoordinatorPart3Mixin  # noqa: E402
 
 
-class DBInfoScreenCoordinator(_DBInfoScreenCoordinatorPart1Mixin, _DBInfoScreenCoordinatorPart2Mixin, _DBInfoScreenCoordinatorPart3Mixin, DataUpdateCoordinator[list[dict[str, Any]]]):
+class DBInfoScreenCoordinator(
+    _DBInfoScreenCoordinatorPart1Mixin,
+    _DBInfoScreenCoordinatorPart2Mixin,
+    _DBInfoScreenCoordinatorPart3Mixin,
+    DataUpdateCoordinator[list[dict[str, Any]]],
+):
     """
     Data update coordinator for DB Infoscreen.
 
@@ -272,12 +272,3 @@ class DBInfoScreenCoordinator(_DBInfoScreenCoordinatorPart1Mixin, _DBInfoScreenC
             self.station,
             update_interval,
         )
-
-
-
-
-
-
-
-
-

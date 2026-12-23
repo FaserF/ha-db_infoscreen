@@ -19,7 +19,7 @@ from .entity import DBInfoScreenBaseEntity
 _LOGGER = logging.getLogger(__name__)
 MAX_LENGTH = 70
 
-from .sensor import DBInfoSensor
+from .sensor import DBInfoSensor  # noqa: E402
 
 
 class DBInfoScreenWatchdogSensor(DBInfoScreenBaseEntity, SensorEntity):

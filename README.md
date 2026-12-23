@@ -19,7 +19,7 @@
 
 db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
-## ðŸ§­ Quick Links
+## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
@@ -28,9 +28,9 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## ðŸ“– Documentation & Guides
+## 📖 Documentation & Guides
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** â€” featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [ðŸ“¦ Installation](https://faserf.github.io/ha-db_infoscreen/installation/) Â· [âš™ï¸ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) Â· [ðŸ› ï¸ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) Â· [ðŸ§ª Development](https://faserf.github.io/ha-db_infoscreen/development/) Â· [ðŸ›¡ï¸ Security](https://faserf.github.io/ha-db_infoscreen/security/) Â· [ðŸ“„ Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) Â· [ðŸ“„ Automations](https://faserf.github.io/ha-db_infoscreen/automations/) Â· [ðŸ“„ Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
 <!-- readme:docs-end -->
@@ -46,16 +46,16 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 - **HA Domain:** `db_infoscreen` (`cloud_polling`)
 - **Detected CLI Flags:** 7 option(s)
 
-## ðŸ“‹ Prerequisites
+## 📋 Prerequisites
 
 - Home Assistant `2025.1.0+`
 - HACS / Home Assistant Marketplace (recommended) or manual copy
 
-## ðŸš€ Quickstart
+## 🚀 Quickstart
 
 1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/db_infoscreen` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
-3. Go to **Settings â†’ Devices & Services â†’ Add Integration** and select **db-infoscreen**.
+3. Go to **Settings → Devices & Services → Add Integration** and select **db-infoscreen**.
 
 ## âš™ï¸ Configuration
 
@@ -99,11 +99,11 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 | `enable_text_view` | `options:display_options` | `option` | Enable Simplified Text View |
 | `text_view_template` | `options:display_options` | `option` | Template for Simplified Text View |
 
-## ðŸ”Œ Services & Endpoints
+## 🔌 Services & Endpoints
 
 **Home Assistant Services:** `db_infoscreen.refresh_departures`, `db_infoscreen.set_offset`, `db_infoscreen.set_paused`, `db_infoscreen.track_connection`, `db_infoscreen.watch_train`
 
-## ðŸ”— Automatic FaserF Ecosystem Connectors
+## 🔗 Automatic FaserF Ecosystem Connectors
 
 | Connector | Protocol | Integration |
 | :--- | :--- | :--- |
@@ -128,16 +128,16 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
-## ðŸ“¦ Installation
+## 📦 Installation
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
 1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
 2. Search for **ha-db_infoscreen** (or add `https://github.com/FaserF/ha-db_infoscreen` as a custom repository).
 3. Download the integration and restart Home Assistant.
-4. Add the integration via **Settings â†’ Devices & Services â†’ Add Integration** (`db_infoscreen`).
+4. Add the integration via **Settings → Devices & Services → Add Integration** (`db_infoscreen`).
 
-> ðŸ’¡ **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
 
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
@@ -145,7 +145,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 <!-- readme:support-start -->
 ## â¤ï¸ Support This Project
 
-> I maintain this project in my **free time** â€” bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
 <div align="center">
 
@@ -158,19 +158,19 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## ðŸ¤– Autonomous Agent Commands
+## 🤖 Autonomous Agent Commands
 
 Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 
-- `@faserf-hermes-agent review` â€” Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` â€” Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` â€” Display supported commands and capabilities.
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
 
 ## ðŸ¤ Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-db_infoscreen/issues).
 
-## ðŸ“„ License
+## 📄 License
 
 Distributed under the [MIT License](LICENSE).
 <!-- readme:footer-end -->

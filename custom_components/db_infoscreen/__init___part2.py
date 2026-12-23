@@ -11,11 +11,6 @@ from datetime import timedelta
 from typing import Any
 
 import homeassistant.helpers.config_validation as cv
-
-try:
-    import probatio as vol
-except ImportError:
-    pass  # type: ignore[no-redef]
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import (
     UpdateFailed,

@@ -11,11 +11,6 @@ from typing import Any
 from urllib.parse import quote
 
 import homeassistant.helpers.config_validation as cv
-
-try:
-    import probatio as vol
-except ImportError:
-    pass  # type: ignore[no-redef]
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.util import dt as dt_util
 
