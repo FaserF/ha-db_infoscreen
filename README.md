@@ -44,7 +44,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-db_infoscreen`
 - **HA Domain:** `db_infoscreen` (`cloud_polling`)
-- **Detected CLI Flags:** 7 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
