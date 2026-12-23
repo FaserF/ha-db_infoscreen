@@ -140,9 +140,7 @@ def preprocess_and_deduplicate(
                     _LOGGER.debug(
                         "Filtering out duplicate departure. Key: %s, Keeping (earlier): %s, Removing (later): %s",
                         unique_key,
-                        existing_departure.get(
-                            "id", existing_departure.get("line")
-                        ),
+                        existing_departure.get("id", existing_departure.get("line")),
                         departure.get("id", departure.get("line")),
                     )
                     continue
@@ -206,9 +204,7 @@ def preprocess_and_deduplicate(
                                     "verfügbar",
                                 ]
                                 if (
-                                    not any(
-                                        wk in lower_text for wk in working_keywords
-                                    )
+                                    not any(wk in lower_text for wk in working_keywords)
                                     and msg_text not in seen_elevator_issues
                                 ):
                                     seen_elevator_issues.add(msg_text)

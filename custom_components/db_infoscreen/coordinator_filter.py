@@ -134,9 +134,7 @@ def filter_and_enrich_departures(
             if dest:
                 stations_on_route.add(dest)
 
-            via_matches = [
-                v.lower() in stations_on_route for v in self.via_stations
-            ]
+            via_matches = [v.lower() in stations_on_route for v in self.via_stations]
 
             if self.via_stations_logic == "AND":
                 matches = all(via_matches)
@@ -180,9 +178,7 @@ def filter_and_enrich_departures(
                 if isinstance(m_sub, list):
                     dep_msg_list.extend([m for m in m_sub if isinstance(m, dict)])
         elif isinstance(raw_dep_messages, list):
-            dep_msg_list.extend(
-                [m for m in raw_dep_messages if isinstance(m, dict)]
-            )
+            dep_msg_list.extend([m for m in raw_dep_messages if isinstance(m, dict)])
 
         has_sev_message = any(
             str(m.get("code", "")).upper() == "SV"
@@ -262,9 +258,7 @@ def filter_and_enrich_departures(
                 else departure_time_adjusted.strftime("%H:%M")
             )
             # Add new machine-readable Unix timestamp (Real-time)
-            departure["departure_timestamp"] = int(
-                departure_time_adjusted.timestamp()
-            )
+            departure["departure_timestamp"] = int(departure_time_adjusted.timestamp())
             # Add stable scheduled timestamp for history tracking
             departure["scheduled_timestamp"] = int(departure_time.timestamp())
 

@@ -38,9 +38,7 @@ def enrich_departure(
             wagon_info = self._process_wagon_order(wagon_order_data)
             if wagon_info:
                 departure["wagon_order_html"] = wagon_info.get("text")
-                departure["wagon_order_structured"] = wagon_info.get(
-                    "structured"
-                )
+                departure["wagon_order_structured"] = wagon_info.get("structured")
         departure["wagon_order"] = wagon_order_data
 
     # Extract sectors from platform string (e.g. "5 D-G")
@@ -158,9 +156,7 @@ def enrich_departure(
 
         if arrival_time:
             arrival_delay = int(delay_arrival)
-            arrival_time_adjusted = arrival_time + timedelta(
-                minutes=arrival_delay
-            )
+            arrival_time_adjusted = arrival_time + timedelta(minutes=arrival_delay)
             # Keep existing human-readable time string
             departure["arrival_current"] = (
                 arrival_time_adjusted.strftime("%Y-%m-%dT%H:%M")
@@ -168,9 +164,7 @@ def enrich_departure(
                 else arrival_time_adjusted.strftime("%H:%M")
             )
             # Add new machine-readable Unix timestamp
-            departure["arrival_timestamp"] = int(
-                arrival_time_adjusted.timestamp()
-            )
+            departure["arrival_timestamp"] = int(arrival_time_adjusted.timestamp())
         else:
             _LOGGER.error(
                 "Invalid time format for scheduledArrival: %s",
@@ -178,14 +172,10 @@ def enrich_departure(
             )
 
     # Fallback for arrival time if not present
-    if "arrival_current" not in departure and departure.get(
-        "departure_current"
-    ):
+    if "arrival_current" not in departure and departure.get("departure_current"):
         departure["arrival_current"] = departure.get("departure_current")
     # Fallback for the new timestamp attribute
-    if "arrival_timestamp" not in departure and departure.get(
-        "departure_timestamp"
-    ):
+    if "arrival_timestamp" not in departure and departure.get("departure_timestamp"):
         departure["arrival_timestamp"] = departure.get("departure_timestamp")
 
     effective_departure_time = departure_time
@@ -265,9 +255,7 @@ async def finalize_departures(
                         )
 
             if alternatives:
-                dep["alternative_connections"] = list(alternatives)[
-                    :3
-                ]  # Limit to 3
+                dep["alternative_connections"] = list(alternatives)[:3]  # Limit to 3
 
     # Punctuality Statistics
     # We track history for ALL departures that passed deduplication,
