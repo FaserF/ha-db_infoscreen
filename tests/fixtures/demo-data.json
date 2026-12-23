@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "domain": "db_infoscreen",
+  "integration_name": "db-infoscreen",
+  "panel": {
+    "element": "db-infoscreen-panel",
+    "entry": "custom_components/db_infoscreen/static/panel/db-infoscreen-panel.js",
+    "title": "db-infoscreen"
+  },
+  "config_entries": [
+    {
+      "entry_id": "db_infoscreen_demo_entry",
+      "domain": "db_infoscreen",
+      "title": "db-infoscreen (Demo)",
+      "state": "loaded",
+      "supports_options": true
+    }
+  ],
+  "devices": [
+    {
+      "id": "db_infoscreen_demo_device",
+      "name": "db-infoscreen Hub",
+      "manufacturer": "FaserF",
+      "model": "db-infoscreen",
+      "sw_version": "1.0.0",
+      "identifiers": [["db_infoscreen", "demo"]]
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "sensor.db_infoscreen_status",
+      "platform": "db_infoscreen",
+      "device_id": "db_infoscreen_demo_device",
+      "config_entry_id": "db_infoscreen_demo_entry",
+      "name": "Status",
+      "original_name": "Status",
+      "disabled_by": null
+    },
+    {
+      "entity_id": "switch.db_infoscreen_enabled",
+      "platform": "db_infoscreen",
+      "device_id": "db_infoscreen_demo_device",
+      "config_entry_id": "db_infoscreen_demo_entry",
+      "name": "Enabled",
+      "original_name": "Enabled",
+      "disabled_by": null
+    }
+  ],
+  "states": {
+    "sensor.db_infoscreen_status": {
+      "entity_id": "sensor.db_infoscreen_status",
+      "state": "Connected",
+      "attributes": { "friendly_name": "Status" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    },
+    "switch.db_infoscreen_enabled": {
+      "entity_id": "switch.db_infoscreen_enabled",
+      "state": "on",
+      "attributes": { "friendly_name": "Enabled" },
+      "last_changed": "2026-12-21T10:00:00+00:00",
+      "last_updated": "2026-12-21T10:00:00+00:00"
+    }
+  },
+  "options_flow": {
+    "flow_id": "db_infoscreen_demo_flow",
+    "type": "form",
+    "step_id": "init",
+    "data_schema": [
+      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+    ]
+  },
+  "translations": {},
+  "ws_responses": {},
+  "scenarios": {
+    "default": { "label": "Normal Operation", "states": {} },
+    "attention": {
+      "label": "Warning State",
+      "states": {
+        "sensor.db_infoscreen_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+      }
+    }
+  }
+}

@@ -1,10 +1,6 @@
 name: Maintenance & Artifact Cleanup
 
 on:
-  pull_request:
-    types: [closed]
-  schedule:
-    - cron: "0 2 * * 0"
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,7 @@ name: Scheduled Weekly Beta Release
 
 on:
   schedule:
-    - cron: "0 5 * * 1"  # Every Monday at 05:00 UTC
+    - cron: "58 1 * * 1"  # Weekly Monday (staggered)
   workflow_dispatch:
     inputs:
       force:
@@ -14,7 +14,8 @@ on:
 permissions:
   contents: write
   packages: write
-  pull-requests: read
+  pull-requests: write
+  actions: read
 
 concurrency:
   group: scheduled-beta-${{ github.ref }}

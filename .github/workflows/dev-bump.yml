@@ -5,6 +5,10 @@ on:
     types: [closed]
     branches: [main, master]
 
+concurrency:
+  group: dev-bump-${{ github.event.pull_request.base.ref || github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   packages: write

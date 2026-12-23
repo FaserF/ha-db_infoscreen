@@ -479,9 +479,9 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 
 Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 
-* `@faserf-hermes-agent review` — Request an on-demand automated code review.
-* `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-* `@faserf-hermes-agent help` — Display supported commands and capabilities.
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
 
 ## 🤝 Contributing
 
