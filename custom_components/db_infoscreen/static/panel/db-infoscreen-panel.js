@@ -421,7 +421,7 @@ var re = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 			user: {
 				data: {
 					server_type: "Server Type",
-					server_url: "Server URL/IP (e.g. http://192.168.1.50:8092 or Home Assistant Add-on URL http://127.0.0.1:8092)",
+					server_url: "Server URL/IP (e.g. http://your-server:8092 or Home Assistant Add-on URL http://127.0.0.1:8092)",
 					station: "Station Name / ID",
 					data_source: "Data Source",
 					next_departures: "Number of Upcoming Departures",

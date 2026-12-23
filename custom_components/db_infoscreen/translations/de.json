@@ -7,7 +7,7 @@
         "description": "{start_banner}\n\nAufgrund von Ratenbeschränkungen auf dem offiziellen Server wählen Sie bitte aus, welche API-Instanz verwendet werden soll. Die Verwendung einer selbstgehosteten Instanz wird für das beste Erlebnis empfohlen.",
         "data": {
           "server_type": "Server-Typ",
-          "server_url": "Server URL/IP (z.B. http://192.168.1.50:8092 oder Home Assistant Add-on URL http://127.0.0.1:8092)"
+          "server_url": "Server URL/IP (z.B. `http://your-server:8092` oder Home Assistant Add-on URL `http://127.0.0.1:8092`)"
         }
       },
       "station_search": {
