@@ -35,413 +35,96 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 [📦 Installation](https://faserf.github.io/ha-db_infoscreen/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/automations/) · [📄 Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
 <!-- readme:docs-end -->
 
-<!-- readme:custom-start -->
-<div align="center">
-  <img src="docs/images/logo.png" alt="Logo" width="200px">
-  <h1>DB-Infoscreen for Home Assistant 🚆</h1>
-  <p><strong>A comprehensive departure board integration for Home Assistant.</strong></p>
+<!-- readme:auto-start -->
 
-<!-- ha-marketplace:exclude-start -->
-<!-- ha-marketplace:exclude-end -->
-</div>
+## 🏗️ Architecture Overview
 
----
+db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-dev0`)
 
-## 🐳 Self-Hosting the DBF Backend
+- **Type:** `ha-integration`
+- **Repository:** `https://github.com/FaserF/ha-db_infoscreen`
+- **HA Domain:** `db_infoscreen` (`cloud_polling`)
+- **Detected CLI Flags:** 7 option(s)
 
-For a reliable and unrestricted setup, it is highly recommended to host your own **DBF (DB-Fahrplan / db-fakedisplay)** backend API.
+## 📋 Prerequisites
 
-### Why Self-Host?
+- Home Assistant `2025.1.0+`
+- HACS / Home Assistant Marketplace (recommended) or manual copy
 
-* **No Sensor Limits**: Bypasses the default **30-sensor limit** enforced on the public API to protect public infrastructure.
-* **No Rate Limits or IP Bans**: Avoids the strict public API rate limits (30 requests/min total, 1 request/station/min).
-* **Improved Performance**: Faster updates as queries stay on your local network.
+## 🚀 Quickstart
 
-### Hosting Options
-
-* **Home Assistant Add-on**: [DBF Add-on Repository](https://github.com/FaserF/hassio-addons/tree/master/dbf) – simple one-click install for Home Assistant OS.
-* **Docker Container**: [derf/db-fakedisplay](https://github.com/derf/db-fakedisplay) – run via Docker on Unraid, Synology, or any container host: `docker run -d -p 8092:8092 derf/db-fakedisplay:latest`.
-
-### Data Sources & Rate Limits
-
-Even when self-hosted, the backend fetches real-time train data directly from official APIs (like Deutsche Bahn IRIS-TTS and local transit HAFAS endpoints). Because these endpoints are designed to scale, a private home instance querying every few minutes will not trigger upstream rate limits or bans.
-
-For detailed setup instructions, see the **[Self-Hosting Documentation](https://faserf.github.io/ha-db_infoscreen/self-hosting/)**.
-
-## ✨ Features
-
-| Feature | Description |
-| :--- | :--- |
-| 📋 **Departure Board** | View next departures, delays, platforms, and train types. |
-| 👥 **Train Occupancy** | View predicted load factor (1st/2nd class) where available. |
-| 🌍 **Wide Coverage** | Supports DB and many local transport associations (via HAFAS/EFA). |
-| ⚙️ **Highly Configurable** | Filter by direction, train type, specific platforms, and more. |
-| 💖 **Favorite Trains** | Filter for specific "Favorite Trains" (Commuter Profile). |
-| ⏸️ **Pause Updates** | Stop periodic data fetches to save API queries. Includes `is_paused` attribute and binary sensor for UI logic. |
-| 🔍 **Diagnostic Sensors** | Monitor API connection, update status, and station accessibility (elevators). |
-| ℹ️ **Detailed Attributes** | Access route info, warnings, platform changes (`changed_platform`), wagon order (`wagon_order`), wagon order summary (`wagon_order_html`), sector info (`platform_sectors`), facilities (`facilities`), real-time route progress (`route_details`), and unique trip ID (`trip_id`). |
-
----
-
-<!-- ha-marketplace:exclude-start -->
-## 🛠️ Installation
-
-### 1. Using Home Assistant Marketplace (fka HACS) (Recommended)
-
-Starting with Home Assistant 2026.11, the community integration store is natively integrated into Home Assistant as the official **Marketplace** (replacing legacy Home Assistant Marketplace (fka HACS)).
-
-1.  Open Home Assistant and navigate to **Settings > Marketplace**.
-2.  Search for `db-infoscreen`.
-3.  Click **Download / Install**.
-4.  Restart Home Assistant if prompted.
-
-> [!TIP]
-> The Marketplace ensures you stay up-to-date with the latest API changes and bug fixes natively under **Settings > Updates** alongside standard Home Assistant system updates.
-
-### 2. Manual Installation
-
-1.  Download the latest [Release](https://github.com/FaserF/ha-db_infoscreen/releases/latest).
-2.  Extract the ZIP file.
-3.  Copy the `db_infoscreen` folder into your `<config>/custom_components/` directory.
-4.  Restart Home Assistant.
-
----
-<!-- ha-marketplace:exclude-end -->
+1. Install via **Home Assistant Marketplace (fka HACS)** or copy `custom_components/db_infoscreen` into your HA `/config/custom_components/`.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration** and select **db-infoscreen**.
 
 ## ⚙️ Configuration
 
-### 🔍 Auto-Discovery (Zeroconf / mDNS & Supervisor)
-
-* **Automatic Detection**: When running the official DBF Add-on (with `host_network: true`), Home Assistant will **automatically discover** the instance via Zeroconf (`_ha-db_infoscreen._tcp.local.`) and display a discovery notification in **Settings ➔ Devices & Services**.
-* **Supervisor Integration**: If discovered or added manually on a Home Assistant OS / Supervised system, the integration automatically pre-fills the local Add-on URL (`http://<host>:8092`).
-
-### ✍️ Manual Setup
-
-1.  Go to **Settings** -> **Devices & Services**.
-2.  Click **Add Integration**.
-3.  Search for **DB Infoscreen**.
-
-### Configuration Options
-
-**Initial Setup**:
-When adding the integration, you will be asked for the most important settings:
-
-| Option | Type | Required | Description |
+| Key | Scope | Type | Description |
 | :--- | :--- | :--- | :--- |
-| `station` | string | **Yes** | Station name (e.g. `München Hbf`), DS100 ID (e.g. `MH`), or EVA ID. The setup flow includes an **autocomplete search** to help find the correct official name. |
-| `data_source` | string | No | Backend source (DB, AVV, etc.). Default: `IRIS-TTS`. |
-| `next_departures` | int | No | Number of upcoming departures to display. Default: `4`. |
-| `platforms` | string | No | Filter by comma-separated platforms (e.g., `1, 2, 5`). |
-| `via_stations` | string | No | Filter by stations the train must pass through. |
-| `via_stations_logic` | string | No | Logic for multiple via stations (**OR** / **AND**). Default: `OR`. |
-| `direction` | string | No | Filter by direction text (API dependent). |
+| `server_type` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server Type |
+| `server_url` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server URL/IP (e.g. http://192.168.1.50:8092 or Home Assistant Add-on URL http://127.0.0.1:8092) |
+| `station` | `config:station_search, config:choose, config:reconfigure, options:user` | `string/auto` | Station Name |
+| `data_source` | `config:station_search, config:advanced, config:manual_config, config:reconfigure, options:user, options:advanced_options` | `string/auto` | Data Source (Standard used for trains) |
+| `back` | `config:choose` | `string/auto` | ← Back (Change Search / Data Source) |
+| `next_departures` | `config:details, config:manual_config, options:user, options:general_options` | `string/auto` | Number of Upcoming Departures to show |
+| `update_interval` | `config:details, config:manual_config, options:general_options` | `string/auto` | Update Interval (minutes) |
+| `walk_time` | `config:details, options:general_options` | `string/auto` | Walk Time to Station (minutes) |
+| `advanced` | `config:details` | `string/auto` | Show Advanced Options (Filter Settings / Special Handling) |
+| `paused` | `config:details, options:general_options` | `string/auto` | Pause periodic updates (Stop data fetching) |
+| `hidelowdelay` | `config:advanced, options:display_options` | `string/auto` | Hide Low Delays (under 5 mins) |
+| `drop_late_trains` | `config:advanced, options:advanced_options` | `string/auto` | Remove trains that are already gone |
+| `deduplicate_departures` | `config:advanced, options:advanced_options` | `string/auto` | Filter out duplicate entries |
+| `detailed` | `config:advanced, options:display_options` | `string/auto` | Show Detailed Information |
+| `past_60_minutes` | `config:advanced, options:advanced_options` | `string/auto` | Include departures from the last 60 minutes |
+| `keep_route` | `config:advanced, options:advanced_options` | `string/auto` | Keep full route details (intermediate stops) |
+| `keep_endstation` | `config:advanced, options:advanced_options` | `string/auto` | Keep departure even if this is the end station |
+| `offset` | `config:advanced, options:general_options` | `string/auto` | Time Offset (HH:MM) |
+| `admode` | `config:advanced, options:display_options` | `string/auto` | Display Mode (Arrival vs Departure) |
+| `platforms` | `config:advanced, config:manual_config, options:user, options:filter_options` | `string/auto` | Filter by Platforms (comma separated, e.g. 1, 2, 5-7) |
+| `via_stations` | `config:advanced, config:manual_config, options:user, options:filter_options` | `string/auto` | Filter by Via Stations (comma separated) |
+| `via_stations_logic` | `config:advanced, config:manual_config, options:filter_options` | `string/auto` | Via Station Search Logic (AND = all must match, OR = at least one) |
+| `direction` | `config:advanced, options:user, options:filter_options` | `string/auto` | Filter by Final Destination |
+| `excluded_directions` | `config:advanced, options:filter_options` | `string/auto` | Exclude Final Destinations |
+| `ignored_train_types` | `config:advanced, options:filter_options` | `string/auto` | Ignored Train Types (e.g. 'ICE') |
+| `show_occupancy` | `config:advanced, options:display_options` | `string/auto` | Show Occupancy Information (if available) |
+| `max_size_bytes` | `config:advanced, options:advanced_options` | `string/auto` | Maximum JSON Size (Bytes) |
+| `exclude_cancelled` | `config:advanced, options:filter_options` | `string/auto` | Remove Cancelled Trains |
+| `favorite_trains` | `config:advanced, options:filter_options` | `string/auto` | Multiple Favorite Trains (comma separated e.g. 'ICE 1, RE 2') |
+| `deduplicate_key` | `config:advanced, options:advanced_options` | `string/auto` | Custom Deduplication Key (e.g. ｛line｝ - Leave empty for default: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝) |
+| `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `cache_ttl` | `options:general_options` | `option` | Cache TTL (seconds) |
+| `calendar_event_duration` | `options:general_options` | `option` | Calendar Event Duration (minutes) |
+| `calendar_only_favorites` | `options:general_options` | `option` | Calendar: Only include favorite trains |
+| `calendar_only_delayed` | `options:general_options` | `option` | Calendar: Only include delayed trains |
+| `enable_text_view` | `options:display_options` | `option` | Enable Simplified Text View |
+| `text_view_template` | `options:display_options` | `option` | Template for Simplified Text View |
 
-**Options Menu (Configure)**:
-All other settings are available via the **Configure** button on the integration entry. They are grouped into:
+## 🔌 Services & Endpoints
 
-*   **General**: Update Interval, Offset, Count.
-*   **Filter**: Directions, Train Types (e.g. ICE), Exclusions.
-*   **Display**: Text View, Mode (Departure/Arrival), Detailed Info.
-*   **Advanced**: Custom API URL, Deduplication, Route Details.
+**Home Assistant Services:** `db_infoscreen.refresh_departures`, `db_infoscreen.set_offset`, `db_infoscreen.set_paused`, `db_infoscreen.track_connection`, `db_infoscreen.watch_train`
 
-#### Full Options List
+## 🔗 Automatic FaserF Ecosystem Connectors
 
-| Option | Default | Description |
+| Connector | Protocol | Integration |
 | :--- | :--- | :--- |
-| `update_interval` | `3` | Fetch interval in minutes. **Minimum: 1 minute**. |
-| `hide_low_delay` | `False` | Hide departures with < 5 min delay. |
-| `drop_late_trains` | `False` | Hide past departures even if they are delayed. |
-| `deduplicate_departures` | `False` | Filter out duplicate entries. |
-| `detailed` | `False` | Show extra attributes (messages, ids, keys, wagon order, etc.). |
-| `past_60_minutes` | `False` | Show departures from the past 60 minutes. |
-| `keep_route` | `False` | Keep full route (stopover) details in attributes. |
-| `keep_endstation` | `False` | Keep departure if station is also the endstation. |
-| `custom_api_url` | - | Use a private/custom API instance. |
-| `offset` | `00:00` | Time offset for search (HH:MM or HH:MM:SS). |
-| `admode` | `departure` | Display departure or arrival times. |
-| `paused` | `False` | Pause periodic updates (Stop data fetching). |
-| `excluded_directions` | - | Exclude departures with specific direction (substring match). |
-| `ignored_train_types` | `[]` | List of train types to ignore. |
-| `enable_text_view` | `False` | Enable simplified text view for ePaper displays. |
-| `text_view_template` | (Default) | Template for the simplified text view (e.g., `{line};{destination};{platform};{time}`). |
-| `deduplicate_key` | (Default) | Template for the unique trip identifier used for deduplication. Default: `{journeyID}{journeyId}{id}{key}{trainNumber}`. |
+| **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
-> [!TIP]
-> **Deduplication for KVV**
-> If you are using Karlsruher Verkehrsverbund (KVV) and see duplicate entries for different platforms, try setting the `deduplicate_key` to `{line}` or `{key}`. The default key may be too specific because the KVV API includes the scheduled time in the trip ID.
+## 🛠️ Troubleshooting
 
-<!-- -->
+- `addon_install_error`: Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs.
+- `cannot_connect`: Could not connect to the server. Please check your internet connection.
+- `cannot_connect_faserf`: Could not connect to the FaserF server. Please note: The FaserF server (dbf.fabiseitz.de) is a privately hosted server. 24/7 availability cannot be guaranteed, but it is attempted.
+- `cannot_connect_official`: Could not connect to the official server. Please note: The official server (dbf.finalrewind.org) is a privately hosted server. 24/7 availability cannot be guaranteed, but it is attempted.
+- `invalid_auth`: Invalid authentication credentials.
+- `invalid_url`: Invalid URL format.
+- `max_sensors_reached`: Maximum number of departure boards reached (30).
+- `no_results`: No matching results found. Please adjust your search.
+- `no_stations_found`: No matching stations found. You can try a different search term or use Manual Entry.
+- `privacy_required`: Please confirm the data processing notice to continue.
+- `station_ambiguous`: ⚠️ The station name is ambiguous. Please be more specific or check the selected Data Source.
+- `station_invalid`: ❌ Could not retrieve data for this station. {error_detail}
 
-> [!WARNING]
-> **Limitations & Performance**
->
-> *   **Sensor Limit**: You are limited to **30 sensors** unless using a custom_api_url.
-> *   **Update Interval**: Minimum is 1 minute to prevent API bans/throttling.
-> *   **Storage**: Enabling `detailed`, `keep_route`, or a high number of `next_departures` can hit Home Assistant's state storage limits. See [Issue #22](https://github.com/FaserF/ha-db_infoscreen/issues/22).
-> *   **Data Accuracy**: Depends on the selected `data_source`.
-
----
-
-## 🛠️ Services
-
-| Service | Description |
-| :--- | :--- |
-| `watch_train` | Monitor a specific train and notify on delay/platform changes. |
-| `track_connection` | Monitor a connecting train at a transfer station. |
-| `set_paused` | Toggle periodic updates for one or more stations (Smart Pausing). |
-| `set_offset` | Dynamically override the departure time offset temporarily. |
-| `refresh_departures` | Manually trigger a data update for all stations. |
-
----
-
-## 📡 Data Sources
-
-This integration allows fetching data from various backend sources via [DBF](https://dbf.finalrewind.org/).
-
-<details>
-<summary><strong>👇 Click to expand the full list of supported Data Sources</strong></summary>
-
-### Supported Data Sources
-
-#### 🇩🇪 Germany
-
-*   **IRIS-TTS** (Deutsche Bahn) - *Default / Recommended*
-*   **AVV – Aachener Verkehrsverbund**
-*   **AVV – Augsburger Verkehrs- & Tarifverbund**
-*   **BEG – Bayerische Eisenbahngesellschaft**
-*   **BSVG – Braunschweiger Verkehrs-GmbH**
-*   **BVG – Berliner Verkehrsbetriebe**
-*   **DING – Donau-Iller Nahverkehrsverbund**
-*   **KVB – Kölner Verkehrs-Betriebe**
-*   **KVV – Karlsruher Verkehrsverbund**
-*   **MVV – Münchener Verkehrs- und Tarifverbund**
-*   **NAHSH – Nahverkehrsverbund Schleswig-Holstein**
-*   **NASA – Personennahverkehr in Sachsen-Anhalt**
-*   **NVBW – Nahverkehrsgesellschaft Baden-Württemberg**
-*   **NVV – Nordhessischer Verkehrsverbund**
-*   **NWL – Nahverkehr Westfalen-Lippe**
-*   **RMV – Rhein-Main-Verkehrsverbund**
-*   **RSAG – Rostocker Straßenbahn**
-*   **RVV – Regensburger Verkehrsverbund**
-*   **SaarVV – Saarländischer Verkehrsverbund**
-*   **VAG – Freiburger Verkehrs AG**
-*   **VBB – Verkehrsverbund Berlin-Brandenburg**
-*   **VBN – Verkehrsverbund Bremen/Niedersachsen**
-*   **VGN – Verkehrsverbund Großraum Nürnberg**
-*   **VMT – Verkehrsverbund Mittelthüringen**
-*   **VMV – Verkehrsgesellschaft Mecklenburg-Vorpommern**
-*   **VOS – Verkehrsgemeinschaft Osnabrück**
-*   **VRN – Verkehrsverbund Rhein-Neckar**
-*   **VRR – Verkehrsverbund Rhein-Ruhr**
-*   **VRR2 – Verkehrsverbund Rhein-Ruhr**
-*   **VRR3 – Verkehrsverbund Rhein-Ruhr**
-*   **VVO – Verkehrsverbund Oberelbe**
-*   **VVS – Verkehrs- und Tarifverbund Stuttgart**
-*   **bwegt – bwegt**
-
-#### 🌍 International
-
-*   **BART – Bay Area Rapid Transit**
-*   **BLS – BLS AG**
-*   **CFL – Société Nationale des Chemins de Fer Luxembourgeois**
-*   **CMTA – Capital Metro Austin Public Transport**
-*   **DSB – Rejseplanen**
-*   **IE – Iarnród Éireann**
-*   **LinzAG – Linz AG**
-*   **PKP – Polskie Koleje Państwowe**
-*   **Resrobot – Resrobot**
-*   **Rolph – Rolph**
-*   **STV – Steirischer Verkehrsverbund**
-*   **TPG – Transports publics genevois**
-*   **ZVV – Züricher Verkehrsverbund**
-*   **mobiliteit – mobilitéits zentral**
-*   **ÖBB – Österreichische Bundesbahnen**
-
-> Note: To use HAFAS for stations also found in IRIS-TTS (e.g. "Frankenforst Kippekausen"), choose the specific backend or set `hafas=1`. See [Issue #8](https://github.com/FaserF/ha-db_infoscreen/issues/8).
-
-</details>
-
----
-
-## 📦 Migration from ha-deutschebahn
-
-Direct migration is not possible due to API differences. The old integration supported "Start to Destination" routing, which `db-infoscreen` handles differently.
-
-**To replicate "Start -> Destination" behavior:**
-
-1.  **Via Stations**: Use `via_stations` to filter trains going *through* your destination or key stops.
-
-    *   **Single Station**: If only one station is entered, filtering is performed **server-side** (at the API) for maximum efficiency.
-
-    *   **Multiple Stations**: If multiple stations are entered, the sensor switches to **local filtering** to support complex logic.
-
-    *   **Logic (AND/OR)**:
-        *   **OR** (Default): Includes trains passing through *at least one* of the specified stations. Ideal for stations with multiple platform names (e.g., "Frankfurt Hbf" vs "Frankfurt Hbf (tief)").
-        *   **AND**: Includes only trains passing through *all* specified stations.
-
-2.  **Platforms**: Filter by platform if trains to your destination always use specific tracks.
-
-3.  **Two Sensors**: Create two sensors (one for Start, one for typical changeover stations) to track complex routes.
-
----
-
-## 📊 Usage & Examples
-
-For a detailed set of examples including platform change alerts, occupancy warnings, and advanced filtering, check out our **[Automation Cookbook](https://faserf.github.io/ha-db_infoscreen/automations/)**.
-
-### Basic Automations
-
-**Notify when the next train is delayed:**
-
-```yaml
-automation:
-  - alias: "Train Delay Notification"
-    trigger:
-      - platform: template
-        value_template: "{{ state_attr('sensor.station_departures', 'next_departures')[0]['delayArrival'] | int > 10 }}"
-    action:
-      - service: notify.mobile_app
-        data:
-          message: >
-            The train to {{ state_attr('sensor.station_departures', 'next_departures')[0]['destination'] }}
-            is delayed by {{ state_attr('sensor.station_departures', 'next_departures')[0]['delayArrival'] }} min.
-```
-
-### Custom Template Sensors
-
-**Display next connection in `HH:MM +Delay` format:**
-*(Credit: [kRew94](https://github.com/kRew94) & [kaffeetrinker71](https://github.com/FaserF/ha-db_infoscreen/issues/4#issuecomment-2611684018))*
-
-```yaml
-sensor:
-  - platform: template
-    sensors:
-      next_train_formatted:
-        friendly_name: "Next Train"
-        value_template: >
-          {% set conn = state_attr('sensor.uelzen_departures_via_hannover_hbf', 'next_departures') | selectattr('isCancelled', 'equalto', 0) | list | first %}
-          {% if conn %}
-            {{ conn.train }} at {{ conn.scheduledDeparture }}{% if conn.delayDeparture > 0 %} +{{ conn.delayDeparture }}{% endif %}
-          {% else %}
-            No connection
-          {% endif %}
-```
-
-*Result: "ICE 2935 at 07:15 +5"*
-
-<details>
-<summary><strong>👇 Advanced: Filter Connections by Destination (Start -> Destination)</strong></summary>
-
-*(Credit: [Kanecaine](https://github.com/Kanecaine))*
-This example demonstrates how to filter connections from a station (e.g. Berlin Hbf) to a specific target (e.g. Leipzig Hbf) that must be in the train's route.
-
-```yaml
-{%- set my_station = "Berlin Hbf" -%}
-{%- set target = "Leipzig Hbf" -%}
-{%- set number = 0 -%}
-{%- set connections = state_attr('sensor.berlin_hbf_departures', 'next_departures') | default([]) | selectattr('isCancelled', 'equalto', 0) -%}
-{%- set valid_connections = namespace(connections=[]) -%}
-{%- for connection in connections -%}
-  {%- set route = connection.route | default([]) | selectattr('name', 'defined') | map(attribute='name') | list -%}
-  {%- if my_station in route and target in route and route.index(target) > route.index(my_station) -%}
-    {%- set valid_connections.connections = valid_connections.connections + [connection] -%}
-  {%- endif -%}
-{%- endfor -%}
-
-{%- if valid_connections.connections | length > number -%}
-  {%- set connection = valid_connections.connections[number] -%}
-  {%- set product_raw = connection.train | default('Unknown') -%}
-  {%- set product = product_raw | regex_replace('^(Bus).*|^([A-Z]{2})\\s?\\d*', '\\1\\2') | replace("S ", "S") -%}
-  {%- set departure = connection.scheduledDeparture | default('--') -%}
-  {%- set delay = connection.delayDeparture | default(0) | int -%}
-  {{ product }} {{ departure }}{% if delay > 0 %} +{{ delay }}{% endif %}
-{%- else -%}
-  --
-{%- endif -%}
-```
-
-</details>
-
-### Markdown Card for Delayed Trains
-
-Use the following Markdown card to display delayed departures. Replace `sensor.your_departure_sensor` with your departure sensor entity ID.
-
-```yaml
-type: markdown
-content: |-
-  # Delayed Trains
-  {%- set connections = state_attr('sensor.your_departure_sensor', 'next_departures') or [] -%}
-  {%- set delayed = namespace(items=[]) -%}
-  {%- for c in connections -%}
-    {%- set delay = c.delay | default(0) | int -%}
-    {%- if delay > 0 -%}
-      {%- set delayed.items = delayed.items + [c] -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if delayed.items | length > 0 -%}
-    {%- for c in delayed.items %}
-  **{{ c.train }}** - <font color=#FF0000>delayed Departure at {{ c.scheduledDeparture or c.sched_dep or c.scheduledTime }} </font> from platform {{ c.platform }}: <font color=#FF0000> +{{ c.delay | default(0) | int }} </font> minutes
-    {%- endfor -%}
-  {%- else %}
-  *No delayed trains.*
-  {%- endif %}
-  {%- set updated_ts = as_timestamp(state_attr('sensor.your_departure_sensor', 'last_updated'), none) %}
-  ###### last modified: {{ updated_ts | timestamp_custom('%d.%m.%Y, %H:%M') if updated_ts is not none else 'N/A' }}
-```
-
-### JSON Data Structure
-
-The integration attributes provide data in JSON format. Use this to build your own templates.
-
-<details>
-<summary><strong>👇 View JSON Example</strong></summary>
-
-```json
-{
-  "departures": [
-    {
-      "scheduledArrival": "08:08",
-      "destination": "München-Pasing",
-      "train": "S 4",
-      "platform": "4",
-      "delayArrival": 18,
-      "messages": {
-        "delay": [
-          {"text": "delay of a train ahead", "timestamp": "2025-01-21T07:53:00"}
-        ]
-      }
-    }
-  ]
-}
-```
-
-</details>
-
-### Frontend Cards
-
-For a beautiful dashboard display, check out these custom cards:
-
-*   [**ha-departureCard**](https://github.com/BagelBeef/ha-departureCard/) by BagelBeef.
-*   [**ha-public-transport-connection-card**](https://github.com/silviokennecke/ha-public-transport-connection-card) (Work in Progress).
-
----
-
-## 🐛 Troubleshooting & Support
-
-*   **Reporting Issues**: Please report bugs on [GitHub Issues](https://github.com/FaserF/ha-db_infoscreen/issues).
-*   **Debug Logging**: To help diagnose issues, enable debug logging in `configuration.yaml`:
-
-    ```yaml
-    logger:
-       logs:
-          custom_components.db_infoscreen: debug
-    ```
-
-## ❤️ Credits
-
-*   Backend data provided by [**dbf.finalrewind.org**](https://dbf.finalrewind.org/).
-*   Huge thanks to [**derf**](https://github.com/derf) for the underlying [db-fakedisplay](https://github.com/derf/db-fakedisplay) project!
-<!-- readme:custom-end -->
+<!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
@@ -479,9 +162,9 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 
 Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 
-* `@faserf-hermes-agent review` — Request an on-demand automated code review.
-* `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-* `@faserf-hermes-agent help` — Display supported commands and capabilities.
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
 
 ## 🤝 Contributing
 
