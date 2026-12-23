@@ -857,6 +857,43 @@ class DBInfoScreenCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
                                 f"Rate limited (429) while fetching {self.fetch_url}"
                             )
 
+                        if response.status == 300:
+                            payload_300 = await response.json(content_type=None)
+                            candidates = (
+                                payload_300.get("candidates")
+                                if isinstance(payload_300, dict)
+                                else None
+                            )
+                            resolved_code = None
+                            if isinstance(candidates, list) and candidates:
+                                if len(candidates) == 1 and isinstance(
+                                    candidates[0], dict
+                                ):
+                                    resolved_code = candidates[0].get("code")
+                                else:
+                                    for cand in candidates:
+                                        if isinstance(cand, dict) and cand.get("code"):
+                                            resolved_code = cand.get("code")
+                                            break
+                            if resolved_code:
+                                import re as _re
+                                from urllib.parse import quote as _quote
+
+                                new_url = _re.sub(
+                                    r"^(https?://[^/]+/)[^/?]+(\.json\b)",
+                                    rf"\1{_quote(str(resolved_code))}\2",
+                                    self.fetch_url,
+                                )
+                                if new_url != self.fetch_url:
+                                    _LOGGER.info(
+                                        "Resolved HTTP 300 ambiguous station %s to code %s (%s)",
+                                        self.fetch_url,
+                                        resolved_code,
+                                        new_url,
+                                    )
+                                    self.fetch_url = new_url
+                                    continue
+
                         response.raise_for_status()
                         data = await response.json()
                         if asyncio.iscoroutine(data) or (
