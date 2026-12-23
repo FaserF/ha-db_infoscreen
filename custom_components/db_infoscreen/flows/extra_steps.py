@@ -176,7 +176,7 @@ class ConfigFlowExtraMixin:
             from homeassistant.components.hassio import AddonManager
 
             return AddonManager(self.hass, _LOGGER, ADDON_NAME, slug)
-        except ImportError, AttributeError:
+        except (ImportError, AttributeError):
             return None
 
     async def _async_find_installed_addon(self) -> str | None:
@@ -364,7 +364,7 @@ class ConfigFlowExtraMixin:
                         ADDON_REPOSITORY,
                         repo_err,
                     )
-            except ImportError, AttributeError, Exception:
+            except (ImportError, AttributeError, Exception):
                 pass
 
             installed_slug = None
