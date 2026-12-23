@@ -312,6 +312,17 @@
     "connection_error": {
       "title": "Verbindungsfehler",
       "description": "Verbindung zum Abfahrts-API für **{station}** fehlgeschlagen. Dieses Problem wird automatisch behoben, sobald die Verbindung wiederhergestellt ist."
+    },
+    "restart_required": {
+      "title": "Neustart erforderlich für Update von {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant neu starten",
+            "description": "{domain} wurde auf {version} aktualisiert. Bestätige, um Home Assistant jetzt neu zu starten."
+          }
+        }
+      }
     }
   },
   "entity": {

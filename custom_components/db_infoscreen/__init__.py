@@ -90,7 +90,7 @@ async def async_setup_entry(
     Set up DB Infoscreen from a config entry.
 
     Initializes the data coordinator, registers services (watch_train, track_connection),
-    and sets up the platforms (sensor, calendar, binary_sensor).
+    and sets up the platforms (sensor, calendar, binary_sensor, update).
     """
     hass.data.setdefault(DOMAIN, {})
 
@@ -99,9 +99,9 @@ async def async_setup_entry(
 
     hass.data[DOMAIN][config_entry.entry_id] = coordinator
 
-    # Set up all platforms: sensor, calendar, binary_sensor
+    # Set up all platforms: sensor, calendar, binary_sensor, update
     await hass.config_entries.async_forward_entry_setups(
-        config_entry, ["sensor", "calendar", "binary_sensor"]
+        config_entry, ["sensor", "calendar", "binary_sensor", "update"]
     )
 
     config_entry.async_create_background_task(
@@ -378,7 +378,7 @@ async def async_unload_entry(
     Unloads all platforms and removes the coordinator from hass.data.
     """
     unload_ok = await hass.config_entries.async_unload_platforms(
-        config_entry, ["sensor", "calendar", "binary_sensor"]
+        config_entry, ["sensor", "calendar", "binary_sensor", "update"]
     )
     if unload_ok:
         hass.data[DOMAIN].pop(config_entry.entry_id)

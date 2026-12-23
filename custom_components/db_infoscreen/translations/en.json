@@ -312,6 +312,17 @@
     "connection_error": {
       "title": "Connection error",
       "description": "Could not connect to the departure API for **{station}**. This issue will resolve automatically when the connection is restored."
+    },
+    "restart_required": {
+      "title": "Restart required to finish updating {domain}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Restart Home Assistant",
+            "description": "{domain} was updated to {version}. Confirm to restart Home Assistant now and load the new version."
+          }
+        }
+      }
     }
   },
   "entity": {
