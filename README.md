@@ -23,8 +23,8 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [ðŸ“– Docs](https://faserf.github.io/ha-db_infoscreen/) | [âœ¨ Features](#-features) | [ðŸ“¦ Installation](#-installation) | [ðŸ› Issues](https://github.com/FaserF/ha-db_infoscreen/issues) |
-| [ðŸ  All HA Projects](https://fabiseitz.de/ha) | [ðŸ¤ Contributing](#-contributing) | [â¤ï¸ Support](#-support-this-project) | [ðŸ“„ License](#-license) |
+| [📖 Docs](https://faserf.github.io/ha-db_infoscreen/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
@@ -32,19 +32,19 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 > Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
-[ðŸ“¦ Installation](https://faserf.github.io/ha-db_infoscreen/installation/) Â· [âš™ï¸ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) Â· [ðŸ› ï¸ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) Â· [ðŸ§ª Development](https://faserf.github.io/ha-db_infoscreen/development/) Â· [ðŸ›¡ï¸ Security](https://faserf.github.io/ha-db_infoscreen/security/) Â· [ðŸ“„ Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) Â· [ðŸ“„ Automations](https://faserf.github.io/ha-db_infoscreen/automations/) Â· [ðŸ“„ Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
+[📦 Installation](https://faserf.github.io/ha-db_infoscreen/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/automations/) · [📄 Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## ðŸ—ï¸ Architecture Overview
+## 🏗️ Architecture Overview
 
 db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-dev0`)
 
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-db_infoscreen`
 - **HA Domain:** `db_infoscreen` (`cloud_polling`)
-- **Detected CLI Flags:** 7 option(s)
+- **Detected CLI Flags:** 13 option(s)
 
 ## 📋 Prerequisites
 
@@ -57,15 +57,15 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **db-infoscreen**.
 
-## âš™ï¸ Configuration
+## ⚙️ Configuration
 
 | Key | Scope | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `server_type` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server Type |
-| `server_url` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server URL/IP (e.g. `http://your-server:8092` or Home Assistant Add-on URL http://127.0.0.1:8092) |
+| `server_url` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server URL/IP (e.g. http://192.168.1.50:8092 or Home Assistant Add-on URL http://127.0.0.1:8092) |
 | `station` | `config:station_search, config:choose, config:reconfigure, options:user` | `string/auto` | Station Name |
 | `data_source` | `config:station_search, config:advanced, config:manual_config, config:reconfigure, options:user, options:advanced_options` | `string/auto` | Data Source (Standard used for trains) |
-| `back` | `config:choose` | `string/auto` | â† Back (Change Search / Data Source) |
+| `back` | `config:choose` | `string/auto` | ← Back (Change Search / Data Source) |
 | `next_departures` | `config:details, config:manual_config, options:user, options:general_options` | `string/auto` | Number of Upcoming Departures to show |
 | `update_interval` | `config:details, config:manual_config, options:general_options` | `string/auto` | Update Interval (minutes) |
 | `walk_time` | `config:details, options:general_options` | `string/auto` | Walk Time to Station (minutes) |
@@ -90,7 +90,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 | `max_size_bytes` | `config:advanced, options:advanced_options` | `string/auto` | Maximum JSON Size (Bytes) |
 | `exclude_cancelled` | `config:advanced, options:filter_options` | `string/auto` | Remove Cancelled Trains |
 | `favorite_trains` | `config:advanced, options:filter_options` | `string/auto` | Multiple Favorite Trains (comma separated e.g. 'ICE 1, RE 2') |
-| `deduplicate_key` | `config:advanced, options:advanced_options` | `string/auto` | Custom Deduplication Key (e.g. ï½›lineï½ - Leave empty for default: ï½›journeyIDï½ï½›journeyIdï½ï½›idï½ï½›keyï½ï½›trainNumberï½) |
+| `deduplicate_key` | `config:advanced, options:advanced_options` | `string/auto` | Custom Deduplication Key (e.g. ｛line｝ - Leave empty for default: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
 | `cache_ttl` | `options:general_options` | `option` | Cache TTL (seconds) |
 | `calendar_event_duration` | `options:general_options` | `option` | Calendar Event Duration (minutes) |
@@ -109,7 +109,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
-## ðŸ› ï¸ Troubleshooting
+## 🛠️ Troubleshooting
 
 - `addon_install_error`: Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs.
 - `cannot_connect`: Could not connect to the server. Please check your internet connection.
@@ -121,8 +121,8 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 - `no_results`: No matching results found. Please adjust your search.
 - `no_stations_found`: No matching stations found. You can try a different search term or use Manual Entry.
 - `privacy_required`: Please confirm the data processing notice to continue.
-- `station_ambiguous`: âš ï¸ The station name is ambiguous. Please be more specific or check the selected Data Source.
-- `station_invalid`: âŒ Could not retrieve data for this station. {error_detail}
+- `station_ambiguous`: ⚠️ The station name is ambiguous. Please be more specific or check the selected Data Source.
+- `station_invalid`: ❌ Could not retrieve data for this station. {error_detail}
 
 <!-- readme:auto-end -->
 
@@ -143,7 +143,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 <!-- readme:install-end -->
 
 <!-- readme:support-start -->
-## â¤ï¸ Support This Project
+## ❤️ Support This Project
 
 > I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
@@ -166,7 +166,7 @@ Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
 - `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
 - `@faserf-hermes-agent help` — Display supported commands and capabilities.
 
-## ðŸ¤ Contributing
+## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-db_infoscreen/issues).
 
