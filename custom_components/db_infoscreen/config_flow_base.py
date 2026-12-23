@@ -398,9 +398,9 @@ class BaseOptionsFlow(ProgressFlowMixin, _OPTIONS_FLOW_BASE):  # type: ignore[va
         top_fields: dict[Any, Any] | None = None,
         include_github_api: bool | None = None,
     ) -> vol.Schema:
-        add_gh = bool(getattr(self, "GITHUB_API_OPTIONS_ENABLED", True)) if include_github_api is None else include_github_api
-        merged = _cf_selectors.inject_github_api_section(vol, sections, current_token=str(self.get_option("github_token", "") or ""), enabled=add_gh)
-        return _cf_selectors.build_section_schema_with(vol, merged, top_fields=top_fields)
+        return _cf_selectors.build_section_schema_with(
+            vol, sections, top_fields=top_fields
+        )
 
     @staticmethod
     def flatten_section_input(
@@ -468,16 +468,25 @@ class BaseOptionsFlow(ProgressFlowMixin, _OPTIONS_FLOW_BASE):  # type: ignore[va
         include_scan_interval: bool = True,
     ) -> dict[Any, Any]:
         return _cf_selectors.build_runtime_tuning_schema_from(
-            self._opt_num, self.build_scan_interval_field,
-            default_scan_interval=default_scan_interval, min_scan_interval=min_scan_interval,
-            max_scan_interval=max_scan_interval, default_request_timeout=default_request_timeout,
-            default_startup_timeout=default_startup_timeout, default_max_backoff=default_max_backoff,
+            self._opt_num,
+            self.build_scan_interval_field,
+            default_scan_interval=default_scan_interval,
+            min_scan_interval=min_scan_interval,
+            max_scan_interval=max_scan_interval,
+            default_request_timeout=default_request_timeout,
+            default_startup_timeout=default_startup_timeout,
+            default_max_backoff=default_max_backoff,
             include_scan_interval=include_scan_interval,
         )
 
-    def build_entity_hygiene_schema(self, *, include_pruning: bool = False, default_ttl_hours: float = 24.0) -> dict[Any, Any]:
+    def build_entity_hygiene_schema(
+        self, *, include_pruning: bool = False, default_ttl_hours: float = 24.0
+    ) -> dict[Any, Any]:
         return _cf_selectors.build_entity_hygiene_schema_from(
-            self._opt_bool, self._opt_num, include_pruning=include_pruning, default_ttl_hours=default_ttl_hours,
+            self._opt_bool,
+            self._opt_num,
+            include_pruning=include_pruning,
+            default_ttl_hours=default_ttl_hours,
         )
 
     def build_community_opt_in_schema(self) -> dict[Any, Any]:
