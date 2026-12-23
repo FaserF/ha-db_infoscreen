@@ -354,6 +354,7 @@ def find_station_matches(stations: Any, query: Any) -> Any:
         return result
     return []
 
+
 from .utils_stations import (  # noqa: E402
     async_get_station_candidates,
     parse_dbf_multiple_choices,
