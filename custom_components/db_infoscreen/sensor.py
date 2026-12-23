@@ -326,6 +326,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
             self.via_stations,
         )
 
+
 from .sensor_extra import (  # noqa: E402,F401
     DBInfoScreenLeaveNowSensor,
     DBInfoScreenPunctualitySensor,

@@ -7,7 +7,7 @@ import copy
 import logging
 import re
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 import homeassistant.helpers.config_validation as cv
@@ -19,6 +19,10 @@ from .const import (
     DOMAIN,
 )
 
+if TYPE_CHECKING:
+    from homeassistant import config_entries
+    from homeassistant.core import HomeAssistant
+
 _LOGGER = logging.getLogger(__name__)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 RESPONSE_CACHE: dict[str, Any] = {}
@@ -27,6 +31,20 @@ CACHE_TTL = timedelta(seconds=55)
 
 class _DBInfoScreenCoordinatorPart1Mixin:
     """Mixin part 1 for DBInfoScreenCoordinator."""
+
+    if TYPE_CHECKING:
+        hass: HomeAssistant
+        config_entry: config_entries.ConfigEntry
+        station: Any
+        data_source: str
+        cache_ttl: timedelta
+        watched_trips: dict[str, dict[str, Any]]
+        departure_history: dict[str, Any]
+        _base_url: str
+        _consecutive_errors: int
+        _last_error_message: str | None
+        _last_successful_update: datetime | None
+        _stale_issue_raised: bool
 
     async def _check_watched_trips(self, departures: Any) -> None:
         """Check for important updates on watched trains and send notifications."""

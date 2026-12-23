@@ -7,8 +7,8 @@ import copy
 import json
 import logging
 import re
-from datetime import timedelta
-from typing import Any
+from datetime import datetime, timedelta
+from typing import TYPE_CHECKING, Any
 
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -28,6 +28,10 @@ from .utils import (
     simple_serializer,
 )
 
+if TYPE_CHECKING:
+    from homeassistant import config_entries
+    from homeassistant.core import HomeAssistant
+
 _LOGGER = logging.getLogger(__name__)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 RESPONSE_CACHE: dict[str, Any] = {}
@@ -36,6 +40,52 @@ CACHE_TTL = timedelta(seconds=55)
 
 class _DBInfoScreenCoordinatorPart2Mixin:
     """Mixin part 2 for DBInfoScreenCoordinator."""
+
+    if TYPE_CHECKING:
+        hass: HomeAssistant
+        config_entry: config_entries.ConfigEntry
+        station: Any
+        paused: bool
+        cache_ttl: timedelta
+        server_version: str | None
+        fetch_url: str
+        max_size_bytes: int
+        next_departures: int
+        offset: Any
+        detailed: bool
+        direction: Any
+        excluded_directions: Any
+        ignored_train_types: list[Any]
+        drop_late_trains: Any
+        keep_endstation: Any
+        keep_route: Any
+        deduplicate_departures: Any
+        deduplicate_key: Any
+        exclude_cancelled: Any
+        show_occupancy: Any
+        platforms: Any
+        favorite_trains: list[str]
+        tracked_connections: dict[str, dict[str, Any]]
+        via_stations: list[str]
+        via_stations_logic: str
+        _api_update_interval: int
+        _last_api_fetch: float
+        _last_error_message: str | None
+        _last_successful_update: datetime | None
+        _last_valid_value: list[dict[str, Any]]
+        _raw_api_data: Any
+        _platforms_filtered_server_side: bool
+        _via_filtered_server_side: bool
+        _stale_issue_raised: bool
+        _consecutive_errors: int
+
+        async def async_fetch_server_version(self) -> None: ...
+        async def _get_train_departure_at_station(
+            self, *args: Any, **kwargs: Any
+        ) -> Any: ...
+        def _handle_update_error(self, *args: Any, **kwargs: Any) -> Any: ...
+        def _process_wagon_order(self, *args: Any, **kwargs: Any) -> Any: ...
+        def _update_history(self, *args: Any, **kwargs: Any) -> Any: ...
 
     async def _async_update_data(self) -> Any:
         """Retrieve and process next departures for the configured station."""

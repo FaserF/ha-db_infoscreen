@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 import homeassistant.helpers.config_validation as cv
@@ -16,6 +16,9 @@ from .const import (
     DOMAIN,
 )
 
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+
 _LOGGER = logging.getLogger(__name__)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 RESPONSE_CACHE: dict[str, Any] = {}
@@ -24,6 +27,11 @@ CACHE_TTL = timedelta(seconds=55)
 
 class _DBInfoScreenCoordinatorPart3Mixin:
     """Mixin part 3 for DBInfoScreenCoordinator."""
+
+    if TYPE_CHECKING:
+        hass: HomeAssistant
+        _base_url: str
+        server_version: str | None
 
     @property
     def web_url(self) -> str | None:
