@@ -1,5 +1,6 @@
 [tool.ruff]
 extend = ".github/faserf/ruff.toml"
+target-version = "py313"
 
 [tool.mypy]
 explicit_package_bases = true
