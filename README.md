@@ -44,7 +44,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-db_infoscreen`
 - **HA Domain:** `db_infoscreen` (`cloud_polling`)
-- **Detected CLI Flags:** 13 option(s)
+- **Detected CLI Flags:** 7 option(s)
 
 ## 📋 Prerequisites
 
@@ -62,7 +62,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 | Key | Scope | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `server_type` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server Type |
-| `server_url` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server URL/IP (e.g. http://192.168.1.50:8092 or Home Assistant Add-on URL http://127.0.0.1:8092) |
+| `server_url` | `config:user, config:reconfigure, options:server_options` | `string/auto` | Server URL/IP (e.g. `http://your-server:8092` or Home Assistant Add-on URL `http://127.0.0.1:8092`) |
 | `station` | `config:station_search, config:choose, config:reconfigure, options:user` | `string/auto` | Station Name |
 | `data_source` | `config:station_search, config:advanced, config:manual_config, config:reconfigure, options:user, options:advanced_options` | `string/auto` | Data Source (Standard used for trains) |
 | `back` | `config:choose` | `string/auto` | ← Back (Change Search / Data Source) |
@@ -92,6 +92,8 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 | `favorite_trains` | `config:advanced, options:filter_options` | `string/auto` | Multiple Favorite Trains (comma separated e.g. 'ICE 1, RE 2') |
 | `deduplicate_key` | `config:advanced, options:advanced_options` | `string/auto` | Custom Deduplication Key (e.g. ｛line｝ - Leave empty for default: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝) |
 | `privacy_accepted` | `config:privacy` | `string/auto` | I understand and accept this data processing |
+| `sentinel_issues_opt_in` | `config:privacy` | `string/auto` | Optional: Share redacted error & diagnostic reports via HA Sentinel |
+| `sentinel_analytics_opt_in` | `config:privacy` | `string/auto` | Optional: Share anonymous usage counters via HA Sentinel |
 | `cache_ttl` | `options:general_options` | `option` | Cache TTL (seconds) |
 | `calendar_event_duration` | `options:general_options` | `option` | Calendar Event Duration (minutes) |
 | `calendar_only_favorites` | `options:general_options` | `option` | Calendar: Only include favorite trains |
