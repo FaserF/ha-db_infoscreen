@@ -164,6 +164,15 @@
           "server_options": "Server Settings",
           "advanced_options": "Advanced Settings",
           "finish": "Finish and Save"
+        },
+        "sections": {
+          "github_api": {
+            "name": "GitHub API (Optional)",
+            "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
+            "data": {
+              "github_token": "GitHub Personal Access Token (optional override)"
+            }
+          }
         }
       },
       "general_options": {
