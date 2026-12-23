@@ -222,7 +222,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                             f"Rate limited (429) while fetching {self.fetch_url}"
                         )
                     if err.status in (500, 502, 503, 504):
-                        _LOGGER.warning(
+                        _LOGGER.debug(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             err.status,
                             self.fetch_url,
@@ -270,7 +270,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                 ) as err:
                     status_code = getattr(err, "status", None)
                     if status_code in (500, 502, 503, 504):
-                        _LOGGER.warning(
+                        _LOGGER.debug(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             status_code,
                             self.fetch_url,
