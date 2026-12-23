@@ -277,7 +277,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
                     try:
                         if int(delay) > 0:
                             delay_str = f" +{delay}"
-                    except ValueError, TypeError:
+                    except (ValueError, TypeError):
                         pass
 
                 class SafeDict(dict):
@@ -331,4 +331,5 @@ from .sensor_extra import (  # noqa: E402,F401
     DBInfoScreenLeaveNowSensor,
     DBInfoScreenPunctualitySensor,
     DBInfoScreenWatchdogSensor,
+    async_setup_entry,
 )
