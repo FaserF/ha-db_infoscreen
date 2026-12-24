@@ -11,8 +11,8 @@ if TYPE_CHECKING:
 
 DOMAIN: Final = "db_infoscreen"
 PANEL_URL_PATH: Final = "db-infoscreen"
-PANEL_TITLE: Final = "db-infoscreen"
-PANEL_ICON: Final = "mdi:puzzle"
+PANEL_TITLE: Final = "DB Infoscreen"
+PANEL_ICON: Final = "mdi:train"
 PANEL_ELEMENT: Final = "db-infoscreen-panel"
 PANEL_ENTRY: Final = "db-infoscreen-panel.js"
 DEFAULT_SHOW_IN_SIDEBAR: Final = False

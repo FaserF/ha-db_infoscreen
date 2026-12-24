@@ -1,0 +1,41 @@
+{
+  "services": {
+    "watch_train": {
+      "service": "mdi:train-variant"
+    },
+    "track_connection": {
+      "service": "mdi:swap-horizontal"
+    },
+    "refresh_departures": {
+      "service": "mdi:refresh"
+    },
+    "set_offset": {
+      "service": "mdi:clock-edit-outline"
+    },
+    "set_paused": {
+      "service": "mdi:pause-circle-outline"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "departures": {
+        "default": "mdi:train"
+      }
+    },
+    "binary_sensor": {
+      "delay": {
+        "default": "mdi:train-variant"
+      }
+    },
+    "calendar": {
+      "departures": {
+        "default": "mdi:calendar-clock"
+      }
+    },
+    "update": {
+      "integration_update": {
+        "default": "mdi:package-up"
+      }
+    }
+  }
+}
