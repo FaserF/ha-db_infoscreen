@@ -329,10 +329,8 @@ async def test_frontend_and_update_platform_delegation(hass) -> None:
         mock_self_update.assert_awaited_once_with(hass, entry, add_entities)
 
     pytest.importorskip("faserf_ha_templates")
-    from custom_components.db_infoscreen.frontend import (
-        PANEL_URL_PATH,
-        async_setup_panel,
-    )
+    from custom_components.db_infoscreen.frontend import async_setup_panel
+    from custom_components.db_infoscreen.frontend.panel import PANEL_URL_PATH
 
     with patch(
         "custom_components.db_infoscreen.frontend.panel.async_setup_ha_panel_frontend",
