@@ -330,7 +330,7 @@ var re = (e, t, n) => (n.configurable = !0, n.enumerable = !0, Reflect.decorate 
 		{
 			id: "architecture-overview",
 			title: "🏗️ Architecture Overview",
-			html: "<p>db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (<code>v2026.11.3-dev0</code>)</p>\n<ul>\n<li><strong>Type:</strong> <code>ha-integration</code></li>\n<li><strong>Repository:</strong> <code>https://github.com/FaserF/ha-db_infoscreen</code></li>\n<li><strong>HA Domain:</strong> <code>db_infoscreen</code> (<code>cloud_polling</code>)</li>\n<li><strong>Detected CLI Flags:</strong> 3 option(s)</li>\n</ul>"
+			html: "<p>db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (<code>v2026.11.3-dev0</code>)</p>\n<ul>\n<li><strong>Type:</strong> <code>ha-integration</code></li>\n<li><strong>Repository:</strong> <code>https://github.com/FaserF/ha-db_infoscreen</code></li>\n<li><strong>HA Domain:</strong> <code>db_infoscreen</code> (<code>cloud_polling</code>)</li>\n<li><strong>Detected CLI Flags:</strong> 7 option(s)</li>\n</ul>"
 		},
 		{
 			id: "prerequisites",
