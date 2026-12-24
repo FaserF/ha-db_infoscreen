@@ -20,6 +20,21 @@
 ## 4. CLI Commands
 - Test: `pytest tests/test_sensor.py`
 - Lint: `ruff check . --fix && mypy .`
+
+## 5. Fast Access, Testing & Live Schedule Verification
+
+Privacy-safe access patterns for fast `ha-db_infoscreen` testing against mocked and live HA setups (no personal domains, private/Tailscale IPs, user-home paths, or secrets).
+
+| Target / Tool | Access Pattern | Best Used For |
+|---|---|---|
+| **SSH: `dell-worker`** | `ssh dell-worker` (often already local) | `pytest`, `ruff`, `mypy`, and fixture-based parser/calendar/sensor tests |
+| **SSH: `ha`** | `ssh ha` | Live `ha core logs`, entity checks (`ha-api states --compact db_infoscreen`), and reload tests |
+| **HA Dev Instance** | Dev add-on / `ha-dev` (`:8124`) | Isolated `config_flow`, station-search, and departure/calendar entity verification |
+| **MCPHub Gateway** | `$MCPHUB_URL` (`Authorization: Bearer $MCPHUB_TOKEN`) | Unified MCP access for HA state verification, docs, and web lookups |
+| **Infisical** | `$INFISICAL_HOST` / `infisical run -- ...` | Inject optional test tokens locally; never commit personal home stations or API keys |
+
+- **Reliability rule:** Always parse upstream timetable/API payloads defensively with bounded async timeouts (`aiohttp`) and preserve `strings.json` ↔ `translations/{en,de}.json` parity.
+
 ---
 
 <!-- faserf-agents-tooling-v10 -->
