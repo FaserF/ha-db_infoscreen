@@ -14,7 +14,9 @@
 [![License](https://img.shields.io/github/license/FaserF/ha-db_infoscreen.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-db_infoscreen&category=integration)
 [![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=db_infoscreen)
-[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/)
+[![Flagship Website](https://img.shields.io/badge/website-Live_Site-red.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/)
+[![Live Demo](https://img.shields.io/badge/demo-Interactive_Board-success.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/demo/)
+[![Documentation](https://img.shields.io/badge/docs-Complete_Reference-blue.svg?style=flat-square)](https://faserf.github.io/ha-db_infoscreen/docs/)
 <!-- ha-marketplace:exclude-end -->
 
 db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
@@ -23,16 +25,16 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [📖 Docs](https://faserf.github.io/ha-db_infoscreen/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) |
-| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+| [🌐 Website](https://faserf.github.io/ha-db_infoscreen/) | [🚀 Live Demo](https://faserf.github.io/ha-db_infoscreen/demo/) | [📖 Docs](https://faserf.github.io/ha-db_infoscreen/docs/) | [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) |
+| [📦 Installation](#-installation) | [🏠 All HA Projects](https://fabiseitz.de/ha) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
 ## 📖 Documentation & Guides
 
-> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/docs/](https://faserf.github.io/ha-db_infoscreen/docs/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
-[📦 Installation](https://faserf.github.io/ha-db_infoscreen/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/automations/) · [📄 Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
+[📦 Installation](https://faserf.github.io/ha-db_infoscreen/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/docs/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/docs/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/docs/security/) · [📄 Entities](https://faserf.github.io/ha-db_infoscreen/docs/entities/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/docs/automations/) · [📄 Services](https://faserf.github.io/ha-db_infoscreen/docs/services/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->

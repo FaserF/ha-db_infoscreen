@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DB Infoscreen — Live Departures Demo</title>
+  <link rel="stylesheet" href="./demo.css" />
+  <script src="./ha-mock-runtime.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot" aria-hidden="true">DB</div>
+        <div>
+          <h1>DB Infoscreen · Live Interactive Demo</h1>
+          <p>Public hub stations only (München / Frankfurt / Berlin Hbf) · Synthetic IRIS-TTS data</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="delay-toggle" class="btn" type="button">Simulate Delays: Off</button>
+        <button id="theme-toggle" class="btn" type="button">Theme: Light</button>
+        <a class="btn" href="../docs/">Docs</a>
+        <a class="btn" href="../">Overview</a>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="DB Infoscreen demo sections">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="board">Live Departures Board</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="panel">Compiled HA Panel</button>
+    </nav>
+
+    <section id="tab-board" role="tabpanel"></section>
+    <section id="tab-panel" role="tabpanel" class="hidden">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <h2>Real Compiled DB Infoscreen Panel</h2>
+            <p class="muted">Mounted directly from <code>db-infoscreen-panel.js</code> with all 14 synthetic entities across 3 public hubs.</p>
+          </div>
+          <span class="pill ok">Live Bundle</span>
+        </div>
+        <div id="ha-panel-mount" class="panel-frame"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./demo-app.js"></script>
+</body>
+</html>

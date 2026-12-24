@@ -8,76 +8,129 @@
     "title": "db-infoscreen"
   },
   "config_entries": [
-    {
-      "entry_id": "db_infoscreen_demo_entry",
-      "domain": "db_infoscreen",
-      "title": "db-infoscreen (Demo)",
-      "state": "loaded",
-      "supports_options": true
-    }
+    { "entry_id": "muc_hbf", "domain": "db_infoscreen", "title": "München Hbf", "state": "loaded", "supports_options": true },
+    { "entry_id": "fra_hbf", "domain": "db_infoscreen", "title": "Frankfurt(Main)Hbf", "state": "loaded", "supports_options": true },
+    { "entry_id": "ber_hbf", "domain": "db_infoscreen", "title": "Berlin Hbf", "state": "loaded", "supports_options": true }
   ],
   "devices": [
-    {
-      "id": "db_infoscreen_demo_device",
-      "name": "db-infoscreen Hub",
-      "manufacturer": "FaserF",
-      "model": "db-infoscreen",
-      "sw_version": "1.0.0",
-      "identifiers": [["db_infoscreen", "demo"]]
-    }
+    { "id": "dev_muc_hbf", "name": "München Hbf", "manufacturer": "Deutsche Bahn (Demo)", "model": "IRIS-TTS Board", "sw_version": "2026.11", "identifiers": [["db_infoscreen", "muc_hbf"]] },
+    { "id": "dev_fra_hbf", "name": "Frankfurt(Main)Hbf", "manufacturer": "Deutsche Bahn (Demo)", "model": "IRIS-TTS Board", "sw_version": "2026.11", "identifiers": [["db_infoscreen", "fra_hbf"]] },
+    { "id": "dev_ber_hbf", "name": "Berlin Hbf", "manufacturer": "Deutsche Bahn (Demo)", "model": "IRIS-TTS Board", "sw_version": "2026.11", "identifiers": [["db_infoscreen", "ber_hbf"]] }
   ],
   "entities": [
-    {
-      "entity_id": "sensor.db_infoscreen_status",
-      "platform": "db_infoscreen",
-      "device_id": "db_infoscreen_demo_device",
-      "config_entry_id": "db_infoscreen_demo_entry",
-      "name": "Status",
-      "original_name": "Status",
-      "disabled_by": null
-    },
-    {
-      "entity_id": "switch.db_infoscreen_enabled",
-      "platform": "db_infoscreen",
-      "device_id": "db_infoscreen_demo_device",
-      "config_entry_id": "db_infoscreen_demo_entry",
-      "name": "Enabled",
-      "original_name": "Enabled",
-      "disabled_by": null
-    }
+    { "entity_id": "sensor.db_infoscreen_munchen_hbf", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Departures", "original_name": "Departures", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_munchen_hbf_station_punctuality", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Station Punctuality", "original_name": "Station Punctuality", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_munchen_hbf_leave_now_alarm", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Leave Now Alarm", "original_name": "Leave Now Alarm", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_munchen_hbf_trip_watchdog", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Trip Watchdog", "original_name": "Trip Watchdog", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_delay", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Delay Active", "original_name": "Delay Active", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_cancellation", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Cancellation", "original_name": "Cancellation", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_connection", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "API Connected", "original_name": "API Connected", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_paused", "platform": "db_infoscreen", "device_id": "dev_muc_hbf", "config_entry_id": "muc_hbf", "name": "Updates Paused", "original_name": "Updates Paused", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_frankfurt_main_hbf", "platform": "db_infoscreen", "device_id": "dev_fra_hbf", "config_entry_id": "fra_hbf", "name": "Departures", "original_name": "Departures", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_frankfurt_main_hbf_station_punctuality", "platform": "db_infoscreen", "device_id": "dev_fra_hbf", "config_entry_id": "fra_hbf", "name": "Station Punctuality", "original_name": "Station Punctuality", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_frankfurt_main_hbf_delay", "platform": "db_infoscreen", "device_id": "dev_fra_hbf", "config_entry_id": "fra_hbf", "name": "Delay Active", "original_name": "Delay Active", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_berlin_hbf", "platform": "db_infoscreen", "device_id": "dev_ber_hbf", "config_entry_id": "ber_hbf", "name": "Departures", "original_name": "Departures", "disabled_by": null },
+    { "entity_id": "sensor.db_infoscreen_berlin_hbf_station_punctuality", "platform": "db_infoscreen", "device_id": "dev_ber_hbf", "config_entry_id": "ber_hbf", "name": "Station Punctuality", "original_name": "Station Punctuality", "disabled_by": null },
+    { "entity_id": "binary_sensor.db_infoscreen_berlin_hbf_delay", "platform": "db_infoscreen", "device_id": "dev_ber_hbf", "config_entry_id": "ber_hbf", "name": "Delay Active", "original_name": "Delay Active", "disabled_by": null }
   ],
   "states": {
-    "sensor.db_infoscreen_status": {
-      "entity_id": "sensor.db_infoscreen_status",
-      "state": "Connected",
-      "attributes": { "friendly_name": "Status" },
-      "last_changed": "2026-12-21T10:00:00+00:00",
-      "last_updated": "2026-12-21T10:00:00+00:00"
+    "sensor.db_infoscreen_munchen_hbf": {
+      "entity_id": "sensor.db_infoscreen_munchen_hbf",
+      "state": "14:12",
+      "attributes": {
+        "friendly_name": "München Hbf Departures",
+        "station": "München Hbf",
+        "eva_id": "8000261",
+        "is_paused": false,
+        "station_messages": ["Track maintenance between Ingolstadt and Nürnberg may add up to 5 min."],
+        "next_departures": [
+          { "line": "ICE 582", "destination": "Hamburg-Altona", "scheduledDeparture": "14:12", "delayDeparture": 0, "platform": "19", "scheduledPlatform": "19", "isCancelled": false, "wagon_order_html": "1st Class: A–B · Bistro: C · 2nd Class: D–G", "route": ["München Hbf", "Nürnberg Hbf", "Würzburg Hbf", "Hannover Hbf", "Hamburg Hbf", "Hamburg-Altona"] },
+          { "line": "S3", "destination": "Holzkirchen", "scheduledDeparture": "14:14", "delayDeparture": 4, "platform": "2 (tief)", "scheduledPlatform": "2 (tief)", "isCancelled": false, "route": ["München Hbf (tief)", "Marienplatz", "Ostbahnhof", "Deisenhofen", "Holzkirchen"] },
+          { "line": "RE 1", "destination": "Nürnberg Hbf", "scheduledDeparture": "14:18", "delayDeparture": 8, "platform": "24", "scheduledPlatform": "22", "isCancelled": false, "messages": ["Platform changed from 22 to 24"], "route": ["München Hbf", "Ingolstadt Hbf", "Nürnberg Hbf"] },
+          { "line": "ICE 690", "destination": "Berlin Gesundbrunnen", "scheduledDeparture": "14:25", "delayDeparture": 0, "platform": "18", "scheduledPlatform": "18", "isCancelled": false, "route": ["München Hbf", "Augsburg Hbf", "Frankfurt(Main)Hbf", "Berlin Hbf", "Berlin Gesundbrunnen"] },
+          { "line": "RB 54", "destination": "Salzburg Hbf", "scheduledDeparture": "14:32", "delayDeparture": 0, "platform": "11", "scheduledPlatform": "11", "isCancelled": true, "messages": ["Train cancelled due to operational reasons"], "route": ["München Hbf", "Rosenheim", "Traunstein", "Salzburg Hbf"] }
+        ]
+      }
     },
-    "switch.db_infoscreen_enabled": {
-      "entity_id": "switch.db_infoscreen_enabled",
-      "state": "on",
-      "attributes": { "friendly_name": "Enabled" },
-      "last_changed": "2026-12-21T10:00:00+00:00",
-      "last_updated": "2026-12-21T10:00:00+00:00"
-    }
+    "sensor.db_infoscreen_munchen_hbf_station_punctuality": { "entity_id": "sensor.db_infoscreen_munchen_hbf_station_punctuality", "state": "84.0", "attributes": { "friendly_name": "München Hbf Punctuality", "unit_of_measurement": "%", "total_trains": 125, "delayed_trains": 18, "cancelled_trains": 2, "average_delay": 3.4 } },
+    "sensor.db_infoscreen_munchen_hbf_leave_now_alarm": { "entity_id": "sensor.db_infoscreen_munchen_hbf_leave_now_alarm", "state": "7", "attributes": { "friendly_name": "München Hbf Leave Now", "unit_of_measurement": "min", "travel_time": 5, "departure_time": "14:12", "delay": 0 } },
+    "sensor.db_infoscreen_munchen_hbf_trip_watchdog": { "entity_id": "sensor.db_infoscreen_munchen_hbf_trip_watchdog", "state": "Augsburg Hbf: On Time", "attributes": { "friendly_name": "München Hbf Watchdog", "train": "ICE 582", "previous_station_name": "Augsburg Hbf", "previous_delay": 0 } },
+    "binary_sensor.db_infoscreen_munchen_hbf_delay": { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_delay", "state": "on", "attributes": { "friendly_name": "München Hbf Delay Active" } },
+    "binary_sensor.db_infoscreen_munchen_hbf_cancellation": { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_cancellation", "state": "on", "attributes": { "friendly_name": "München Hbf Cancellation" } },
+    "binary_sensor.db_infoscreen_munchen_hbf_connection": { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_connection", "state": "on", "attributes": { "friendly_name": "München Hbf API Connected", "device_class": "connectivity" } },
+    "binary_sensor.db_infoscreen_munchen_hbf_paused": { "entity_id": "binary_sensor.db_infoscreen_munchen_hbf_paused", "state": "off", "attributes": { "friendly_name": "München Hbf Updates Paused" } },
+    "sensor.db_infoscreen_frankfurt_main_hbf": {
+      "entity_id": "sensor.db_infoscreen_frankfurt_main_hbf",
+      "state": "14:16",
+      "attributes": {
+        "friendly_name": "Frankfurt(Main)Hbf Departures",
+        "station": "Frankfurt(Main)Hbf",
+        "eva_id": "8000105",
+        "is_paused": false,
+        "next_departures": [
+          { "line": "ICE 204", "destination": "Köln Hbf", "scheduledDeparture": "14:16", "delayDeparture": 6, "platform": "7", "scheduledPlatform": "6", "isCancelled": false, "route": ["Frankfurt(Main)Hbf", "Frankfurt Airport", "Siegburg/Bonn", "Köln Hbf"] },
+          { "line": "S8", "destination": "Wiesbaden Hbf", "scheduledDeparture": "14:19", "delayDeparture": 0, "platform": "103", "scheduledPlatform": "103", "isCancelled": false, "route": ["Frankfurt(Main)Hbf (tief)", "Airport", "Mainz Hbf", "Wiesbaden Hbf"] },
+          { "line": "RE 50", "destination": "Fulda", "scheduledDeparture": "14:24", "delayDeparture": 2, "platform": "12", "scheduledPlatform": "12", "isCancelled": false, "route": ["Frankfurt(Main)Hbf", "Hanau Hbf", "Gelnhausen", "Fulda"] }
+        ]
+      }
+    },
+    "sensor.db_infoscreen_frankfurt_main_hbf_station_punctuality": { "entity_id": "sensor.db_infoscreen_frankfurt_main_hbf_station_punctuality", "state": "79.2", "attributes": { "friendly_name": "Frankfurt(Main)Hbf Punctuality", "unit_of_measurement": "%", "total_trains": 180, "delayed_trains": 34, "cancelled_trains": 3, "average_delay": 4.9 } },
+    "binary_sensor.db_infoscreen_frankfurt_main_hbf_delay": { "entity_id": "binary_sensor.db_infoscreen_frankfurt_main_hbf_delay", "state": "on", "attributes": { "friendly_name": "Frankfurt(Main)Hbf Delay Active" } },
+    "sensor.db_infoscreen_berlin_hbf": {
+      "entity_id": "sensor.db_infoscreen_berlin_hbf",
+      "state": "14:20",
+      "attributes": {
+        "friendly_name": "Berlin Hbf Departures",
+        "station": "Berlin Hbf",
+        "eva_id": "8011160",
+        "is_paused": false,
+        "next_departures": [
+          { "line": "ICE 507", "destination": "München Hbf", "scheduledDeparture": "14:20", "delayDeparture": 0, "platform": "3", "scheduledPlatform": "3", "isCancelled": false, "route": ["Berlin Hbf", "Halle(Saale)Hbf", "Erfurt Hbf", "Nürnberg Hbf", "München Hbf"] },
+          { "line": "RE 1", "destination": "Magdeburg Hbf", "scheduledDeparture": "14:27", "delayDeparture": 3, "platform": "12", "scheduledPlatform": "12", "isCancelled": false, "route": ["Berlin Hbf", "Potsdam Hbf", "Brandenburg Hbf", "Magdeburg Hbf"] },
+          { "line": "S9", "destination": "BER Airport", "scheduledDeparture": "14:30", "delayDeparture": 0, "platform": "15", "scheduledPlatform": "15", "isCancelled": false, "route": ["Berlin Hbf", "Alexanderplatz", "Ostbahnhof", "BER Airport"] }
+        ]
+      }
+    },
+    "sensor.db_infoscreen_berlin_hbf_station_punctuality": { "entity_id": "sensor.db_infoscreen_berlin_hbf_station_punctuality", "state": "91.5", "attributes": { "friendly_name": "Berlin Hbf Punctuality", "unit_of_measurement": "%", "total_trains": 142, "delayed_trains": 11, "cancelled_trains": 1, "average_delay": 2.1 } },
+    "binary_sensor.db_infoscreen_berlin_hbf_delay": { "entity_id": "binary_sensor.db_infoscreen_berlin_hbf_delay", "state": "off", "attributes": { "friendly_name": "Berlin Hbf Delay Active" } }
   },
   "options_flow": {
     "flow_id": "db_infoscreen_demo_flow",
     "type": "form",
     "step_id": "init",
     "data_schema": [
-      { "name": "scan_interval", "type": "integer", "default": 30, "description": { "suggested_value": 30 } }
+      { "name": "next_departures", "type": "integer", "default": 5, "description": { "suggested_value": 5 } },
+      { "name": "update_interval", "type": "integer", "default": 3, "description": { "suggested_value": 3 } },
+      { "name": "walk_time", "type": "integer", "default": 5, "description": { "suggested_value": 5 } },
+      { "name": "hidelowdelay", "type": "boolean", "default": false, "description": { "suggested_value": false } },
+      { "name": "keep_route", "type": "boolean", "default": true, "description": { "suggested_value": true } },
+      { "name": "paused", "type": "boolean", "default": false, "description": { "suggested_value": false } }
     ]
   },
-  "translations": {},
+  "translations": {
+    "component.db_infoscreen.options.step.init.title": "DB Infoscreen Options",
+    "component.db_infoscreen.options.step.init.data.next_departures": "Number of upcoming departures",
+    "component.db_infoscreen.options.step.init.data.update_interval": "Update interval (minutes)",
+    "component.db_infoscreen.options.step.init.data.walk_time": "Walk time to station (minutes)",
+    "component.db_infoscreen.options.step.init.data.hidelowdelay": "Hide delays under 5 minutes",
+    "component.db_infoscreen.options.step.init.data.keep_route": "Keep intermediate stops",
+    "component.db_infoscreen.options.step.init.data.paused": "Pause periodic updates"
+  },
   "ws_responses": {},
   "scenarios": {
-    "default": { "label": "Normal Operation", "states": {} },
+    "default": { "label": "Normal Service", "states": {} },
     "attention": {
-      "label": "Warning State",
+      "label": "Major Delays",
       "states": {
-        "sensor.db_infoscreen_status": { "state": "Degraded", "attributes": { "friendly_name": "Status" } }
+        "sensor.db_infoscreen_munchen_hbf_station_punctuality": { "state": "54.0", "attributes": { "friendly_name": "München Hbf Punctuality", "unit_of_measurement": "%", "average_delay": 14.2 } },
+        "sensor.db_infoscreen_munchen_hbf_trip_watchdog": { "state": "Augsburg Hbf: +22 min", "attributes": { "friendly_name": "München Hbf Watchdog", "previous_delay": 22 } },
+        "binary_sensor.db_infoscreen_berlin_hbf_delay": { "state": "on", "attributes": { "friendly_name": "Berlin Hbf Delay Active" } }
+      }
+    },
+    "paused": {
+      "label": "Updates Paused",
+      "states": {
+        "binary_sensor.db_infoscreen_munchen_hbf_paused": { "state": "on", "attributes": { "friendly_name": "München Hbf Updates Paused" } }
       }
     }
   }

@@ -1,7 +1,7 @@
 # DB Infoscreen for Home Assistant 🚆
 
 <div align="center">
-  <img src="images/logo.png" alt="Logo" width="200px">
+  <img src="/ha-db_infoscreen/docs-assets/images/logo.png" alt="DB Infoscreen Logo" width="200">
 
   <p>
     <a href="https://www.home-assistant.io">

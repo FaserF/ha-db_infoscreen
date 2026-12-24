@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/FaserF/repo-template/main/website-template/schema/website.schema.json
+site:
+  title: "db-infoscreen"
+  description: "Live Deutsche Bahn departures, platform changes, delays, route stops, and station punctuality in Home Assistant powered by IRIS-TTS."
+  url: "https://faserf.github.io/ha-db_infoscreen/"
+  repo_url: "https://github.com/FaserF/ha-db_infoscreen"
+  branch: "main"
+  author: "Fabian Seitz (FaserF)"
+  sponsor_url: "https://github.com/sponsors/FaserF"
+  default_lang: "en"
+  logo: "docs/images/logo.png"
+  languages:
+    - code: "en"
+      label: "English"
+    - code: "de"
+      label: "Deutsch"
+  nav:
+    - label: "Overview"
+      short_label: "Home"
+      href: "/"
+      i18n_key: "nav.home"
+    - label: "Live Demo"
+      short_label: "Demo"
+      href: "/demo/"
+      i18n_key: "nav.demo"
+    - label: "Features"
+      href: "/#features"
+      i18n_key: "nav.features"
+    - label: "Docs"
+      href: "/docs/"
+      i18n_key: "nav.docs"
+  legal:
+    name: "Fabian Seitz"
+    hosting_provider: "github-pages"
+    uses_turnstile: false
+    uses_github_api: false
+
+theme:
+  brand_hue: 12
+  brand_chroma: 0.19
+  default_mode: "auto"
+  eco: "ha"
+
+hero:
+  status_pill: "Home Assistant · Platinum Quality Scale"
+  status_tone: "ok"
+  status_icon: "clock"
+  title: "Real-time rail departures for"
+  highlight: "Home Assistant."
+  subtitle: "Powered by IRIS-TTS platform display feeds — track ICE, RE, RB, and S-Bahn departures, delays, platform changes, cancellations, route stops, wagon order, and 24-hour station punctuality."
+  actions:
+    - label: "Launch Live Board"
+      href: "/demo/"
+      variant: "primary"
+      icon: "sparkles"
+      i18n_key: "hero.action.0"
+    - label: "Read Docs"
+      href: "/docs/"
+      variant: "ghost"
+      icon: "book"
+      i18n_key: "hero.action.1"
+    - label: "GitHub Repository"
+      href: "https://github.com/FaserF/ha-db_infoscreen"
+      variant: "ghost"
+      icon: "external-link"
+      external: true
+      i18n_key: "hero.action.2"
+
+bento:
+  heading: "Built for daily commuters & wallboards"
+  lead: "Accurate IRIS-TTS data with flexible filtering, alarms, calendars, and self-hosting support."
+  cards:
+    - eyebrow: "Live Board"
+      title: "ICE, Regional & S-Bahn Departures"
+      body: "Instant visibility into scheduled vs. actual departure times, platform changes, cancellations, intermediate stops, and wagon order."
+      icon: "clock"
+      col_span: 6
+      href: "/docs/entities/"
+      link_label: "Entities Reference"
+    - eyebrow: "Search & Filters"
+      title: "Autocomplete, Via AND/OR & Train Types"
+      body: "Official station autocomplete with DS100/EVA lookup, platform filters, destination rules, favorite trains, and deduplication."
+      icon: "search"
+      col_span: 6
+      href: "/docs/station-search/"
+      link_label: "Station Search"
+    - eyebrow: "Alarms"
+      title: "Leave-Now & Trip Watchdog"
+      body: "Calculates exact minutes until departure minus your walk time and watches upstream stations for early delay alerts."
+      icon: "bell"
+      col_span: 4
+      href: "/docs/automations/"
+      link_label: "Automation Examples"
+    - eyebrow: "Services"
+      title: "Offset, Pause & Connection Tracking"
+      body: "Dynamically override time offsets, pause polling, track tight transfers, or trigger manual refreshes from automations."
+      icon: "zap"
+      col_span: 4
+      href: "/docs/services/"
+      link_label: "Services Reference"
+    - eyebrow: "Self-Hosting"
+      title: "Use Public or Local DBF Backends"
+      body: "Works out of the box or points cleanly to your own db-fakedisplay container or Home Assistant Add-on."
+      icon: "server"
+      col_span: 4
+      href: "/docs/self-hosting/"
+      link_label: "Self-Hosting Guide"
+
+docs:
+  title: "db-infoscreen Documentation"
+  include_changelog: true
+  include_security: true
+  include_architecture: true
+
+demo:
+  enabled: true
+  label: "Live Demo"
+  mode: "custom-dir"
+  source_dir: "demo"
+  fixture_script: "scripts/build_demo.mjs"
+  fixture_file: "tests/fixtures/demo-data.json"
+  routes:
+    - "/demo/"
+  interactive_selectors:
+    - "#delay-toggle"
+    - "#theme-toggle"
+    - "#faserf-demo-reset-btn"
+
+i18n:
+  en:
+    nav:
+      home: "Overview"
+      demo: "Live Demo"
+      features: "Features"
+      docs: "Docs"
+    footer:
+      imprint: "Imprint (§ 5 DDG)"
+      privacy: "Privacy Policy (DSGVO)"
+  de:
+    nav:
+      home: "Übersicht"
+      demo: "Live-Demo"
+      features: "Funktionen"
+      docs: "Doku"
+    footer:
+      imprint: "Impressum (§ 5 DDG)"
+      privacy: "Datenschutz (DSGVO)"
+    hero:
+      status_pill: "Home Assistant · Platinum Quality Scale"
+      title: "Echtzeit-Abfahrten für"
+      highlight: "Home Assistant."
+      subtitle: "Basierend auf IRIS-TTS-Bahnsteigdaten — verfolge ICE, RE, RB und S-Bahn inkl. Verspätungen, Gleiswechseln, Ausfällen, Haltestellen, Wagenreihung und 24-Stunden-Pünktlichkeit."
+      action:
+        "0": "Live-Abfahrtsplan starten"
+        "1": "Dokumentation lesen"
+        "2": "GitHub-Repository"
+    bento:
+      heading: "Gemacht für Pendler & Wand-Dashboards"
+      lead: "Präzise IRIS-TTS-Daten mit flexiblen Filtern, Alarmen, Kalendern und Self-Hosting-Option."
+      "0":
+        eyebrow: "Live-Tafel"
+        title: "ICE-, Regional- & S-Bahn-Abfahrten"
+        body: "Sofortige Übersicht über Plan- und Ist-Zeiten, Gleiswechsel, Ausfälle, Zwischenhalte und Wagenreihung."
+        link_label: "Entitäten-Referenz"
+      "1":
+        eyebrow: "Suche & Filter"
+        title: "Autocomplete, Via-UND/ODER & Zugtypen"
+        body: "Offizielle Bahnhofssuche per Name, DS100 oder EVA-ID, Bahnsteigfilter, Favoriten und Duplikat-Bereinigung."
+        link_label: "Bahnhofssuche"
+      "2":
+        eyebrow: "Alarme"
+        title: "Losgeh-Alarm & Trip-Watchdog"
+        body: "Berechnet den optimalen Startzeitpunkt abzüglich Fußweg und warnt frühzeitig anhand vorheriger Halte."
+        link_label: "Automationsbeispiele"
+      "3":
+        eyebrow: "Dienste"
+        title: "Offset, Pause & Umstiegs-Überwachung"
+        body: "Zeit-Offsets dynamisch setzen, Abrufe pausieren, knappe Anschlüsse beobachten und manuell aktualisieren."
+        link_label: "Services-Referenz"
+      "4":
+        eyebrow: "Self-Hosting"
+        title: "Öffentliche oder eigene DBF-Instanz"
+        body: "Läuft sofort los oder nutzt deinen eigenen db-fakedisplay-Server bzw. das Home-Assistant-Add-on."
+        link_label: "Self-Hosting-Guide"

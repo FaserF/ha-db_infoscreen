@@ -45,3 +45,5 @@ __pycache__/
 AGENTS.md
 CLAUDE.md
 opencode.json
+demo/bundle/
+demo/demo-data.json
