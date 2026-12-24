@@ -10,7 +10,7 @@ const pingApi = (path, body) => fetch(`/api/demo/db/${path}`, { method: "POST", 
 
 function setTheme(next) {
   const theme = next === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.setAttribute("data-faserf-theme", theme);
   $("#theme-toggle").textContent = `Theme: ${theme === "dark" ? "Dark" : "Light"}`;
   try { localStorage.setItem("faserf-demo-theme", theme); } catch {}
 }
@@ -124,7 +124,7 @@ async function boot() {
   state.fixture = await (await fetch("./demo-data.json")).json();
   state.mock = window.FaserfHaMockRuntime.createBrowserMockHass(state.fixture);
   setTheme(localStorage.getItem("faserf-demo-theme") || "light");
-  $("#theme-toggle").onclick = () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  $("#theme-toggle").onclick = () => setTheme(document.documentElement.getAttribute("data-faserf-theme") === "dark" ? "light" : "dark");
   $("#delay-toggle").onclick = () => {
     state.delaySim = !state.delaySim;
     $("#delay-toggle").textContent = `Simulate Delays: ${state.delaySim ? "On" : "Off"}`;
