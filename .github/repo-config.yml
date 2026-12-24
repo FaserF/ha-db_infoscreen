@@ -1,3 +1,6 @@
+# FaserF Fleet Repository Configuration
+# Schema version: 1.3
+
 type: ha-integration
 keep_local_workflows:
 - backend-api-update.yml
@@ -52,3 +55,26 @@ readme:
   show_support: true
   show_agent_commands: true
   mode: auto
+preflight:
+  enabled: true
+  profile: ha-integration
+  autofix: true
+  checks:
+    ruff: true
+    mypy: true
+    markdownlint: true
+    line_limit: true
+    private_data: true
+    i18n: true
+    ux_compliance: true
+    yamllint: true
+  skip_ha_live_paths:
+  - '*.md'
+  - docs/**
+  - tests/**
+  - translations/**
+  - strings.json
+  - '*.lock'
+  - package-lock.json
+  - CHANGELOG.md
+  - AGENTS.md
