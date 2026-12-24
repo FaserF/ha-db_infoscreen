@@ -264,7 +264,7 @@ async def test_diagnostics_redaction(hass) -> None:
             CONF_SERVER_URL: "https://secret.example.org",
             "token": "abc123",
         },
-        options={"host": "10.0.0.5", "offset": "00:05"},
+        options={"host": "198.51.100.5", "offset": "00:05"},
     )
 
     diag = await async_get_config_entry_diagnostics(hass, entry)

@@ -68,7 +68,7 @@ def test_urls_match_service_variants() -> None:
         _urls_match_service("http://localhost:8092", "http://localhost:8093") is False
     )
     assert (
-        _urls_match_service("http://605cee21-dbf:8092", "http://192.168.1.5:8092")
+        _urls_match_service("http://605cee21-dbf:8092", "http://192.0.2.5:8092")
         is True
     )
     assert (

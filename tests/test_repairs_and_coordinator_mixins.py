@@ -327,9 +327,9 @@ async def test_coordinator_part3_helpers(hass) -> None:
 
     with patch(
         "custom_components.db_infoscreen.__init___part3.get_url",
-        return_value="http://192.168.1.50:8123",
+        return_value="http://192.0.2.50:8123",
     ):
-        assert "192.168.1.50" in (coord.web_url or "")
+        assert "192.0.2.50" in (coord.web_url or "")
 
     with patch(
         "custom_components.db_infoscreen.__init___part3.get_url",
