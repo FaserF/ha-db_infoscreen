@@ -11,7 +11,6 @@ from datetime import datetime, timedelta
 from typing import Any
 from urllib.parse import quote, urlencode
 
-import homeassistant.helpers.config_validation as cv
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import (
@@ -58,19 +57,12 @@ from .const import (
     DEFAULT_NEXT_DEPARTURES,
     DEFAULT_OFFSET,
     DEFAULT_UPDATE_INTERVAL,
-    DOMAIN,
     MIN_UPDATE_INTERVAL,
     SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
 
 _LOGGER = logging.getLogger(__name__)
-
-CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-
-# Key: URL, Value: (Timestamp, Data)
-RESPONSE_CACHE: dict[str, Any] = {}
-CACHE_TTL = timedelta(seconds=55)
 
 
 from .__init___part1 import _DBInfoScreenCoordinatorPart1Mixin  # noqa: E402

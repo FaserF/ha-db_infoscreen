@@ -10,23 +10,20 @@ from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
-import homeassistant.helpers.config_validation as cv
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import (
+    async_get_clientsession,  # noqa: F401
+)
 from homeassistant.util import dt as dt_util
 
-from . import repairs
-from .const import (
-    DOMAIN,
-)
+import custom_components.db_infoscreen as _pkg
+
+from . import RESPONSE_CACHE, repairs
 
 if TYPE_CHECKING:
     from homeassistant import config_entries
     from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
-CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-RESPONSE_CACHE: dict[str, Any] = {}
-CACHE_TTL = timedelta(seconds=55)
 
 
 class _DBInfoScreenCoordinatorPart1Mixin:
@@ -195,7 +192,7 @@ class _DBInfoScreenCoordinatorPart1Mixin:
             if data is None:
                 import aiohttp
 
-                session = async_get_clientsession(self.hass)
+                session = _pkg.async_get_clientsession(self.hass)
                 headers = {
                     "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
                 }
