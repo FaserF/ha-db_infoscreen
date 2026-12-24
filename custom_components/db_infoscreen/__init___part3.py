@@ -4,25 +4,20 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import timedelta
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
-import homeassistant.helpers.config_validation as cv
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import (
+    async_get_clientsession,  # noqa: F401
+)
 from homeassistant.helpers.network import get_url
 
-from .const import (
-    DOMAIN,
-)
+import custom_components.db_infoscreen as _pkg
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
-CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-RESPONSE_CACHE: dict[str, Any] = {}
-CACHE_TTL = timedelta(seconds=55)
 
 
 class _DBInfoScreenCoordinatorPart3Mixin:
@@ -60,7 +55,7 @@ class _DBInfoScreenCoordinatorPart3Mixin:
 
     async def async_fetch_server_version(self) -> None:
         """Fetch server version from the API."""
-        session = async_get_clientsession(self.hass)
+        session = _pkg.async_get_clientsession(self.hass)
         try:
             # Try the suggested workaround endpoint
             about_url = f"{self._base_url}/_about.json"
