@@ -28,9 +28,9 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Website, Live Demo & Documentation
+## 📖 Documentation & Guides
 
-> Explore the website & interactive documentation at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
 
 [📦 Installation](https://faserf.github.io/ha-db_infoscreen/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/automations/) · [📄 Data Sources](https://faserf.github.io/ha-db_infoscreen/data-sources/)
 <!-- readme:docs-end -->
@@ -44,7 +44,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn) (`v2026.11.3-
 - **Type:** `ha-integration`
 - **Repository:** `https://github.com/FaserF/ha-db_infoscreen`
 - **HA Domain:** `db_infoscreen` (`cloud_polling`)
-- **Detected CLI Flags:** 7 option(s)
+- **Detected CLI Flags:** 3 option(s)
 
 ## 📋 Prerequisites
 
