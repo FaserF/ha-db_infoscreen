@@ -121,7 +121,9 @@ def filter_and_enrich_departures(
             # Process route list
             for stop in route_raw:
                 if isinstance(stop, dict):
-                    stations_on_route.add(stop.get("name", "").lower())
+                    stop_name = stop.get("name")
+                    if stop_name:
+                        stations_on_route.add(str(stop_name).lower())
                 else:
                     stations_on_route.add(str(stop).lower())
 
@@ -130,7 +132,7 @@ def filter_and_enrich_departures(
                 stations_on_route.add(str(stop).lower())
 
             # Also include destination in the check
-            dest = departure.get("destination", "").lower()
+            dest = str(departure.get("destination") or "").lower()
             if dest:
                 stations_on_route.add(dest)
 
@@ -154,7 +156,8 @@ def filter_and_enrich_departures(
         train_classes = (
             departure.get("trainClasses")
             or departure.get("train_type")
-            or departure.get("type", [])
+            or departure.get("type")
+            or []
         )
 
         if isinstance(train_classes, str):
