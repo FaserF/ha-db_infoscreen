@@ -143,25 +143,74 @@ async def async_get_station_candidates(
                             )
 
         except Exception as e:  # noqa: BLE001
-            _LOGGER.debug("Lookup failed for %s: %s", url, e)
+            _LOGGER.debug("Lookup failed for %s: %s: %s", url, type(e).__name__, e)
 
     return []
 
 
+def _extract_links_and_options(
+    html_text: str,
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]]]:
+    """Parse <a> links and <option> tags using stdlib HTMLParser (zero dependencies)."""
+    from html.parser import HTMLParser
+
+    class _MultipleChoiceParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.links: list[tuple[str, str]] = []
+            self.input_options: list[tuple[str, str]] = []
+            self.all_options: list[tuple[str, str]] = []
+            self._cur_href: str | None = None
+            self._cur_select_name: str | None = None
+            self._cur_option_val: str | None = None
+            self._buf: list[str] = []
+
+        def handle_starttag(
+            self, tag: str, attrs: list[tuple[str, str | None]]
+        ) -> None:
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            t = tag.lower()
+            if t == "a":
+                self._cur_href = attr_map.get("href", "")
+                self._buf = []
+            elif t == "select":
+                self._cur_select_name = attr_map.get("name", "")
+            elif t == "option":
+                self._cur_option_val = attr_map.get("value", "")
+                self._buf = []
+
+        def handle_data(self, data: str) -> None:
+            if self._cur_href is not None or self._cur_option_val is not None:
+                self._buf.append(data)
+
+        def handle_endtag(self, tag: str) -> None:
+            t = tag.lower()
+            if t == "a" and self._cur_href is not None:
+                self.links.append((self._cur_href, "".join(self._buf).strip()))
+                self._cur_href = None
+                self._buf = []
+            elif t == "option" and self._cur_option_val is not None:
+                item = (self._cur_option_val, "".join(self._buf).strip())
+                self.all_options.append(item)
+                if self._cur_select_name == "input":
+                    self.input_options.append(item)
+                self._cur_option_val = None
+                self._buf = []
+            elif t == "select":
+                self._cur_select_name = None
+
+    parser = _MultipleChoiceParser()
+    parser.feed(html_text)
+    parser.close()
+    return parser.links, parser.input_options, parser.all_options
+
+
 def parse_dbf_multiple_choices(html_text: str) -> list[dict[str, str]]:
     """Parse the HTML of a 300 Multiple Choices page from DBF."""
-    from bs4 import BeautifulSoup
+    links, input_options, all_options = _extract_links_and_options(html_text)
+    candidates: list[dict[str, str]] = []
 
-    soup = BeautifulSoup(html_text, "html.parser")
-    candidates = []
-
-    for link in soup.find_all("a"):
-        href_raw = link.get("href", "")
-        if not isinstance(href_raw, str):
-            continue
-        href = href_raw
-        name = link.text.strip()
-
+    for href, name in links:
         # Skip internal or obvious non-station links
         if not name or any(
             x in href for x in ["_backend", "_v110", "mode=json", "finalrewind.org"]
@@ -187,22 +236,15 @@ def parse_dbf_multiple_choices(html_text: str) -> list[dict[str, str]]:
                 continue
 
     # Pattern 3: <select name="input"> with <option> tags (used on user's server)
-    for select in soup.find_all("select", attrs={"name": "input"}):
-        for option in select.find_all("option"):
-            # Cast to string to satisfy mypy (BeautifulSoup can return AttributeValueList or None)
-            val = option.get("value", "")
-            code = unquote(str(val))
-            name = option.text.strip()
-            if code and name:
-                candidates.append({"name": name, "code": code})
+    for val, name in input_options:
+        code = unquote(val)
+        if code and name:
+            candidates.append({"name": name, "code": code})
 
     # Fallback to any <select> if name="input" wasn't found but candidates are still empty
     if not candidates:
-        for option in soup.find_all("option"):
-            # Cast to string to satisfy mypy
-            val = option.get("value", "")
-            code = unquote(str(val))
-            name = option.text.strip()
+        for val, name in all_options:
+            code = unquote(val)
             if (
                 code
                 and name
@@ -211,8 +253,8 @@ def parse_dbf_multiple_choices(html_text: str) -> list[dict[str, str]]:
                 candidates.append({"name": name, "code": code})
 
     # Deduplicate by code
-    seen = set()
-    result = []
+    seen: set[str] = set()
+    result: list[dict[str, str]] = []
     for c in candidates:
         if c["code"] not in seen:
             result.append(c)

@@ -8,6 +8,10 @@
         "data": {
           "server_type": "Server-Typ",
           "server_url": "Server URL/IP (z.B. `http://your-server:8092` oder Home Assistant Add-on URL `http://127.0.0.1:8092`)"
+        },
+        "data_description": {
+          "server_type": "Wähle, ob eine selbst gehostete DBF-Instanz oder einer der öffentlichen Server genutzt werden soll.",
+          "server_url": "Basis-URL deines eigenen DBF-Servers (z. B. http://127.0.0.1:8092 für das lokale Add-on)."
         }
       },
       "station_search": {
@@ -16,6 +20,10 @@
         "data": {
           "station": "Stationsname",
           "data_source": "Datenquelle (Standard für Züge empfohlen)"
+        },
+        "data_description": {
+          "station": "Stationsname, EVA-ID oder vom Backend unterstützte Kennung der gewünschten Haltestelle.",
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl."
         }
       },
       "choose": {
@@ -24,6 +32,10 @@
         "data": {
           "station": "Station",
           "back": "← Zurück (Suche / Datenquelle ändern)"
+        },
+        "data_description": {
+          "station": "Stationsname, EVA-ID oder vom Backend unterstützte Kennung der gewünschten Haltestelle.",
+          "back": "Zurück zum vorherigen Schritt, um Suchbegriff oder Datenquelle anzupassen."
         }
       },
       "details": {
@@ -35,6 +47,13 @@
           "walk_time": "Gehzeit zur Station (Minuten)",
           "advanced": "Erweiterte Optionen anzeigen (Filter / Spezielle Handhabung)",
           "paused": "Pausiere periodische Updates (Datenabfrage stoppen)"
+        },
+        "data_description": {
+          "next_departures": "Maximale Anzahl kommender Abfahrten in den Sensor-Attributen.",
+          "update_interval": "Abrufintervall in Minuten, in dem neue Fahrplandaten vom Server geladen werden.",
+          "walk_time": "Gehzeit zum Bahnhof in Minuten; wird vom Sensor „Jetzt losgehen“ verwendet.",
+          "advanced": "Aktivieren, um bereits bei der Einrichtung Filter, Deduplizierung und Anzeigeoptionen anzupassen.",
+          "paused": "Pausiert regelmäßige API-Abrufe und behält die zuletzt geladenen Abfahrtsdaten bei."
         }
       },
       "advanced": {
@@ -62,6 +81,29 @@
           "exclude_cancelled": "Ausgefallene Züge entfernen",
           "favorite_trains": "Mehrere Favoriten-Züge (kommagetrennt e.g. 'ICE 1, RE 2')",
           "deduplicate_key": "Eigener Deduplizierungs-Key (z.B. ｛line｝ - Leer für Standard: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝)"
+        },
+        "data_description": {
+          "hidelowdelay": "Behandelt geringe Verspätungen unter 5 Minuten als pünktlich.",
+          "drop_late_trains": "Blendet Abfahrten aus, deren planmäßige Zeit bereits überschritten ist.",
+          "deduplicate_departures": "Filtert doppelte Einträge derselben physischen Fahrt innerhalb von 2 Minuten heraus.",
+          "detailed": "Lädt erweiterte Fahrtdetails wie Zwischenhalte, Hinweise und Wagenreihung (sofern verfügbar).",
+          "past_60_minutes": "Schließt auch Abfahrten der letzten 60 Minuten in die Abfrage ein.",
+          "keep_route": "Behält die vollständige Liste der Zwischenhalte in den Attributen bei.",
+          "keep_endstation": "Zeigt auch Fahrten an, die an dieser Station enden.",
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl.",
+          "offset": "Verschiebt das abgefragte Zeitfenster im Format HH:MM (z. B. 00:10).",
+          "admode": "Legt fest, ob Abfahrtszeiten, Ankunftszeiten oder die Standardansicht angezeigt werden.",
+          "platforms": "Zeigt nur Abfahrten von diesen Gleisen (kommagetrennt, Bereiche wie 5-7 möglich).",
+          "via_stations": "Zeigt nur Fahrten über diese Zwischenhalte (kommagetrennt).",
+          "via_stations_logic": "Mindestens ein Zwischenhalt muss passen (OR) oder alle angegebenen (AND).",
+          "direction": "Zeigt nur Fahrten mit diesem Endziel an.",
+          "excluded_directions": "Blendet Fahrten zu diesen Endzielen aus (kommagetrennt).",
+          "ignored_train_types": "Wähle Zugkategorien aus, die von dieser Tafel ausgeschlossen werden.",
+          "show_occupancy": "Zeigt Informationen zur Auslastung an, falls vom Backend geliefert.",
+          "max_size_bytes": "Obergrenze für die Attributgröße in Bytes, um die Home-Assistant-Grenzen einzuhalten.",
+          "exclude_cancelled": "Entfernt ausgefallene Fahrten aus der Sensorliste.",
+          "favorite_trains": "Kommagetrennte Zugnummern zum Hervorheben und für Kalenderfilter.",
+          "deduplicate_key": "Formatvorlage zur Duplikaterkennung. Leer lassen für den Standard-Schlüssel."
         }
       },
       "manual_config": {
@@ -74,6 +116,14 @@
           "platforms": "Nach Gleisen filtern",
           "via_stations": "Nach 'Über'-Stationen filtern",
           "via_stations_logic": "Filter-Logik"
+        },
+        "data_description": {
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl.",
+          "next_departures": "Maximale Anzahl kommender Abfahrten in den Sensor-Attributen.",
+          "update_interval": "Abrufintervall in Minuten, in dem neue Fahrplandaten vom Server geladen werden.",
+          "platforms": "Zeigt nur Abfahrten von diesen Gleisen (kommagetrennt, Bereiche wie 5-7 möglich).",
+          "via_stations": "Zeigt nur Fahrten über diese Zwischenhalte (kommagetrennt).",
+          "via_stations_logic": "Mindestens ein Zwischenhalt muss passen (OR) oder alle angegebenen (AND)."
         }
       },
       "hassio_confirm": {
@@ -92,6 +142,12 @@
           "server_type": "Server-Typ",
           "server_url": "Server URL/IP",
           "data_source": "Datenquelle"
+        },
+        "data_description": {
+          "station": "Stationsname, EVA-ID oder vom Backend unterstützte Kennung der gewünschten Haltestelle.",
+          "server_type": "Wähle, ob eine selbst gehostete DBF-Instanz oder einer der öffentlichen Server genutzt werden soll.",
+          "server_url": "Basis-URL deines eigenen DBF-Servers (z. B. http://127.0.0.1:8092 für das lokale Add-on).",
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl."
         }
       },
       "privacy": {
@@ -101,6 +157,11 @@
           "privacy_accepted": "Ich habe die Datenverarbeitung verstanden und akzeptiere sie",
           "sentinel_issues_opt_in": "Optional: Geschwärzte Fehler- & Diagnoseberichte über HA Sentinel teilen",
           "sentinel_analytics_opt_in": "Optional: Anonyme Nutzungszähler über HA Sentinel teilen"
+        },
+        "data_description": {
+          "privacy_accepted": "Erforderliche Bestätigung der Hinweise zur Verarbeitung von Stations- und API-Anfragen.",
+          "sentinel_issues_opt_in": "Optional: Sendet bereinigte Diagnose- und Fehlerberichte an HA Sentinel, sofern installiert.",
+          "sentinel_analytics_opt_in": "Optional: Teilt anonyme Nutzungszähler mit HA Sentinel, sofern installiert."
         }
       }
     },
@@ -153,6 +214,14 @@
           "via_stations": "Über-Stationen",
           "direction": "Richtung",
           "platforms": "Gleise"
+        },
+        "data_description": {
+          "station": "Stationsname, EVA-ID oder vom Backend unterstützte Kennung der gewünschten Haltestelle.",
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl.",
+          "next_departures": "Maximale Anzahl kommender Abfahrten in den Sensor-Attributen.",
+          "via_stations": "Zeigt nur Fahrten über diese Zwischenhalte (kommagetrennt).",
+          "direction": "Zeigt nur Fahrten mit diesem Endziel an.",
+          "platforms": "Zeigt nur Abfahrten von diesen Gleisen (kommagetrennt, Bereiche wie 5-7 möglich)."
         }
       },
       "init": {
@@ -188,6 +257,17 @@
           "calendar_event_duration": "Kalender-Event-Dauer (Minuten)",
           "calendar_only_favorites": "Kalender: Nur Favoriten-Züge anzeigen",
           "calendar_only_delayed": "Kalender: Nur verspätete Züge anzeigen"
+        },
+        "data_description": {
+          "next_departures": "Maximale Anzahl kommender Abfahrten in den Sensor-Attributen.",
+          "update_interval": "Abrufintervall in Minuten, in dem neue Fahrplandaten vom Server geladen werden.",
+          "cache_ttl": "Dauer in Sekunden, wie lange identische API-Antworten zwischengespeichert und wiederverwendet werden.",
+          "offset": "Verschiebt das abgefragte Zeitfenster im Format HH:MM (z. B. 00:10).",
+          "walk_time": "Gehzeit zum Bahnhof in Minuten; wird vom Sensor „Jetzt losgehen“ verwendet.",
+          "paused": "Pausiert regelmäßige API-Abrufe und behält die zuletzt geladenen Abfahrtsdaten bei.",
+          "calendar_event_duration": "Dauer in Minuten für jeden erzeugten Kalendertermin.",
+          "calendar_only_favorites": "Erzeugt Kalendertermine nur für Züge aus den Favoriten.",
+          "calendar_only_delayed": "Erzeugt Kalendertermine nur für aktuell verspätete Fahrten."
         }
       },
       "server_options": {
@@ -196,6 +276,10 @@
         "data": {
           "server_type": "Server-Typ",
           "server_url": "Server-URL"
+        },
+        "data_description": {
+          "server_type": "Wähle, ob eine selbst gehostete DBF-Instanz oder einer der öffentlichen Server genutzt werden soll.",
+          "server_url": "Basis-URL deines eigenen DBF-Servers (z. B. http://127.0.0.1:8092 für das lokale Add-on)."
         }
       },
       "filter_options": {
@@ -210,6 +294,16 @@
           "ignored_train_types": "Ignorierte Zugtypen",
           "exclude_cancelled": "Ausfälle ausblenden",
           "favorite_trains": "Mehrere Favoriten-Züge (kommagetrennt e.g. 'ICE 1, RE 2')"
+        },
+        "data_description": {
+          "platforms": "Zeigt nur Abfahrten von diesen Gleisen (kommagetrennt, Bereiche wie 5-7 möglich).",
+          "via_stations": "Zeigt nur Fahrten über diese Zwischenhalte (kommagetrennt).",
+          "via_stations_logic": "Mindestens ein Zwischenhalt muss passen (OR) oder alle angegebenen (AND).",
+          "direction": "Zeigt nur Fahrten mit diesem Endziel an.",
+          "excluded_directions": "Blendet Fahrten zu diesen Endzielen aus (kommagetrennt).",
+          "ignored_train_types": "Wähle Zugkategorien aus, die von dieser Tafel ausgeschlossen werden.",
+          "exclude_cancelled": "Entfernt ausgefallene Fahrten aus der Sensorliste.",
+          "favorite_trains": "Kommagetrennte Zugnummern zum Hervorheben und für Kalenderfilter."
         }
       },
       "display_options": {
@@ -222,6 +316,14 @@
           "admode": "Anzeige-Modus",
           "hidelowdelay": "Kleine Verspätungen ausblenden",
           "show_occupancy": "Auslastung anzeigen"
+        },
+        "data_description": {
+          "detailed": "Lädt erweiterte Fahrtdetails wie Zwischenhalte, Hinweise und Wagenreihung (sofern verfügbar).",
+          "enable_text_view": "Fügt das formatierte Attribut next_departures_text für Dashboards und Sprachassistenten hinzu.",
+          "text_view_template": "Python-Formatvorlage für jede Zeile in next_departures_text.",
+          "admode": "Legt fest, ob Abfahrtszeiten, Ankunftszeiten oder die Standardansicht angezeigt werden.",
+          "hidelowdelay": "Behandelt geringe Verspätungen unter 5 Minuten als pünktlich.",
+          "show_occupancy": "Zeigt Informationen zur Auslastung an, falls vom Backend geliefert."
         }
       },
       "advanced_options": {
@@ -236,6 +338,16 @@
           "data_source": "Datenquelle",
           "deduplicate_key": "Eigener Deduplizierungs-Key (z.B. ｛line｝ - Leer für Standard: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝)",
           "max_size_bytes": "Maximale JSON-Größe (Bytes)"
+        },
+        "data_description": {
+          "deduplicate_departures": "Filtert doppelte Einträge derselben physischen Fahrt innerhalb von 2 Minuten heraus.",
+          "keep_route": "Behält die vollständige Liste der Zwischenhalte in den Attributen bei.",
+          "keep_endstation": "Zeigt auch Fahrten an, die an dieser Station enden.",
+          "drop_late_trains": "Blendet Abfahrten aus, deren planmäßige Zeit bereits überschritten ist.",
+          "past_60_minutes": "Schließt auch Abfahrten der letzten 60 Minuten in die Abfrage ein.",
+          "data_source": "Fahrplan-Backend für die Abfrage. Für Züge der Deutschen Bahn ist IRIS-TTS meist die richtige Wahl.",
+          "deduplicate_key": "Formatvorlage zur Duplikaterkennung. Leer lassen für den Standard-Schlüssel.",
+          "max_size_bytes": "Obergrenze für die Attributgröße in Bytes, um die Home-Assistant-Grenzen einzuhalten."
         }
       }
     }

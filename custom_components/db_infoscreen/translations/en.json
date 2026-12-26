@@ -8,6 +8,10 @@
         "data": {
           "server_type": "Server Type",
           "server_url": "Server URL/IP (e.g. `http://your-server:8092` or Home Assistant Add-on URL `http://127.0.0.1:8092`)"
+        },
+        "data_description": {
+          "server_type": "Choose whether to connect to a self-hosted DBF instance or one of the public servers.",
+          "server_url": "Base URL of your custom DBF server (for example http://127.0.0.1:8092 when using the local add-on)."
         }
       },
       "station_search": {
@@ -16,6 +20,10 @@
         "data": {
           "station": "Station Name",
           "data_source": "Data Source (Standard used for trains)"
+        },
+        "data_description": {
+          "station": "Station name, EVA ID, or backend-specific station identifier to monitor.",
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider."
         }
       },
       "choose": {
@@ -24,6 +32,10 @@
         "data": {
           "station": "Station",
           "back": "← Back (Change Search / Data Source)"
+        },
+        "data_description": {
+          "station": "Station name, EVA ID, or backend-specific station identifier to monitor.",
+          "back": "Return to the previous step to adjust your search term or data source."
         }
       },
       "details": {
@@ -35,6 +47,13 @@
           "walk_time": "Walk Time to Station (minutes)",
           "advanced": "Show Advanced Options (Filter Settings / Special Handling)",
           "paused": "Pause periodic updates (Stop data fetching)"
+        },
+        "data_description": {
+          "next_departures": "Maximum number of upcoming departures exposed in the sensor attributes.",
+          "update_interval": "How often the integration fetches fresh timetable data from the API server (in minutes).",
+          "walk_time": "Minutes needed to walk to the station; used by the Leave Now alarm sensor.",
+          "advanced": "Enable to configure filters, deduplication, and additional display options during setup.",
+          "paused": "Temporarily stop periodic API requests while keeping the last known departure data."
         }
       },
       "advanced": {
@@ -62,6 +81,29 @@
           "exclude_cancelled": "Remove Cancelled Trains",
           "favorite_trains": "Multiple Favorite Trains (comma separated e.g. 'ICE 1, RE 2')",
           "deduplicate_key": "Custom Deduplication Key (e.g. ｛line｝ - Leave empty for default: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝)"
+        },
+        "data_description": {
+          "hidelowdelay": "Treat minor delays under 5 minutes as on time to reduce visual noise.",
+          "drop_late_trains": "Exclude departures whose scheduled time has already passed.",
+          "deduplicate_departures": "Remove duplicate entries representing the same physical trip within a 2-minute window.",
+          "detailed": "Include extended trip details such as route stops, notices, and wagon order when provided by the API.",
+          "past_60_minutes": "Also include departures from the previous 60 minutes in the API query.",
+          "keep_route": "Preserve the full list of intermediate stops in departure attributes.",
+          "keep_endstation": "Include trips that terminate at this station instead of filtering them out.",
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider.",
+          "offset": "Shift the queried departure window forward using HH:MM format (for example 00:10).",
+          "admode": "Select whether to display departure times, arrival times, or the server's preferred mode.",
+          "platforms": "Only include departures from these platforms (comma-separated, ranges like 5-7 allowed).",
+          "via_stations": "Only include trips that stop at these intermediate stations (comma-separated).",
+          "via_stations_logic": "Match any listed via station (OR) or require every listed via station (AND).",
+          "direction": "Only include departures heading to this final destination.",
+          "excluded_directions": "Hide departures heading to these final destinations (comma-separated).",
+          "ignored_train_types": "Select train categories to exclude from this departure board.",
+          "show_occupancy": "Expose seat occupancy estimates when supplied by the backend.",
+          "max_size_bytes": "Upper limit for serialized departure attributes to stay within Home Assistant recorder limits.",
+          "exclude_cancelled": "Omit cancelled departures from the sensor list.",
+          "favorite_trains": "Comma-separated train numbers to highlight and prioritize in alerts and calendar options.",
+          "deduplicate_key": "Format template used to detect duplicate departures. Leave blank for the default journey key."
         }
       },
       "manual_config": {
@@ -74,6 +116,14 @@
           "platforms": "Filter by Platforms",
           "via_stations": "Filter by Via Stations",
           "via_stations_logic": "Via Station Search Logic"
+        },
+        "data_description": {
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider.",
+          "next_departures": "Maximum number of upcoming departures exposed in the sensor attributes.",
+          "update_interval": "How often the integration fetches fresh timetable data from the API server (in minutes).",
+          "platforms": "Only include departures from these platforms (comma-separated, ranges like 5-7 allowed).",
+          "via_stations": "Only include trips that stop at these intermediate stations (comma-separated).",
+          "via_stations_logic": "Match any listed via station (OR) or require every listed via station (AND)."
         }
       },
       "hassio_confirm": {
@@ -92,6 +142,12 @@
           "server_type": "Server Type",
           "server_url": "Server URL/IP",
           "data_source": "Data Source"
+        },
+        "data_description": {
+          "station": "Station name, EVA ID, or backend-specific station identifier to monitor.",
+          "server_type": "Choose whether to connect to a self-hosted DBF instance or one of the public servers.",
+          "server_url": "Base URL of your custom DBF server (for example http://127.0.0.1:8092 when using the local add-on).",
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider."
         }
       },
       "privacy": {
@@ -101,6 +157,11 @@
           "privacy_accepted": "I understand and accept this data processing",
           "sentinel_issues_opt_in": "Optional: Share redacted error & diagnostic reports via HA Sentinel",
           "sentinel_analytics_opt_in": "Optional: Share anonymous usage counters via HA Sentinel"
+        },
+        "data_description": {
+          "privacy_accepted": "Required confirmation that you reviewed how station queries and API requests are handled.",
+          "sentinel_issues_opt_in": "Optionally send redacted diagnostics and error reports to HA Sentinel if installed.",
+          "sentinel_analytics_opt_in": "Optionally share anonymous usage counts with HA Sentinel if installed."
         }
       }
     },
@@ -153,6 +214,14 @@
           "via_stations": "Via Stations (comma separated)",
           "direction": "Direction",
           "platforms": "Platforms (comma separated)"
+        },
+        "data_description": {
+          "station": "Station name, EVA ID, or backend-specific station identifier to monitor.",
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider.",
+          "next_departures": "Maximum number of upcoming departures exposed in the sensor attributes.",
+          "via_stations": "Only include trips that stop at these intermediate stations (comma-separated).",
+          "direction": "Only include departures heading to this final destination.",
+          "platforms": "Only include departures from these platforms (comma-separated, ranges like 5-7 allowed)."
         }
       },
       "init": {
@@ -188,6 +257,17 @@
           "calendar_event_duration": "Calendar Event Duration (minutes)",
           "calendar_only_favorites": "Calendar: Only include favorite trains",
           "calendar_only_delayed": "Calendar: Only include delayed trains"
+        },
+        "data_description": {
+          "next_departures": "Maximum number of upcoming departures exposed in the sensor attributes.",
+          "update_interval": "How often the integration fetches fresh timetable data from the API server (in minutes).",
+          "cache_ttl": "How long identical API responses are reused across entries before refetching (in seconds).",
+          "offset": "Shift the queried departure window forward using HH:MM format (for example 00:10).",
+          "walk_time": "Minutes needed to walk to the station; used by the Leave Now alarm sensor.",
+          "paused": "Temporarily stop periodic API requests while keeping the last known departure data.",
+          "calendar_event_duration": "Duration in minutes assigned to each generated calendar departure event.",
+          "calendar_only_favorites": "Limit calendar events to trains listed in Favorite Trains.",
+          "calendar_only_delayed": "Limit calendar events to departures that are currently delayed."
         }
       },
       "server_options": {
@@ -196,6 +276,10 @@
         "data": {
           "server_type": "Server Type",
           "server_url": "Server URL"
+        },
+        "data_description": {
+          "server_type": "Choose whether to connect to a self-hosted DBF instance or one of the public servers.",
+          "server_url": "Base URL of your custom DBF server (for example http://127.0.0.1:8092 when using the local add-on)."
         }
       },
       "filter_options": {
@@ -210,6 +294,16 @@
           "ignored_train_types": "Ignored Train Types",
           "exclude_cancelled": "Exclude Cancelled Trains",
           "favorite_trains": "Multiple Favorite Trains (comma separated e.g. 'ICE 1, RE 2')"
+        },
+        "data_description": {
+          "platforms": "Only include departures from these platforms (comma-separated, ranges like 5-7 allowed).",
+          "via_stations": "Only include trips that stop at these intermediate stations (comma-separated).",
+          "via_stations_logic": "Match any listed via station (OR) or require every listed via station (AND).",
+          "direction": "Only include departures heading to this final destination.",
+          "excluded_directions": "Hide departures heading to these final destinations (comma-separated).",
+          "ignored_train_types": "Select train categories to exclude from this departure board.",
+          "exclude_cancelled": "Omit cancelled departures from the sensor list.",
+          "favorite_trains": "Comma-separated train numbers to highlight and prioritize in alerts and calendar options."
         }
       },
       "display_options": {
@@ -222,6 +316,14 @@
           "admode": "Display Mode",
           "hidelowdelay": "Hide Low Delay",
           "show_occupancy": "Show Occupancy Information"
+        },
+        "data_description": {
+          "detailed": "Include extended trip details such as route stops, notices, and wagon order when provided by the API.",
+          "enable_text_view": "Add a formatted next_departures_text attribute for dashboards and voice assistants.",
+          "text_view_template": "Python format template for each line in next_departures_text.",
+          "admode": "Select whether to display departure times, arrival times, or the server's preferred mode.",
+          "hidelowdelay": "Treat minor delays under 5 minutes as on time to reduce visual noise.",
+          "show_occupancy": "Expose seat occupancy estimates when supplied by the backend."
         }
       },
       "advanced_options": {
@@ -236,6 +338,16 @@
           "data_source": "Data Source",
           "deduplicate_key": "Custom Deduplication Key (e.g. ｛line｝ - Leave empty for default: ｛journeyID｝｛journeyId｝｛id｝｛key｝｛trainNumber｝)",
           "max_size_bytes": "Maximum JSON Size (Bytes)"
+        },
+        "data_description": {
+          "deduplicate_departures": "Remove duplicate entries representing the same physical trip within a 2-minute window.",
+          "keep_route": "Preserve the full list of intermediate stops in departure attributes.",
+          "keep_endstation": "Include trips that terminate at this station instead of filtering them out.",
+          "drop_late_trains": "Exclude departures whose scheduled time has already passed.",
+          "past_60_minutes": "Also include departures from the previous 60 minutes in the API query.",
+          "data_source": "Timetable backend to query. Use IRIS-TTS for Deutsche Bahn trains or select a regional transit provider.",
+          "deduplicate_key": "Format template used to detect duplicate departures. Leave blank for the default journey key.",
+          "max_size_bytes": "Upper limit for serialized departure attributes to stay within Home Assistant recorder limits."
         }
       }
     }
