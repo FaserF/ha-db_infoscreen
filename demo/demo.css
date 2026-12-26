@@ -19,7 +19,7 @@
   --radius: 14px;
   color-scheme: light;
 }
-[data-faserf-theme="dark"], [data-faserf-theme="dark"] {
+[data-faserf-theme="dark"] {
   --bg: #09090b;
   --surface: #111113;
   --surface-2: #18181b;
@@ -39,7 +39,7 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-faserf-theme="light"]):not([data-faserf-theme="light"]) {
+  :root:not([data-faserf-theme="light"]) {
     --bg: #09090b;
     --surface: #111113;
     --surface-2: #18181b;
@@ -73,6 +73,10 @@ html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); f
 .tab-btn, .btn { appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 14px; font: 600 0.82rem/1.2 system-ui, sans-serif; cursor: pointer; min-height: 36px; transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
 .tab-btn:hover, .btn:hover { background: var(--surface-2); border-color: var(--border-hover); }
 .tab-btn[aria-selected="true"], .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+.tab-btn:focus-visible, .btn:focus-visible, input[type="search"]:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .tab-btn, .btn { transition: none; }
+}
 .btn.sm { padding: 4px 10px; min-height: 30px; font-size: 0.76rem; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; min-width: 0; }

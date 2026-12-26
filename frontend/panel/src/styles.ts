@@ -119,6 +119,18 @@ export const dbPanelStyles = css`
     font-family: inherit;
   }
 
+  .db-select:focus-visible,
+  .db-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .db-btn {
+      transition: none;
+    }
+  }
+
   .db-input-offset {
     width: 78px;
     font-family: var(--mono, monospace);

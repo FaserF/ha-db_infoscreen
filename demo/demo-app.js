@@ -6,6 +6,7 @@ const STATIONS = [
 
 const state = { fixture: null, mock: null, stationIdx: 0, query: "", kind: "all", delaySim: false, paused: false, offsetMin: 0, expanded: -1, panelMounted: false };
 const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pingApi = (path, body) => fetch(`/api/demo/db/${path}`, { method: "POST", body: JSON.stringify(body || {}) }).catch(() => {});
 
 function resolveTheme() {
@@ -18,7 +19,6 @@ function resolveTheme() {
 
 function setTheme(next, persist = true) {
   const theme = next === "dark" ? "dark" : "light";
-  document.documentElement.setAttribute("data-faserf-theme", theme);
   document.documentElement.setAttribute("data-faserf-theme", theme);
   $("#theme-toggle").textContent = `Theme: ${theme === "dark" ? "Dark" : "Light"}`;
   if (persist) {
@@ -65,42 +65,42 @@ function renderBoard() {
 
   $("#tab-board").innerHTML = `
     <div class="kpis">
-      <div class="kpi"><div class="kpi-lbl">Active Hub</div><div class="kpi-val">${st.name}</div><div class="kpi-sub">EVA ${st.eva}</div></div>
-      <div class="kpi"><div class="kpi-lbl">Punctuality (24h)</div><div class="kpi-val">${punctVal}%</div><div class="kpi-sub">${punct.attributes.total_trains} tracked trains</div></div>
-      <div class="kpi"><div class="kpi-lbl">Active Delays</div><div class="kpi-val">${delayedCount}</div><div class="kpi-sub">${state.delaySim ? "Delay simulation active" : "Live baseline"}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Active Hub</div><div class="kpi-val">${esc(st.name)}</div><div class="kpi-sub">EVA ${esc(st.eva)}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Punctuality (24h)</div><div class="kpi-val">${esc(punctVal)}%</div><div class="kpi-sub">${esc(punct.attributes.total_trains)} tracked trains</div></div>
+      <div class="kpi"><div class="kpi-lbl">Active Delays</div><div class="kpi-val">${esc(delayedCount)}</div><div class="kpi-sub">${state.delaySim ? "Delay simulation active" : "Live baseline"}</div></div>
       <div class="kpi"><div class="kpi-lbl">Feed Status</div><div class="kpi-val">${state.paused ? "Paused" : "Live"}</div><div class="kpi-sub">Offset +${String(state.offsetMin).padStart(2, "0")} min</div></div>
     </div>
     <div class="card">
       <div class="row" style="margin-bottom:14px">
         <select id="station-select" aria-label="Select station">
-          ${STATIONS.map((s, i) => `<option value="${i}" ${i === state.stationIdx ? "selected" : ""}>${s.name} (${s.eva})</option>`).join("")}
+          ${STATIONS.map((s, i) => `<option value="${i}" ${i === state.stationIdx ? "selected" : ""}>${esc(s.name)} (${esc(s.eva)})</option>`).join("")}
         </select>
-        <input id="dep-search" type="search" placeholder="Search line, destination, stop..." value="${state.query}" aria-label="Search departures" />
+        <input id="dep-search" type="search" placeholder="Search line, destination, stop..." value="${esc(state.query)}" aria-label="Search departures" />
         <select id="kind-filter" aria-label="Filter train type">
           <option value="all" ${state.kind === "all" ? "selected" : ""}>All Types</option>
           <option value="ice" ${state.kind === "ice" ? "selected" : ""}>ICE Only</option>
           <option value="reg" ${state.kind === "reg" ? "selected" : ""}>RE / RB</option>
           <option value="s" ${state.kind === "s" ? "selected" : ""}>S-Bahn</option>
         </select>
-        <label class="muted row" style="gap:6px">Offset <input id="offset-range" type="range" min="0" max="30" step="5" value="${state.offsetMin}" aria-label="Departure offset minutes" /></label>
+        <label class="muted row" style="gap:6px">Offset <input id="offset-range" type="range" min="0" max="30" step="5" value="${esc(state.offsetMin)}" aria-label="Departure offset minutes" /></label>
         <button id="pause-btn" class="btn sm" type="button">${state.paused ? "Resume Feed" : "Pause Updates"}</button>
       </div>
       <div class="board">
         ${deps.length ? deps.map((d, idx) => {
           const platDiff = d.actualPlat !== d.scheduledPlatform;
-          const badge = d.isCancelled ? `<span class="pill err">Cancelled</span>` : d.delay >= 5 ? `<span class="pill err">+${d.delay} min</span>` : d.delay > 0 ? `<span class="pill warn">+${d.delay} min</span>` : `<span class="pill ok">On time</span>`;
+          const badge = d.isCancelled ? `<span class="pill err">Cancelled</span>` : d.delay >= 5 ? `<span class="pill err">+${esc(d.delay)} min</span>` : d.delay > 0 ? `<span class="pill warn">+${esc(d.delay)} min</span>` : `<span class="pill ok">On time</span>`;
           return `<article class="dep">
             <div class="dep-main">
-              <div class="dep-time ${d.isCancelled ? "strike" : ""}">${d.depTime}</div>
-              <div><span class="line-badge ${lineClass(d.line)}">${d.line}</span></div>
-              <div class="dep-dest ${d.isCancelled ? "strike" : ""}">${d.destination}</div>
-              <div><strong>Pl. ${d.actualPlat}</strong>${platDiff ? ` <span class="pill warn">was ${d.scheduledPlatform}</span>` : ""}</div>
+              <div class="dep-time ${d.isCancelled ? "strike" : ""}">${esc(d.depTime)}</div>
+              <div><span class="line-badge ${lineClass(d.line)}">${esc(d.line)}</span></div>
+              <div class="dep-dest ${d.isCancelled ? "strike" : ""}">${esc(d.destination)}</div>
+              <div><strong>Pl. ${esc(d.actualPlat)}</strong>${platDiff ? ` <span class="pill warn">was ${esc(d.scheduledPlatform)}</span>` : ""}</div>
               <div class="row">${badge}<button class="btn sm route-btn" data-idx="${idx}" type="button">${state.expanded === idx ? "Hide Route" : "Route"}</button></div>
             </div>
             ${state.expanded === idx ? `<div class="dep-route">
-              <strong>Stops:</strong> ${(d.route || []).join(" → ")}
-              ${d.wagon_order_html ? `<br /><strong>Wagon order:</strong> ${d.wagon_order_html}` : ""}
-              ${(d.messages || []).length ? `<br /><strong>Notice:</strong> ${d.messages.join(" · ")}` : ""}
+              <strong>Stops:</strong> ${(d.route || []).map(esc).join(" → ")}
+              ${d.wagon_order_html ? `<br /><strong>Wagon order:</strong> ${esc(d.wagon_order_html)}` : ""}
+              ${(d.messages || []).length ? `<br /><strong>Notice:</strong> ${d.messages.map(esc).join(" · ")}` : ""}
             </div>` : ""}
           </article>`;
         }).join("") : `<div class="muted" style="padding:14px">No departures match your filter.</div>`}

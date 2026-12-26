@@ -103,6 +103,7 @@ class DBInfoscreenCard extends LitElement {
       .board-table { width: 100%; border-collapse: collapse; position: relative; z-index: 1; }
       .row { border-bottom: 1px solid var(--db-border); cursor: pointer; transition: background 150ms ease; }
       .row:hover { background: var(--surface-2, var(--secondary-background-color)); }
+      .row:focus-visible { outline: 2px solid var(--db-accent); outline-offset: -2px; }
       .row.ghost { opacity: 0.45; }
       .cell { padding: 12px 16px; vertical-align: middle; }
       .cell-center { text-align: center; }
@@ -119,6 +120,11 @@ class DBInfoscreenCard extends LitElement {
       .context-actions { display: flex; flex-wrap: wrap; gap: 8px; }
       .action-btn { background: var(--db-bg); border: 1px solid var(--db-border); color: var(--db-fg); padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px; }
       .action-btn:hover { border-color: var(--db-accent); color: var(--db-accent); }
+      .action-btn:focus-visible { outline: 2px solid var(--db-accent); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        .particle { animation: none; display: none; }
+        .row { transition: none; }
+      }
       .footer { padding: 10px 20px; font-size: 0.68rem; color: var(--db-muted); display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
       .empty-card { padding: 20px; color: var(--db-muted); font-size: 0.9rem; }
       .editor-wrap { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
@@ -182,7 +188,7 @@ class DBInfoscreenCard extends LitElement {
         : "Direct";
 
     return html`
-      <tr class="row ${isGhost ? "ghost" : ""}" @click="${() => this._toggle(tripId)}">
+      <tr class="row ${isGhost ? "ghost" : ""}" tabindex="0" role="button" aria-expanded="${expanded}" @click="${() => this._toggle(tripId)}" @keydown="${(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this._toggle(tripId); } }}">
         <td class="cell">
           <div class="dep-main">
             <span class="line-badge ${trainLabel.toLowerCase().includes("ice") ? "line-ice" : ""}">${trainLabel}</span>
@@ -210,18 +216,18 @@ class DBInfoscreenCard extends LitElement {
           <div class="details-area">
             <div class="insight-label">${this._localize("insight_title")}</div>
             <div class="context-actions">
-              <button class="action-btn" @click="${() => this._runAction("exit_sync")}">
+              <button type="button" class="action-btn" @click="${() => this._runAction("exit_sync")}">
                 <ha-icon icon="mdi:sync"></ha-icon> ${this._localize("action_sync")}
               </button>
               ${isLate
-                ? html`<button class="action-btn" @click="${() => this._runAction("coffee")}">
+                ? html`<button type="button" class="action-btn" @click="${() => this._runAction("coffee")}">
                     <ha-icon icon="mdi:coffee"></ha-icon> ${this._localize("action_coffee")}
                   </button>`
                 : ""}
-              <button class="action-btn" @click="${() => this._announce(dep)}">
+              <button type="button" class="action-btn" @click="${() => this._announce(dep)}">
                 <ha-icon icon="mdi:bullhorn"></ha-icon> ${this._localize("action_announce")}
               </button>
-              <button class="action-btn" @click="${() => this._share(dep)}">
+              <button type="button" class="action-btn" @click="${() => this._share(dep)}">
                 <ha-icon icon="mdi:share-variant"></ha-icon> ${this._localize("action_share")}
               </button>
             </div>
