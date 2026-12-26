@@ -9,9 +9,14 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: backend-api-update-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-and-comment:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout code
         uses: actions/checkout@v7.0.1

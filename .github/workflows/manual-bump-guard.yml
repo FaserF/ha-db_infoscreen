@@ -19,6 +19,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: manual-bump-guard-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   guard:
     uses: FaserF/repo-template/.github/workflows/reusable-manual-bump-guard.yml@v8

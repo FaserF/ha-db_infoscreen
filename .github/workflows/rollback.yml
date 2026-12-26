@@ -8,10 +8,15 @@ on:
         required: true
         type: string
 
+concurrency:
+  group: rollback-${{ inputs.version }}
+  cancel-in-progress: false
+
 jobs:
   rollback:
     name: Rollback Release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       packages: write

@@ -5,9 +5,14 @@ on:
     - cron: '0 0 1 * *' # Monthly on the 1st
   workflow_dispatch: # Allow manual trigger
 
+concurrency:
+  group: update-backends
+  cancel-in-progress: true
+
 jobs:
   update-backends:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
 
