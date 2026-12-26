@@ -279,7 +279,11 @@ class DBInfoScreenCalendar(DBInfoScreenBaseEntity, CalendarEntity):
                     )
                 )
             except Exception as e:  # noqa: BLE001
-                _LOGGER.debug("Error parsing departure for calendar: %s", e)
+                _LOGGER.debug(
+                    "Error parsing departure for calendar: %s: %s",
+                    type(e).__name__,
+                    e,
+                )
                 continue
 
         entries.sort(key=lambda e: e.start)

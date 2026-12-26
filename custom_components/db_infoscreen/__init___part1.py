@@ -105,8 +105,13 @@ class _DBInfoScreenCoordinatorPart1Mixin:
                         notify = True
                         message += f"Delay is now {delay_int} min. "
                         watch_config["last_notified_delay"] = delay_int
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as err:
+                _LOGGER.debug(
+                    "Ignoring invalid delay/threshold for watch %s: %s: %s",
+                    train_id_to_watch,
+                    type(err).__name__,
+                    err,
+                )
 
             # 2. Check Platform
             if (
@@ -154,8 +159,9 @@ class _DBInfoScreenCoordinatorPart1Mixin:
                     )
                 except Exception as e:  # noqa: BLE001
                     _LOGGER.error(
-                        "Failed to send notification for trip %s: %s",
+                        "Failed to send notification for trip %s: %s: %s",
                         train_id_to_watch,
+                        type(e).__name__,
                         e,
                     )
 
@@ -224,7 +230,12 @@ class _DBInfoScreenCoordinatorPart1Mixin:
                 if dep.get("train") == train_id or dep.get("trip_id") == train_id:
                     return dep
         except Exception as e:  # noqa: BLE001
-            _LOGGER.debug("Failed to fetch cascaded data for %s: %s", station, e)
+            _LOGGER.debug(
+                "Failed to fetch cascaded data for %s: %s: %s",
+                station,
+                type(e).__name__,
+                e,
+            )
         return None
 
     def _update_history(self, departures: Any) -> None:

@@ -87,8 +87,13 @@ def parse_datetime_flexible(value: Any, now: datetime) -> datetime | None:
         if isinstance(value, str) and ":" in value:
             return _parse_hhmm(value, now)
 
-    except (ValueError, TypeError):
-        pass
+    except (ValueError, TypeError) as err:
+        _LOGGER.debug(
+            "Failed to parse datetime value %r: %s: %s",
+            value,
+            type(err).__name__,
+            err,
+        )
 
     return None
 
@@ -153,8 +158,9 @@ async def async_get_autocomplete_path(hass: HomeAssistant, base_url: str) -> str
                         return path
     except Exception as e:  # noqa: BLE001
         _LOGGER.warning(
-            "Failed to dynamically discover autocomplete path for %s, using fallback: %s",
+            "Failed to dynamically discover autocomplete path for %s, using fallback: %s: %s",
             base_url,
+            type(e).__name__,
             e,
         )
 
@@ -201,7 +207,12 @@ async def async_verify_server(hass: HomeAssistant, base_url: str) -> bool:
         _LOGGER.warning("Server verification timed out for %s (12s limit)", base_url)
         return False
     except Exception as e:  # noqa: BLE001
-        _LOGGER.warning("Server verification failed for %s: %s", base_url, e)
+        _LOGGER.warning(
+            "Server verification failed for %s: %s: %s",
+            base_url,
+            type(e).__name__,
+            e,
+        )
         return False
 
 
@@ -302,7 +313,12 @@ async def async_get_stations(hass: HomeAssistant, base_url: str) -> list[str]:
                         return hass.data[data_key]
                     return []
     except Exception as e:  # noqa: BLE001
-        _LOGGER.error("Error downloading station list from %s: %s", base_url, e)
+        _LOGGER.error(
+            "Error downloading station list from %s: %s: %s",
+            base_url,
+            type(e).__name__,
+            e,
+        )
         if data_key in hass.data:
             return hass.data[data_key]
         return []

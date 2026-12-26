@@ -49,7 +49,11 @@ class _DBInfoScreenCoordinatorPart3Mixin:
                                 "localhost", local_ip
                             )
                 except Exception as e:  # noqa: BLE001
-                    _LOGGER.debug("Could not resolve local IP for web_url: %s", e)
+                    _LOGGER.debug(
+                        "Could not resolve local IP for web_url: %s: %s",
+                        type(e).__name__,
+                        e,
+                    )
             return url
         return None
 
@@ -84,7 +88,10 @@ class _DBInfoScreenCoordinatorPart3Mixin:
                             self.server_version = f"API v{av}"
         except Exception as e:  # noqa: BLE001
             _LOGGER.debug(
-                "Could not fetch server version from %s: %s", self._base_url, e
+                "Could not fetch server version from %s: %s: %s",
+                self._base_url,
+                type(e).__name__,
+                e,
             )
 
     def convert_offset_to_seconds(self, offset: str) -> int:

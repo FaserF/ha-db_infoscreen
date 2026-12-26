@@ -307,7 +307,11 @@ def filter_and_enrich_departures(
                 current_size += item_size + overhead
 
             except (TypeError, ValueError) as e:
-                _LOGGER.error("Failed to serialize departure for size check: %s", e)
+                _LOGGER.error(
+                    "Failed to serialize departure for size check: %s: %s",
+                    type(e).__name__,
+                    e,
+                )
                 continue
     _LOGGER.debug(
         "Number of departures added to the filtered list: %d",

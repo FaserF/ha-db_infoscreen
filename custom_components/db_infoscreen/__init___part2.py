@@ -11,9 +11,16 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.helpers.aiohttp_client import (
     async_get_clientsession,  # noqa: F401
 )
-from homeassistant.helpers.update_coordinator import (
-    UpdateFailed,
-)
+
+try:
+    from homeassistant.helpers.update_coordinator import (
+        UpdateFailed,
+        UpdateFailedUnreachable,
+    )
+except ImportError:  # Home Assistant < 2026.12
+    from homeassistant.helpers.update_coordinator import UpdateFailed
+
+    UpdateFailedUnreachable = UpdateFailed  # type: ignore[misc,assignment]
 from homeassistant.util import dt as dt_util
 
 import custom_components.db_infoscreen as _pkg
@@ -34,6 +41,47 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
+_GATEWAY_STATUS_CODES = (500, 502, 503, 504)
+
+
+def format_exception_detail(err: BaseException) -> str:
+    """Return a non-empty, diagnostic string for any exception."""
+    err_type = type(err).__name__
+    try:
+        msg = str(err).strip()
+    except (AttributeError, TypeError, ValueError):
+        status = getattr(err, "status", None)
+        reason = getattr(err, "message", None)
+        parts = [
+            p
+            for p in (str(status) if status is not None else "", str(reason or ""))
+            if p
+        ]
+        msg = ", ".join(parts)
+    return f"{err_type}: {msg}" if msg else err_type
+
+
+def _is_unreachable_error(err: BaseException) -> bool:
+    """Return True when the error indicates a network/timeout/reachability issue."""
+    if isinstance(err, (TimeoutError, OSError)):
+        return True
+    mod = type(err).__module__
+    name = type(err).__name__
+    return mod.startswith("aiohttp") and name in (
+        "ClientConnectorError",
+        "ClientConnectionError",
+        "ClientOSError",
+        "ServerDisconnectedError",
+        "ServerTimeoutError",
+        "ClientConnectorDNSError",
+    )
+
+
+def _format_update_failure(url: str, err: BaseException) -> UpdateFailed:
+    """Classify an error into UpdateFailedUnreachable or UpdateFailed."""
+    detail = format_exception_detail(err)
+    exc_cls = UpdateFailedUnreachable if _is_unreachable_error(err) else UpdateFailed
+    return exc_cls(f"Error fetching {url}: {detail}")
 
 
 class _DBInfoScreenCoordinatorPart2Mixin:
@@ -210,8 +258,10 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                         self._last_api_fetch = now.timestamp()
                         break  # Success, exit retry loop
                 except aiohttp.ClientResponseError as err:
+                    err_detail = format_exception_detail(err)
                     if err.status == 429:
                         self._last_api_fetch = now.timestamp()
+                        self._last_error_message = err_detail
                         _LOGGER.warning(
                             "Rate limit hit for %s (429 Too Many Requests). Skipping retries.",
                             self.fetch_url,
@@ -221,7 +271,8 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                         raise UpdateFailed(
                             f"Rate limited (429) while fetching {self.fetch_url}"
                         )
-                    if err.status in (500, 502, 503, 504):
+                    is_gateway = err.status in _GATEWAY_STATUS_CODES
+                    if is_gateway:
                         _LOGGER.debug(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             err.status,
@@ -232,28 +283,30 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                             "Attempt %d failed fetching data from %s: %s. Retrying in %d seconds...",
                             attempt + 1,
                             self.fetch_url,
-                            str(err) or type(err).__name__,
+                            err_detail,
                             retry_delay,
                         )
                         await asyncio.sleep(retry_delay)
                         retry_delay *= 2  # Exponential backoff
                     else:
-                        if err.status in (500, 502, 503, 504):
+                        self._last_error_message = err_detail
+                        if is_gateway:
                             _LOGGER.warning(
-                                "Failed to fetch data from %s after %d retries: %s",
+                                "Temporary gateway error fetching %s after %d retries (%s): %s",
                                 self.fetch_url,
                                 max_retries,
-                                err,
+                                err.status,
+                                err_detail,
                             )
                         else:
                             _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
                                 max_retries,
-                                err,
+                                err_detail,
                             )
                             # Activate Repairs issue only for non-gateway errors
-                            self._handle_update_error(str(err))
+                            self._handle_update_error(err_detail)
                         # Throttle the next API fetch so repeated failures respect
                         # the configured interval instead of hammering the server.
                         self._last_api_fetch = now.timestamp()
@@ -268,8 +321,11 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                     ValueError,
                     Exception,
                 ) as err:
+                    err_detail = format_exception_detail(err)
                     status_code = getattr(err, "status", None)
-                    if status_code in (500, 502, 503, 504):
+                    is_gateway = status_code in _GATEWAY_STATUS_CODES
+                    is_unreachable = _is_unreachable_error(err)
+                    if is_gateway:
                         _LOGGER.debug(
                             "Temporary gateway error (%s) fetching %s. Retrying...",
                             status_code,
@@ -280,28 +336,38 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                             "Attempt %d failed fetching data from %s: %s. Retrying in %d seconds...",
                             attempt + 1,
                             self.fetch_url,
-                            str(err) or type(err).__name__,
+                            err_detail,
                             retry_delay,
                         )
                         await asyncio.sleep(retry_delay)
                         retry_delay *= 2  # Exponential backoff
                     else:
-                        if status_code in (500, 502, 503, 504):
+                        self._last_error_message = err_detail
+                        if is_gateway:
                             _LOGGER.warning(
-                                "Failed to fetch data from %s after %d retries: %s",
+                                "Temporary gateway error fetching %s after %d retries (%s): %s",
                                 self.fetch_url,
                                 max_retries,
-                                err,
+                                status_code,
+                                err_detail,
                             )
+                        elif is_unreachable:
+                            _LOGGER.warning(
+                                "Server unreachable fetching %s after %d retries: %s",
+                                self.fetch_url,
+                                max_retries,
+                                err_detail,
+                            )
+                            self._handle_update_error(err_detail)
                         else:
                             _LOGGER.warning(
                                 "Failed to fetch data from %s after %d retries: %s",
                                 self.fetch_url,
                                 max_retries,
-                                err,
+                                err_detail,
                             )
                             # Activate Repairs issue only for non-gateway errors
-                            self._handle_update_error(str(err))
+                            self._handle_update_error(err_detail)
                         # Throttle the next API fetch so repeated failures respect
                         # the configured interval instead of hammering the server.
                         self._last_api_fetch = now.timestamp()
