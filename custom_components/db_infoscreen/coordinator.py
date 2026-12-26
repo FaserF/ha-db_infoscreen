@@ -215,8 +215,12 @@ class DBInfoScreenCoordinator(
             try:
                 key, value = str(self.data_source).split("=", 1)
                 fetch_params[key] = value
-            except ValueError:
-                pass
+            except ValueError as err:
+                _LOGGER.debug(
+                    "Ignoring malformed raw data source %r: %s",
+                    self.data_source,
+                    err,
+                )
 
         if self.detailed:
             fetch_params["detailed"] = "1"

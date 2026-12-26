@@ -185,7 +185,9 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
                 _LOGGER.debug("Sensor state updated: %s", self._last_valid_value)
                 return self._last_valid_value
             except Exception as e:  # noqa: BLE001
-                _LOGGER.error("Exception during data parsing: %s", e)
+                _LOGGER.error(
+                    "Exception during data parsing: %s: %s", type(e).__name__, e
+                )
                 return self._last_valid_value or "error"
         else:
             # If no new data is available, return the last valid value or a fallback value
@@ -277,8 +279,13 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
                     try:
                         if int(delay) > 0:
                             delay_str = f" +{delay}"
-                    except (ValueError, TypeError):
-                        pass
+                    except (ValueError, TypeError) as err:
+                        _LOGGER.debug(
+                            "Ignoring invalid delay value %r in text view: %s: %s",
+                            delay,
+                            type(err).__name__,
+                            err,
+                        )
 
                 class SafeDict(dict):
                     def __missing__(self, key: Any) -> Any:
@@ -300,7 +307,11 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
                 try:
                     text = template.format_map(SafeDict(format_dict))
                 except Exception as e:  # noqa: BLE001
-                    _LOGGER.warning("Failed to format next_departures_text: %s", e)
+                    _LOGGER.warning(
+                        "Failed to format next_departures_text: %s: %s",
+                        type(e).__name__,
+                        e,
+                    )
                     text = f"{line} -> {destination} (Pl {platform}): {time}{delay_str}"
 
                 next_departures_text.append(text)

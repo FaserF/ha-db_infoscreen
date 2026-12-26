@@ -158,8 +158,12 @@ async def async_validate_station_on_url(
         try:
             key, value = str(data_source).split("=", 1)
             params[key] = value
-        except ValueError:
-            pass
+        except ValueError as err:
+            _LOGGER.debug(
+                "Ignoring malformed raw data source %r: %s",
+                data_source,
+                err,
+            )
 
     try:
         import aiohttp
@@ -206,7 +210,8 @@ async def async_validate_station_on_url(
                     "error": f"API returned status {response.status}. Please try again later.",
                 }
     except Exception as e:  # noqa: BLE001
-        _LOGGER.error("Validation request failed: %s", e)
+        err_detail = f"{type(e).__name__}: {e}" if str(e).strip() else type(e).__name__
+        _LOGGER.error("Validation request failed: %s", err_detail)
         is_german = getattr(hass.config, "language", "en") == "de"
 
         # Check if server is FaserF or Official
@@ -229,10 +234,10 @@ async def async_validate_station_on_url(
                     "hosted server. 24/7 availability cannot be guaranteed, but we try. "
                     "Error: "
                 )
-            return {"valid": False, "error": f"{err_msg}{e!s}"}
+            return {"valid": False, "error": f"{err_msg}{err_detail}"}
         else:
             if is_german:
                 err_msg = "Verbindung zum API-Server fehlgeschlagen: "
             else:
                 err_msg = "Could not connect to API server: "
-            return {"valid": False, "error": f"{err_msg}{e!s}"}
+            return {"valid": False, "error": f"{err_msg}{err_detail}"}

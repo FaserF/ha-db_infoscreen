@@ -100,8 +100,13 @@ class DBInfoScreenDelayBinarySensor(DBInfoScreenBaseBinarySensor):
             try:
                 if delay and int(delay) > 0:
                     return True
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as err:
+                _LOGGER.debug(
+                    "Ignoring invalid delay value %r: %s: %s",
+                    delay,
+                    type(err).__name__,
+                    err,
+                )
         return False
 
     @property
@@ -128,8 +133,13 @@ class DBInfoScreenDelayBinarySensor(DBInfoScreenBaseBinarySensor):
                         }
                     )
                     max_delay = max(max_delay, delay_int)
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as err:
+                _LOGGER.debug(
+                    "Ignoring invalid delay value %r in attributes: %s: %s",
+                    delay,
+                    type(err).__name__,
+                    err,
+                )
 
         return {
             "delayed_trains": delayed_trains,

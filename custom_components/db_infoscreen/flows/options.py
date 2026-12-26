@@ -28,23 +28,17 @@ from ..const import (  # noqa: E402
     CONF_CALENDAR_ONLY_DELAYED,
     CONF_CALENDAR_ONLY_FAVORITES,
     CONF_DATA_SOURCE,
-    CONF_DEDUPLICATE_DEPARTURES,
     CONF_DEDUPLICATE_KEY,
     CONF_DETAILED,
     CONF_DIRECTION,
-    CONF_DROP_LATE_TRAINS,
     CONF_ENABLE_TEXT_VIEW,
     CONF_EXCLUDE_CANCELLED,
     CONF_EXCLUDED_DIRECTIONS,
     CONF_FAVORITE_TRAINS,
     CONF_HIDE_LOW_DELAY,
     CONF_IGNORED_TRAINTYPES,
-    CONF_KEEP_ENDSTATION,
-    CONF_KEEP_ROUTE,
-    CONF_MAX_SIZE_BYTES,
     CONF_NEXT_DEPARTURES,
     CONF_OFFSET,
-    CONF_PAST_60_MINUTES,
     CONF_PAUSED,
     CONF_PLATFORMS,
     CONF_SERVER_TYPE,
@@ -56,11 +50,9 @@ from ..const import (  # noqa: E402
     CONF_VIA_STATIONS,
     CONF_VIA_STATIONS_LOGIC,
     CONF_WALK_TIME,
-    DATA_SOURCE_OPTIONS,
     DEFAULT_CACHE_TTL,
     DEFAULT_CALENDAR_EVENT_DURATION,
     DEFAULT_DEDUPLICATE_KEY,
-    DEFAULT_MAX_SIZE_BYTES,
     DEFAULT_NEXT_DEPARTURES,
     DEFAULT_OFFSET,
     DEFAULT_TEXT_VIEW_TEMPLATE,
@@ -71,9 +63,13 @@ from ..const import (  # noqa: E402
     SERVER_TYPE_OFFICIAL,
     SERVER_URL_FASERF,
     SERVER_URL_OFFICIAL,
-    normalize_data_source,
 )
 from ..utils import normalize_whitespace
+from .options_server import OptionsServerAndAdvancedMixin
+from .validation import (
+    _generate_entry_title,
+    async_validate_station_on_url,  # noqa: F401
+)
 
 _LOGGER = logging.getLogger(__name__)
 ADDON_STABLE_SLUG = "605cee21_dbf"
@@ -90,13 +86,9 @@ ADDON_KNOWN_SLUGS = [
 ADDON_NAME = "DBF (DB-Infoscreen)"
 ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
 DEFAULT_PORT = 8092
-from .validation import (  # noqa: E402
-    _generate_entry_title,
-    async_validate_station_on_url,
-)
 
 
-class OptionsFlowHandler(BaseOptionsFlow):
+class OptionsFlowHandler(OptionsServerAndAdvancedMixin, BaseOptionsFlow):
     """
     Handle post-setup configuration changes for DB Infoscreen.
 
@@ -261,108 +253,6 @@ class OptionsFlowHandler(BaseOptionsFlow):
             ),
         )
 
-    async def async_step_server_options(self, user_input: Any = None) -> Any:
-        """Handle server configuration options."""
-        errors = {}
-        if user_input is not None:
-            server_type = user_input.get(CONF_SERVER_TYPE)
-            url = ""
-
-            if server_type == SERVER_TYPE_OFFICIAL:
-                url = SERVER_URL_OFFICIAL
-            elif server_type == SERVER_TYPE_FASERF:
-                url = SERVER_URL_FASERF
-            else:
-                url = user_input.get(CONF_SERVER_URL, "")
-
-            # Ensure URL has protocol
-            if url and not url.startswith(("http://", "https://")):
-                url = f"https://{url}"
-
-            # Remove trailing slash
-            url = url.removesuffix("/")
-
-            if not url:
-                errors[CONF_SERVER_URL] = "invalid_url"
-            else:
-                # Availability / Validity check
-                from ..utils import async_verify_server
-
-                valid = await async_verify_server(self.hass, url)
-                if not valid:
-                    if (
-                        server_type == SERVER_TYPE_OFFICIAL
-                        or "finalrewind" in url.lower()
-                    ):
-                        errors["base"] = "cannot_connect_official"
-                    elif (
-                        server_type == SERVER_TYPE_FASERF or "fabiseitz" in url.lower()
-                    ):
-                        errors["base"] = "cannot_connect_faserf"
-                    else:
-                        errors["base"] = "cannot_connect"
-                else:
-                    # Validate that the configured station is reachable on the new server URL
-                    station_raw = self._get_config_value(CONF_STATION)
-                    ds_raw = self._get_config_value(CONF_DATA_SOURCE, "IRIS-TTS")
-                    data_source = normalize_data_source(ds_raw)
-
-                    validation_result = await async_validate_station_on_url(
-                        self.hass, url, station_raw, data_source
-                    )
-                    if not validation_result["valid"]:
-                        errors["base"] = "station_invalid"
-                        return self.async_show_form(
-                            step_id="server_options",
-                            data_schema=vol.Schema(
-                                {
-                                    vol.Required(
-                                        CONF_SERVER_TYPE,
-                                        default=server_type,
-                                    ): vol.In(
-                                        [
-                                            SERVER_TYPE_CUSTOM,
-                                            SERVER_TYPE_OFFICIAL,
-                                            SERVER_TYPE_FASERF,
-                                        ]
-                                    ),
-                                    vol.Optional(
-                                        CONF_SERVER_URL,
-                                        default=url,
-                                    ): cv.string,
-                                }
-                            ),
-                            errors={"base": "station_invalid"},
-                            description_placeholders={
-                                "error_detail": validation_result["error"]
-                            },
-                        )
-                    else:
-                        # Update options
-                        user_input[CONF_SERVER_URL] = url
-                        return await self._async_save_options(user_input)
-
-        return self.async_show_form(
-            step_id="server_options",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_SERVER_TYPE,
-                        default=self._get_config_value(
-                            CONF_SERVER_TYPE, SERVER_TYPE_CUSTOM
-                        ),
-                    ): vol.In(
-                        [SERVER_TYPE_CUSTOM, SERVER_TYPE_OFFICIAL, SERVER_TYPE_FASERF]
-                    ),
-                    vol.Optional(
-                        CONF_SERVER_URL,
-                        default=self._get_config_value(CONF_SERVER_URL, ""),
-                    ): cv.string,
-                }
-            ),
-            errors=errors,
-        )
-
     async def async_step_filter_options(self, user_input: Any = None) -> Any:
         """Handle filter options."""
         if user_input is not None:
@@ -475,121 +365,6 @@ class OptionsFlowHandler(BaseOptionsFlow):
                     ): cv.boolean,
                 }
             ),
-        )
-
-    async def async_step_advanced_options(self, user_input: Any = None) -> Any:
-        """Handle advanced options."""
-        errors = {}
-        if user_input is not None:
-            new_data_source = user_input.get(CONF_DATA_SOURCE)
-            if new_data_source:
-                station_raw = self._get_config_value(CONF_STATION)
-                url = self._get_config_value(CONF_SERVER_URL, "")
-                data_source = normalize_data_source(new_data_source)
-
-                validation_result = await async_validate_station_on_url(
-                    self.hass, url, station_raw, data_source
-                )
-                if not validation_result["valid"]:
-                    errors["base"] = "station_invalid"
-                    return self.async_show_form(
-                        step_id="advanced_options",
-                        data_schema=vol.Schema(
-                            {
-                                vol.Optional(
-                                    CONF_DEDUPLICATE_DEPARTURES,
-                                    default=user_input.get(
-                                        CONF_DEDUPLICATE_DEPARTURES, False
-                                    ),
-                                ): cv.boolean,
-                                vol.Optional(
-                                    CONF_DEDUPLICATE_KEY,
-                                    default=user_input.get(
-                                        CONF_DEDUPLICATE_KEY, DEFAULT_DEDUPLICATE_KEY
-                                    ),
-                                ): cv.string,
-                                vol.Optional(
-                                    CONF_KEEP_ROUTE,
-                                    default=user_input.get(CONF_KEEP_ROUTE, False),
-                                ): cv.boolean,
-                                vol.Optional(
-                                    CONF_KEEP_ENDSTATION,
-                                    default=user_input.get(CONF_KEEP_ENDSTATION, False),
-                                ): cv.boolean,
-                                vol.Optional(
-                                    CONF_DROP_LATE_TRAINS,
-                                    default=user_input.get(
-                                        CONF_DROP_LATE_TRAINS, False
-                                    ),
-                                ): cv.boolean,
-                                vol.Optional(
-                                    CONF_PAST_60_MINUTES,
-                                    default=user_input.get(CONF_PAST_60_MINUTES, False),
-                                ): cv.boolean,
-                                vol.Optional(
-                                    CONF_DATA_SOURCE,
-                                    default=new_data_source,
-                                ): vol.In(DATA_SOURCE_OPTIONS),
-                                vol.Optional(
-                                    CONF_MAX_SIZE_BYTES,
-                                    default=user_input.get(
-                                        CONF_MAX_SIZE_BYTES, DEFAULT_MAX_SIZE_BYTES
-                                    ),
-                                ): cv.positive_int,
-                            }
-                        ),
-                        errors={"base": "station_invalid"},
-                        description_placeholders={
-                            "error_detail": validation_result["error"]
-                        },
-                    )
-            return await self._async_save_options(user_input)
-
-        return self.async_show_form(
-            step_id="advanced_options",
-            data_schema=vol.Schema(
-                {
-                    vol.Optional(
-                        CONF_DEDUPLICATE_DEPARTURES,
-                        default=self._get_config_value(
-                            CONF_DEDUPLICATE_DEPARTURES, False
-                        ),
-                    ): cv.boolean,
-                    vol.Optional(
-                        CONF_DEDUPLICATE_KEY,
-                        default=self._get_config_value(
-                            CONF_DEDUPLICATE_KEY, DEFAULT_DEDUPLICATE_KEY
-                        ),
-                    ): cv.string,
-                    vol.Optional(
-                        CONF_KEEP_ROUTE,
-                        default=self._get_config_value(CONF_KEEP_ROUTE, False),
-                    ): cv.boolean,
-                    vol.Optional(
-                        CONF_KEEP_ENDSTATION,
-                        default=self._get_config_value(CONF_KEEP_ENDSTATION, False),
-                    ): cv.boolean,
-                    vol.Optional(
-                        CONF_DROP_LATE_TRAINS,
-                        default=self._get_config_value(CONF_DROP_LATE_TRAINS, False),
-                    ): cv.boolean,
-                    vol.Optional(
-                        CONF_PAST_60_MINUTES,
-                        default=self._get_config_value(CONF_PAST_60_MINUTES, False),
-                    ): cv.boolean,
-                    vol.Optional(
-                        CONF_DATA_SOURCE,
-                        default=self._get_config_value(CONF_DATA_SOURCE, "IRIS-TTS"),
-                    ): vol.In(DATA_SOURCE_OPTIONS),
-                    vol.Optional(
-                        CONF_MAX_SIZE_BYTES,
-                        default=self._get_config_value(
-                            CONF_MAX_SIZE_BYTES, DEFAULT_MAX_SIZE_BYTES
-                        ),
-                    ): cv.positive_int,
-                }
-            ),
-            errors=errors,
         )
 
     async def async_step_finish(self, user_input: Any = None) -> Any:

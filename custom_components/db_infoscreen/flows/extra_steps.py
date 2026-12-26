@@ -364,8 +364,18 @@ class ConfigFlowExtraMixin:
                         ADDON_REPOSITORY,
                         repo_err,
                     )
-            except (ImportError, AttributeError, Exception):
-                pass
+            except (
+                ImportError,
+                AttributeError,
+                KeyError,
+                RuntimeError,
+                OSError,
+            ) as err:
+                _LOGGER.debug(
+                    "Supervisor repository setup unavailable: %s: %s",
+                    type(err).__name__,
+                    err,
+                )
 
             installed_slug = None
             last_error = None
