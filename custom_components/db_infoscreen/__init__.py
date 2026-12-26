@@ -38,6 +38,7 @@ from .const import (
     SERVER_URL_OFFICIAL,
     normalize_data_source,
 )
+from .pii_migration import async_sanitize_entry_and_registry
 from .utils import (
     normalize_whitespace,
 )
@@ -95,6 +96,7 @@ async def async_setup_entry(
     and sets up the platforms (sensor, calendar, binary_sensor, update).
     """
     hass.data.setdefault(DOMAIN, {})
+    await async_sanitize_entry_and_registry(hass, config_entry, "DB Infoscreen")
 
     # Set up the coordinator without blocking HA startup on slow network retries
     coordinator = DBInfoScreenCoordinator(hass, config_entry)

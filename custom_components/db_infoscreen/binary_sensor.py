@@ -202,6 +202,7 @@ class DBInfoScreenConnectionBinarySensor(DBInfoScreenBaseBinarySensor):
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_has_entity_name = True
     _attr_entity_registry_enabled_default = False  # Disabled by default
+    _unrecorded_attributes = frozenset({"api_url", "full_api_url"})
 
     def __init__(self, coordinator: Any, config_entry: ConfigEntry) -> None:
         """Initialize the connection sensor."""

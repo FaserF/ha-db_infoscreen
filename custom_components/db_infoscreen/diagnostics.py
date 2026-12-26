@@ -14,13 +14,16 @@ TO_REDACT = {
     CONF_SERVER_URL,
     "server_url",
     "url",
+    "api_url",
+    "full_api_url",
     "host",
     "token",
     "api_key",
     "password",
     "secret",
+    "title",
 }
-ISSUE_KEYS_TO_REDACT = {"station", "via", "url"}
+ISSUE_KEYS_TO_REDACT = {"station", "via", "url", "api_url", "server_url", "host"}
 
 
 async def async_get_config_entry_diagnostics(
@@ -32,7 +35,7 @@ async def async_get_config_entry_diagnostics(
             "entry_id": entry.entry_id,
             "version": entry.version,
             "domain": entry.domain,
-            "title": entry.title,
+            "title": async_redact_data({"title": entry.title}, TO_REDACT)["title"],
             "data": async_redact_data(dict(entry.data), TO_REDACT),
             "options": async_redact_data(dict(entry.options), TO_REDACT),
         }

@@ -180,11 +180,13 @@ class _DBInfoScreenCoordinatorPart2Mixin:
             data = None
 
         if data is None:
+            import random
+
             import aiohttp
 
             session = _pkg.async_get_clientsession(self.hass)
-            max_retries = 2
-            retry_delay = 1
+            max_retries = 1
+            retry_delay = 1.0
 
             for attempt in range(max_retries + 1):
                 try:
@@ -286,7 +288,8 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                             err_detail,
                             retry_delay,
                         )
-                        await asyncio.sleep(retry_delay)
+                        sleep_for = retry_delay + random.uniform(0.0, 0.5)
+                        await asyncio.sleep(sleep_for)
                         retry_delay *= 2  # Exponential backoff
                     else:
                         self._last_error_message = err_detail
@@ -339,7 +342,8 @@ class _DBInfoScreenCoordinatorPart2Mixin:
                             err_detail,
                             retry_delay,
                         )
-                        await asyncio.sleep(retry_delay)
+                        sleep_for = retry_delay + random.uniform(0.0, 0.5)
+                        await asyncio.sleep(sleep_for)
                         retry_delay *= 2  # Exponential backoff
                     else:
                         self._last_error_message = err_detail

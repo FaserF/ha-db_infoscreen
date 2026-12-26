@@ -190,6 +190,8 @@ async def async_create_fix_flow(
     data: dict[str, Any] | None,
 ) -> RepairsFlow:
     """Create flow to fix a repairs issue."""
+    if issue_id.startswith("restart_required_"):
+        return RestartConfirmRepairFlow()
     if issue_id.startswith(ISSUE_STALE_DATA):
         return StaleDataRepairFlow(issue_id)
     if issue_id.startswith(ISSUE_API_ERROR):
@@ -198,6 +200,25 @@ async def async_create_fix_flow(
         return StationUnsupportedRepairFlow(issue_id)
     # Default flow for unknown issues
     return ConfirmRepairFlow(issue_id)
+
+
+class RestartConfirmRepairFlow(RepairsFlow):
+    """Confirm restarting Home Assistant after an integration update."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> RepairsFlowResult:
+        """Handle the first step of a restart confirmation flow."""
+        return await self.async_step_confirm(user_input)
+
+    async def async_step_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> RepairsFlowResult:
+        """Confirm restarting Home Assistant."""
+        if user_input is not None:
+            await self.hass.services.async_call("homeassistant", "restart")
+            return self.async_create_entry(title="", data={})
+        return self.async_show_form(step_id="confirm")
 
 
 class ConfirmRepairFlow(RepairsFlow):

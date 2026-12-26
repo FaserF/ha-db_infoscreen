@@ -27,6 +27,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
     """
 
     _attr_has_entity_name = True
+    _unrecorded_attributes = frozenset({"api_url", "full_api_url"})
 
     def __init__(
         self,
