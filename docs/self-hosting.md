@@ -23,11 +23,11 @@ There are two primary ways to host the backend:
 
 If you run Home Assistant OS or Supervised, you can install the DBF App as a local add-on.
 
-* **Repository**: [FaserF/hassio-addons](https://github.com/FaserF/hassio-addons/tree/master/dbf)
+* **Repository**: [FaserF/hassio-addons](https://faserf.github.io/hassio-addons/store/dbf/)
 * **Installation**:
   1. Go to **Settings** > **Add-ons** > **Add-on Store**.
   2. Click the three dots in the top-right and select **Repositories**.
-  3. Add `https://github.com/FaserF/hassio-addons`.
+  3. Add `https://faserf.github.io/hassio-addons/store/dbf/`.
   4. Find **DBF (DB-Infoscreen)** in the list and click **Install**.
   5. Start the add-on.
 

@@ -48,7 +48,7 @@ Prefer a one-time donation? PayPal is the easiest option.
 
 Not in a position to donate financially? No problem — there are many other ways to contribute!
 
-- **Star the [GitHub repository](https://github.com/FaserF/ha-db_infoscreen)** — visibility helps a lot.
+- **Star the [GitHub repository](https://faserf.github.io/ha-db_infoscreen/)** — visibility helps a lot.
 
 - **Report bugs** and provide detailed logs when you encounter issues.
 

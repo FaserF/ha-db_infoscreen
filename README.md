@@ -22,7 +22,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 ## 🧭 Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-db_infoscreen/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) · [🏠 All HA Projects](https://fabiseitz.de/ha) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[📖 Docs](https://faserf.github.io/ha-db_infoscreen/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) · [🏠 All HA Projects](https://faserf.github.io/hassio-addons/store/) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
@@ -134,10 +134,22 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 3. Download the integration and restart Home Assistant.
 4. Add the integration via **Settings → Devices & Services → Add Integration** (`db_infoscreen`).
 
-> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://faserf.github.io/hassio-addons/store/](https://faserf.github.io/hassio-addons/store/)
 
 <!-- ha-marketplace:exclude-end -->
 <!-- readme:install-end -->
+
+<!-- readme:ecosystem-start -->
+## 🌐 FaserF Ecosystem
+
+This integration works together with these FaserF Home Assistant companions (browse all in the **[Unified HA Store](https://faserf.github.io/hassio-addons/store/)**):
+
+| Companion | Type | Links |
+| :--- | :--- | :--- |
+| **DBF (DB-Infoscreen)** — DBF (DB-Infoscreen) local server app | HA App (Add-on) | [Store Page](https://faserf.github.io/hassio-addons/store/dbf/) · [YAML Configurator](https://faserf.github.io/hassio-addons/demo/?addon=dbf) · [Open in HA](https://my.home-assistant.io/redirect/supervisor_addon/?addon=605cee21_dbf) |
+
+[Store Listing](https://faserf.github.io/hassio-addons/store/ha-db_infoscreen/) · [Browse All HA Apps & Integrations](https://faserf.github.io/hassio-addons/store/) · [Optional: HA Sentinel Docs](https://faserf.github.io/ha-sentinel/)
+<!-- readme:ecosystem-end -->
 
 <!-- readme:support-start -->
 ## ❤️ Support This Project

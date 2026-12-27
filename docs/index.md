@@ -43,9 +43,9 @@ This integration is designed for:
 
 This project did not appear in a vacuum. It is the result of years of iteration and a fundamental shift in how we handle train data in Home Assistant.
 
-### 🪦 The Legacy: `ha-deutschebahn` & `ha-bahnvorhersage`
+### 🪦 The Legacy: `ha-deutschebahn` & `ha-bahnvorhersage` <!-- eco:keep -->
 
-If you have been a Home Assistant user in Germany for a while, you might remember [**ha-deutschebahn**](https://github.com/FaserF/ha-deutschebahn) or [**ha-bahnvorhersage**](https://github.com/FaserF/ha-bahnvorhersage).
+If you have been a Home Assistant user in Germany for a while, you might remember [**ha-deutschebahn**](https://github.com/FaserF/ha-deutschebahn) or [**ha-bahnvorhersage**](https://github.com/FaserF/ha-bahnvorhersage). <!-- eco:keep -->
 
 **Why do these projects no longer exist/receive updates?**
 
