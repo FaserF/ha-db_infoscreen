@@ -105,3 +105,5 @@ Her backend project does the "heavy lifting": aggregating data from dozens of Eu
 - [Data Sources](data-sources.md)
 - [View Settings](configuration.md)
 - [Example Automations](automations.md)
+- [Limitations](limitations.md)
+- [Support](support.md)
