@@ -240,6 +240,9 @@
             "description": "Optionaler GitHub-API-Token für höhere Limits (5.000 Anfr./h). Wenn HA Sentinel installiert und mit GitHub verbunden ist, wird es automatisch genutzt.",
             "data": {
               "github_token": "GitHub Personal Access Token (optionales Override)"
+            },
+            "data_description": {
+              "github_token": "Optionales GitHub-Token zur Erhöhung des API-Rate-Limits für Update-Prüfungen."
             }
           }
         }
@@ -362,6 +365,9 @@
             "description": "Die Abfahrtsdaten für **{station}** wurden seit **{hours} Stunden** nicht mehr aktualisiert.\n\nDies könnte folgende Ursachen haben:\n- Temporäre API-Probleme\n- Die Station wird möglicherweise nicht mehr vom Backend unterstützt\n- Netzwerkprobleme\n\nWas möchten Sie tun?",
             "data": {
               "action": "Aktion"
+            },
+            "data_description": {
+              "action": "Wähle, wie veraltete Abfahrtsdaten behoben werden sollen."
             }
           }
         }
@@ -376,6 +382,9 @@
             "description": "Beim Abrufen der Daten für **{station}** sind mehrere Fehler aufgetreten:\n\n`{error}`\n\nDies könnte ein temporäres Problem sein. Du kannst es erneut versuchen oder die Datenquelle ändern.",
             "data": {
               "action": "Aktion"
+            },
+            "data_description": {
+              "action": "Wähle zwischen erneutem Versuch oder Wechsel der Datenquelle."
             }
           },
           "change_source": {
@@ -383,6 +392,9 @@
             "description": "Wähle eine andere Datenquelle für diese Station.",
             "data": {
               "data_source": "Datenquelle"
+            },
+            "data_description": {
+              "data_source": "Wähle eine alternative Backend-Datenquelle aus."
             }
           }
         }
@@ -397,6 +409,9 @@
             "description": "Beim Abrufen der Daten für **{station}** sind mehrere Fehler aufgetreten:\n\n`{error}`\n\nℹ️ **Hinweis:** Da für diese Station eine **Über-Station (Via)** konfiguriert ist, kann es sein, dass aufgrund von **Bauarbeiten oder Fahrplanänderungen** aktuell keine durchgehenden Züge über diese Verbindung verkehren.\n\nDies könnte ein temporäres Problem sein. Du kannst es erneut versuchen oder die Datenquelle ändern.",
             "data": {
               "action": "Aktion"
+            },
+            "data_description": {
+              "action": "Wähle zwischen erneutem Versuch oder Wechsel der Datenquelle."
             }
           },
           "change_source": {
@@ -404,6 +419,9 @@
             "description": "Wähle eine andere Datenquelle für diese Station.",
             "data": {
               "data_source": "Datenquelle"
+            },
+            "data_description": {
+              "data_source": "Wähle eine alternative Backend-Datenquelle aus."
             }
           }
         }
@@ -418,6 +436,9 @@
             "description": "Die Station **{station}** (mit **{data_source}**) konnte mehrfach keine Daten liefern.\n\nDiese Station wird möglicherweise nicht mehr vom Backend unterstützt. Du kannst:\n- Erneut versuchen, um zu prüfen ob es ein temporäres Problem ist\n- Zu einer anderen Datenquelle wechseln\n- Diese Station aus deiner Konfiguration entfernen\n\n[Problem auf GitHub melden]({docs_url})",
             "data": {
               "action": "Aktion"
+            },
+            "data_description": {
+              "action": "Wähle, wie der Fehler zur nicht unterstützten Station behoben wird."
             }
           },
           "change_source": {
@@ -425,6 +446,9 @@
             "description": "Wähle eine andere Datenquelle für diese Station.",
             "data": {
               "data_source": "Datenquelle"
+            },
+            "data_description": {
+              "data_source": "Wähle eine Datenquelle, die diese Station unterstützt."
             }
           }
         }

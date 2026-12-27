@@ -240,6 +240,9 @@
             "description": "Optional GitHub API token for higher rate limits (5,000 req/h). If HA Sentinel is installed and connected to GitHub, it is used automatically.",
             "data": {
               "github_token": "GitHub Personal Access Token (optional override)"
+            },
+            "data_description": {
+              "github_token": "Optional GitHub token to raise API rate limits for integration self-update checks."
             }
           }
         }
@@ -362,6 +365,9 @@
             "description": "The departure data for **{station}** has not been updated for **{hours} hours**.\n\nThis could be caused by:\n- Temporary API issues\n- The station may no longer be supported by the backend\n- Network connectivity problems\n\nWhat would you like to do?",
             "data": {
               "action": "Action"
+            },
+            "data_description": {
+              "action": "Choose how to recover from stale station departure data."
             }
           }
         }
@@ -376,6 +382,9 @@
             "description": "Multiple errors occurred while fetching data for **{station}**:\n\n`{error}`\n\nThis might be a temporary issue. You can try again or change the data source.",
             "data": {
               "action": "Action"
+            },
+            "data_description": {
+              "action": "Choose whether to retry or switch the departure data source."
             }
           },
           "change_source": {
@@ -383,6 +392,9 @@
             "description": "Select a different data source for this station.",
             "data": {
               "data_source": "Data Source"
+            },
+            "data_description": {
+              "data_source": "Select an alternative backend data source."
             }
           }
         }
@@ -397,6 +409,9 @@
             "description": "Multiple errors occurred while fetching data for **{station}**:\n\n`{error}`\n\nℹ️ **Note:** A **via station** is configured for this station. Due to **construction works or timetable changes**, there might currently be no trains running along this route.\n\nThis might be a temporary issue. You can try again or change the data source.",
             "data": {
               "action": "Action"
+            },
+            "data_description": {
+              "action": "Choose whether to retry or switch the departure data source."
             }
           },
           "change_source": {
@@ -404,6 +419,9 @@
             "description": "Select a different data source for this station.",
             "data": {
               "data_source": "Data Source"
+            },
+            "data_description": {
+              "data_source": "Select an alternative backend data source."
             }
           }
         }
@@ -418,6 +436,9 @@
             "description": "The station **{station}** (using **{data_source}**) has failed to return data multiple times.\n\nThis station may no longer be supported by the backend. You can:\n- Try again to check if it's a temporary issue\n- Change to a different data source\n- Remove this station from your configuration\n\n[Report an issue on GitHub]({docs_url})",
             "data": {
               "action": "Action"
+            },
+            "data_description": {
+              "action": "Choose how to resolve the unsupported station error."
             }
           },
           "change_source": {
@@ -425,6 +446,9 @@
             "description": "Select a different data source for this station.",
             "data": {
               "data_source": "Data Source"
+            },
+            "data_description": {
+              "data_source": "Select a data source supporting this station."
             }
           }
         }
