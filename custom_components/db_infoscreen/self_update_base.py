@@ -163,6 +163,14 @@ async def async_load_component_manifest(
     return await asyncio.to_thread(load_component_manifest, target_dir)
 
 
+def _build_update_entity_name(base_name: str) -> str:
+    """Append ' Update' once without creating duplicate '... Update Update' labels."""
+    clean = base_name.strip() or "Integration"
+    if re.search(r"\bupdate$", clean, re.IGNORECASE):
+        return clean
+    return f"{clean} Update"
+
+
 class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
     """Native Home Assistant UpdateEntity that self-updates a custom integration."""
 
@@ -199,7 +207,9 @@ class FaserFIntegrationSelfUpdateEntity(UpdateEntity):
         self._attr_installed_version = self._installed
         self._attr_latest_version = self._installed
         self._attr_unique_id = f"{self._domain}_self_update"
-        self._attr_name = f"{self._manifest.get('name') or self._domain} Update"
+        self._attr_name = _build_update_entity_name(
+            str(self._manifest.get("name") or self._domain)
+        )
         cache_path = hass.config.path(".faserf_update", f"{self._domain}-cache.json")
         self._cache = GitHubReleaseCache(cache_path, lazy=True)
         self._unsub_interval: Any = None
