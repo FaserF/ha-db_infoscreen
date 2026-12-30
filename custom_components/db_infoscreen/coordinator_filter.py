@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import timedelta
 from typing import Any
 
@@ -207,7 +208,7 @@ def filter_and_enrich_departures(
                 api_classes_to_process = ["RE"]
             elif "RB" in train_name:
                 api_classes_to_process = ["RB"]
-            elif "S " in train_name or "S1" in train_name or "S2" in train_name:
+            elif "S " in train_name or re.search(r"\bS\d+", train_name):
                 api_classes_to_process = ["S"]
             else:
                 api_classes_to_process = [""]
