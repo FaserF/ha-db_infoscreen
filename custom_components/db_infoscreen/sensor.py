@@ -252,7 +252,7 @@ class DBInfoSensor(DBInfoScreenBaseEntity, SensorEntity):
             next_departures_text = []
             for dep in raw_departures:
                 line = dep.get("line", "?")
-                destination = dep.get("destination", "?")
+                destination = dep.get("destination") or "?"
                 platform = dep.get("platform")
                 if platform is None or platform == "":
                     platform = "?"

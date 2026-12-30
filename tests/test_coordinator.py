@@ -821,3 +821,40 @@ async def test_coordinator_fetch_client_timeout(hass, mock_config_entry):
         assert "timeout" in kwargs
         assert isinstance(kwargs["timeout"], aiohttp.ClientTimeout)
         assert kwargs["timeout"].total == 45
+
+
+@pytest.mark.asyncio
+async def test_coordinator_null_type_infers_numbered_sbahn(hass, mock_config_entry):
+    """Test that type=None infers numbered S-Bahn names such as S3 and filters them."""
+    mock_config_entry.options["ignored_train_types"] = ["S"]
+    coordinator = DBInfoScreenCoordinator(hass, mock_config_entry)
+    coordinator.server_version = "test"
+
+    dep_time = (dt_util.now() + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M")
+    mock_data = {
+        "departures": [
+            {
+                "scheduledDeparture": dep_time,
+                "train": "S3",
+                "destination": "Karlsruhe Hbf",
+                "type": None,
+            },
+            {
+                "scheduledDeparture": dep_time,
+                "train": "S 4",
+                "destination": "Heilbronn",
+                "type": None,
+            },
+            {
+                "scheduledDeparture": dep_time,
+                "train": "BUS1",
+                "destination": "Zentrum",
+                "type": None,
+            },
+        ]
+    }
+
+    with patch_session(mock_data):
+        data = await coordinator._async_update_data()
+        assert [d["train"] for d in data] == ["BUS1"]
+        assert "s_bahn" not in data[0]["trainClasses"]
