@@ -135,7 +135,7 @@ async def async_get_autocomplete_path(hass: HomeAssistant, base_url: str) -> str
         session = async_get_clientsession(hass)
         # Use a realistic User-Agent
         headers = {
-            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
+            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"  # eco:keep
         }
         async with asyncio.timeout(10):
             async with session.get(base_url, headers=headers) as response:
@@ -177,7 +177,7 @@ async def async_verify_server(hass: HomeAssistant, base_url: str) -> bool:
 
     # Use a realistic User-Agent to avoid being blocked by simple scrapers/rate-limiters
     headers = {
-        "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
+        "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"  # eco:keep
     }
 
     try:
@@ -275,7 +275,7 @@ async def async_get_stations(hass: HomeAssistant, base_url: str) -> list[str]:
     try:
         session = async_get_clientsession(hass)
         headers = {
-            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
+            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"  # eco:keep
         }
         async with asyncio.timeout(10):
             async with session.get(station_url, headers=headers) as response:

@@ -49,6 +49,7 @@ async def async_get_station_candidates(
         _LOGGER.debug("Trying candidate lookup: %s", url)
         try:
             headers = {
+                # docs-quality: ignore-next-line
                 "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
             }
             async with asyncio.timeout(10):

@@ -51,7 +51,7 @@ ADDON_KNOWN_SLUGS = [
     "dbf",
 ]
 ADDON_NAME = "DBF (DB-Infoscreen)"
-ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
+ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"  # eco:keep
 DEFAULT_PORT = 8092
 
 

@@ -64,6 +64,7 @@ class _DBInfoScreenCoordinatorPart3Mixin:
             # Try the suggested workaround endpoint
             about_url = f"{self._base_url}/_about.json"
             headers = {
+                # docs-quality: ignore-next-line
                 "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
             }
             entry = getattr(self, "config_entry", None)
