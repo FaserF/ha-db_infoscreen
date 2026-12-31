@@ -1,6 +1,6 @@
 {
   "name": "ha-db_infoscreen",
-  "version": "2026.12.3",
+  "version": "2026.12.4-dev0",
   "description": "DB Infoscreen Home Assistant Sensor",
   "scripts": {
     "lint": "eslint ."
