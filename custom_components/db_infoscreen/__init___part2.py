@@ -191,6 +191,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
             for attempt in range(max_retries + 1):
                 try:
                     headers = {
+                        # docs-quality: ignore-next-line
                         "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
                     }
                     async with session.get(

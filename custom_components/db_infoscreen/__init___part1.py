@@ -200,6 +200,7 @@ class _DBInfoScreenCoordinatorPart1Mixin:
 
                 session = _pkg.async_get_clientsession(self.hass)
                 headers = {
+                    # docs-quality: ignore-next-line
                     "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
                 }
                 async with session.get(

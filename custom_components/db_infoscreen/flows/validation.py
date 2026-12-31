@@ -36,7 +36,7 @@ ADDON_KNOWN_SLUGS = [
     "dbf",
 ]
 ADDON_NAME = "DBF (DB-Infoscreen)"
-ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"
+ADDON_REPOSITORY = "https://github.com/FaserF/hassio-addons"  # eco:keep
 DEFAULT_PORT = 8092
 
 
@@ -170,7 +170,7 @@ async def async_validate_station_on_url(
 
         session = async_get_clientsession(hass)
         headers = {
-            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"
+            "User-Agent": "HomeAssistant-DBInfoScreen/2.0 (+https://github.com/FaserF/ha-db_infoscreen)"  # eco:keep
         }
         async with session.get(
             url, params=params, headers=headers, timeout=aiohttp.ClientTimeout(total=45)

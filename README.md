@@ -20,39 +20,39 @@
 
 db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
-## 🧭 Quick Links
+## Quick Links
 
-[📖 Docs](https://faserf.github.io/ha-db_infoscreen/) · [🚀 Quickstart](#-quickstart) · [📦 Installation](#-installation) · [🐛 Issues](https://github.com/FaserF/ha-db_infoscreen/issues) · [🏠 All HA Projects](https://faserf.github.io/hassio-addons/store/) · [🤝 Contributing](#-contributing) · [❤️ Support](#-support-this-project) · [📄 License](#-license)
+[Docs](https://faserf.github.io/ha-db_infoscreen/) · [Quickstart](#quickstart) · [Installation](#installation) · [Issues](https://github.com/FaserF/ha-db_infoscreen/issues) · [All HA Projects](https://faserf.github.io/hassio-addons/store/) · [Contributing](#contributing) · [Support](#support-this-project) · [License](#license)
 <!-- readme:header-end -->
 
 <!-- readme:docs-start -->
-## 📖 Website, Live Demo & Documentation
+## Website, Live Demo & Documentation
 
 > Explore the documentation at **[https://faserf.github.io/ha-db_infoscreen/](https://faserf.github.io/ha-db_infoscreen/)** — configuration guides, usage examples, and troubleshooting.
 
-[🚀 Live Demo](https://faserf.github.io/ha-db_infoscreen/demo/) · [📦 Installation](https://faserf.github.io/ha-db_infoscreen/docs/installation/) · [⚙️ Configuration](https://faserf.github.io/ha-db_infoscreen/docs/configuration/) · [🛠️ Troubleshooting](https://faserf.github.io/ha-db_infoscreen/docs/troubleshooting/) · [🧪 Development](https://faserf.github.io/ha-db_infoscreen/docs/development/) · [🛡️ Security](https://faserf.github.io/ha-db_infoscreen/docs/security/) · [📄 Advanced](https://faserf.github.io/ha-db_infoscreen/docs/advanced/) · [📄 Automations](https://faserf.github.io/ha-db_infoscreen/docs/automations/)
+[Live Demo](https://faserf.github.io/ha-db_infoscreen/demo/) · [Installation](https://faserf.github.io/ha-db_infoscreen/docs/installation/) · [Configuration](https://faserf.github.io/ha-db_infoscreen/docs/configuration/) · [Troubleshooting](https://faserf.github.io/ha-db_infoscreen/docs/troubleshooting/) · [Automations](https://faserf.github.io/ha-db_infoscreen/docs/automations/) · [Development](https://faserf.github.io/ha-db_infoscreen/docs/development/) · [Security](https://faserf.github.io/ha-db_infoscreen/docs/security/) · [Advanced](https://faserf.github.io/ha-db_infoscreen/docs/advanced/)
 <!-- readme:docs-end -->
 
 <!-- readme:auto-start -->
 
-## 🏗️ Overview
+## Overview
 
 db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 
 - **Home Assistant Domain:** `db_infoscreen` (`cloud_polling`)
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Home Assistant `2025.1.0+`
 - HACS / Home Assistant Marketplace (recommended) or manual copy
 
-## 🚀 Quickstart
+## Quickstart
 
 1. Install via **Home Assistant Marketplace** or copy `custom_components/db_infoscreen` into your HA `/config/custom_components/`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & Services → Add Integration** and select **db-infoscreen**.
 
-## ⚙️ Configuration
+## Configuration
 
 | Key | Scope | Type | Description |
 | :--- | :--- | :--- | :--- |
@@ -96,17 +96,17 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 | `enable_text_view` | `options:display_options` | `option` | Enable Simplified Text View |
 | `text_view_template` | `options:display_options` | `option` | Template for Simplified Text View |
 
-## 🔌 Services & Endpoints
+## Services & Endpoints
 
 **Home Assistant Services:** `db_infoscreen.refresh_departures`, `db_infoscreen.set_offset`, `db_infoscreen.set_paused`, `db_infoscreen.track_connection`, `db_infoscreen.watch_train`
 
-## 🔌 Integrations & Protocols
+## Integrations & Protocols
 
 | Integration | Protocol | Description |
 | :--- | :--- | :--- |
 | **Home Assistant Supervisor / Core** | `native` | Standardized `faserf-ha-templates` / `faserf-addon-sdk` lifecycle & repairs |
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 - `addon_install_error`: Failed to install the DBF (DB-Infoscreen) Add-on. Please check the Supervisor logs.
 - `cannot_connect`: Could not connect to the server. Please check your internet connection.
@@ -119,13 +119,13 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 - `no_stations_found`: No matching stations found. You can try a different search term or use Manual Entry.
 - `privacy_required`: Please confirm the data processing notice to continue.
 - `station_ambiguous`: ⚠️ The station name is ambiguous. Please be more specific or check the selected Data Source.
-- `station_invalid`: ❌ Could not retrieve data for this station. {error_detail}
+- `station_invalid`: Could not retrieve data for this station.
 
 <!-- readme:auto-end -->
 
 <!-- readme:install-start -->
 <!-- ha-marketplace:exclude-start -->
-## 📦 Installation
+## Installation
 
 ### Home Assistant Marketplace (fka HACS) (Recommended)
 
@@ -140,7 +140,7 @@ db-infoscreen Homeassistant fetching (superior of ha-deutschebahn)
 <!-- readme:install-end -->
 
 <!-- readme:ecosystem-start -->
-## 🌐 FaserF Ecosystem
+## FaserF Ecosystem
 
 This integration works together with these FaserF Home Assistant companions (browse all in the **[Unified HA Store](https://faserf.github.io/hassio-addons/store/)**):
 
@@ -152,7 +152,7 @@ This integration works together with these FaserF Home Assistant companions (bro
 <!-- readme:ecosystem-end -->
 
 <!-- readme:support-start -->
-## ❤️ Support This Project
+## Support This Project
 
 > I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
 
@@ -167,11 +167,11 @@ More sponsorship options: [https://github.com/sponsors/FaserF](https://github.co
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-## 🤝 Contributing
+## Contributing
 
 Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-db_infoscreen/issues).
 
-## 📄 License
+## License
 
 Distributed under the [AGPL-3.0 License](LICENSE).
 <!-- readme:footer-end -->
