@@ -1,11 +1,19 @@
 name: Security Scanner
 
 on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - "LICENSE"
+      - ".github/ISSUE_TEMPLATE/**"
   pull_request:
     branches: [main, master]
     paths-ignore:
       - "docs/**"
       - "*.md"
+      - "LICENSE"
       - ".github/ISSUE_TEMPLATE/**"
   schedule:
     - cron: "58 3 * * 3"

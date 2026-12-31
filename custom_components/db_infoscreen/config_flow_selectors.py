@@ -14,7 +14,7 @@ except ImportError:
 try:
     from homeassistant.data_entry_flow import section as _ha_section
 except ImportError:
-    _ha_section = None  # type: ignore[assignment]
+    _ha_section = None  # type: ignore[assignment,misc]
 
 
 def map_connection_error(exc: Exception) -> str:
@@ -39,7 +39,7 @@ def build_text_selector(*, multiline: bool = False, text_type: str = "text") -> 
     enum = getattr(_ha_selector, "TextSelectorType", None)
     resolved = getattr(enum, text_type.upper(), text_type) if enum else text_type
     return _ha_selector.TextSelector(
-        _ha_selector.TextSelectorConfig(multiline=multiline, type=resolved)
+        _ha_selector.TextSelectorConfig(multiline=multiline, type=resolved)  # type: ignore[typeddict-item]
     )
 
 
@@ -80,7 +80,7 @@ def build_number_selector(
     }
     if unit:
         cfg["unit_of_measurement"] = unit
-    return _ha_selector.NumberSelector(_ha_selector.NumberSelectorConfig(**cfg))
+    return _ha_selector.NumberSelector(_ha_selector.NumberSelectorConfig(**cfg))  # type: ignore[typeddict-item]
 
 
 def build_select_selector(
@@ -103,7 +103,7 @@ def build_select_selector(
     }
     if translation_key:
         cfg["translation_key"] = translation_key
-    return _ha_selector.SelectSelector(_ha_selector.SelectSelectorConfig(**cfg))
+    return _ha_selector.SelectSelector(_ha_selector.SelectSelectorConfig(**cfg))  # type: ignore[typeddict-item]
 
 
 def build_section(schema: Any, *, collapsed: bool = True) -> Any:
