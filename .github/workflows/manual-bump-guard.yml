@@ -15,13 +15,13 @@ on:
       - "pubspec.yaml"
       - "**/*.csproj"
 
+concurrency:
+  group: manual-bump-guard-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
   actions: write
-
-concurrency:
-  group: manual-bump-guard-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
   guard:

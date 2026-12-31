@@ -13,7 +13,7 @@ from homeassistant.helpers.aiohttp_client import (
 )
 
 try:
-    from homeassistant.helpers.update_coordinator import (
+    from homeassistant.helpers.update_coordinator import (  # type: ignore[attr-defined]
         UpdateFailed,
         UpdateFailedUnreachable,
     )
@@ -89,7 +89,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
 
     if TYPE_CHECKING:
         hass: HomeAssistant
-        config_entry: config_entries.ConfigEntry
+        config_entry: config_entries.ConfigEntry | None
         station: Any
         paused: bool
         cache_ttl: timedelta
@@ -185,7 +185,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
             import aiohttp
 
             session = _pkg.async_get_clientsession(self.hass)
-            max_retries = 1
+            max_retries = 2
             retry_delay = 1.0
 
             for attempt in range(max_retries + 1):

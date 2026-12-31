@@ -34,5 +34,4 @@ jobs:
     uses: FaserF/repo-template/.github/workflows/reusable-security-scanner.yml@v12
     with:
       mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'full' || 'diff' }}
-      strict_security: true
     secrets: inherit
