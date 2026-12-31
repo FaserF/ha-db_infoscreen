@@ -1,12 +1,12 @@
 type: ha-integration
 keep_local_workflows:
-- backend-api-update.yml
-- rollback.yml
-- update_backends.yml
+  - backend-api-update.yml
+  - rollback.yml
+  - update_backends.yml
 ha_integration:
   domain: db_infoscreen
   categories:
-  - vehicles_transport.public_transport
+    - vehicles_transport.public_transport
 profile: full
 openhands:
   enabled: true
@@ -20,12 +20,12 @@ releases:
 permissions:
   allow_collaborators: true
   public_actions:
-  - review
-  - help
+    - review
+    - help
   restricted_actions:
-  - resolve
-  - autofix
-  - pause
+    - resolve
+    - autofix
+    - pause
   min_ha_version: 2026.11.0
 pages:
   enabled: true

@@ -12,13 +12,14 @@
     "size": "node scripts/check-size.mjs"
   },
   "dependencies": {
-    "@faserf/ha-ui": "^10.0.0"
+    "@faserf/ha-ui": "^12.7.4"
   },
   "devDependencies": {
-    "@faserf/toolchain": "^10.0.0"
+    "@faserf/toolchain": "^12.7.4"
   },
   "overrides": {
     "glob": "^15.0.0",
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.10",
+    "ws": "^8.23.4"
   }
 }

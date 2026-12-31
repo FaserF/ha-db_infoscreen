@@ -20,7 +20,7 @@ except ImportError:
 try:
     from homeassistant.data_entry_flow import section as _ha_section
 except ImportError:
-    _ha_section = None  # type: ignore[assignment]
+    _ha_section = None  # type: ignore[assignment,misc]
 
 if __package__:
     from . import config_flow_introspection as _cf_introspect

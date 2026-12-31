@@ -31,7 +31,7 @@ class _DBInfoScreenCoordinatorPart1Mixin:
 
     if TYPE_CHECKING:
         hass: HomeAssistant
-        config_entry: config_entries.ConfigEntry
+        config_entry: config_entries.ConfigEntry | None
         station: Any
         data_source: str
         cache_ttl: timedelta
