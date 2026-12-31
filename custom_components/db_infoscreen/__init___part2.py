@@ -185,7 +185,7 @@ class _DBInfoScreenCoordinatorPart2Mixin:
             import aiohttp
 
             session = _pkg.async_get_clientsession(self.hass)
-            max_retries = 1
+            max_retries = 2
             retry_delay = 1.0
 
             for attempt in range(max_retries + 1):
