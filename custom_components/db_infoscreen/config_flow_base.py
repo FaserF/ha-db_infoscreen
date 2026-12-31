@@ -49,7 +49,7 @@ else:
     _load_sibling = lambda m: _cf_selectors.load_sibling_module(__file__, m)  # noqa: E731
     _cf_helpers = _load_sibling("config_flow_helpers")
     _prog_mod = _load_sibling("config_flow_progress")
-    ProgressFlowMixin, OptionsSchemaMixin, _finish, _invoke_next_step = (
+    ProgressFlowMixin, OptionsSchemaMixin, _finish, _invoke_next_step = (  # type: ignore[misc]
         _prog_mod.ProgressFlowMixin,
         _prog_mod.OptionsSchemaMixin,
         _prog_mod._finish,
